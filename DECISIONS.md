@@ -8,7 +8,7 @@
 > Kural: Ajan karar satırını **taslak** olarak ekleyebilir; "onaylı" işaretini yalnız
 > karar sahibi insan koyar. Kayıtsız karar yok sayılır.
 
-**Son güncelleme:** 2026-07-14
+**Son güncelleme:** 2026-11-25
 
 ---
 
@@ -22,6 +22,9 @@
 | 2026-07-12 | GameFactory framework yapısı kuruldu (ADR-0001…0005) | Repo | Nazım | 🕐 Taslak — onay bekliyor | ADR'ler ↓ |
 | 2026-07-12 | `game-toy-pile` reposu framework standardına hizalandı: doküman path/link düzeltmeleri, `_analiz`/`_prompt` kopyaları silindi, `AOS_ORCHESTRATOR_SPEC.md` arşive taşındı, CLAUDE/AGENTS'a Fabrika Bağlantısı eklendi | Repo hijyen | Claude (uygulama) | ✅ Uygulandı | Bu satır |
 | 2026-07-14 | Web-First Prototipleme & Hibrit-Casual Monetizasyon entegrasyonu (GAME_FACTORY.md, WORKFLOW.md, ops/esikler.md, ajan spec'leri ve templates güncellendi) | Strateji | Nazım (otomatik onay) | ✅ Uygulandı | Bu satır |
+| 2026-07-14 | Arrow Puzzle yeşil ışık — 63/70 puan ile yeşil ışık onaylandı | M2 | Nazım | ✅ Onaylı | [brief.md](games/arrow-puzzle/brief.md) |
+| 2026-11-23 | Onaylanan V1 roadmap aksiyonları uygulandı: Toy Pile M5-Web PoC, Hybrid-Casual ekonomi sözleşmesi, A2 webpage_extract protokolü ve 2026 eşik notu | M3/M5-Web/M7/M1 | Nazım | ✅ Onaylı | [roadmap](docs/strategy/roadmap-gelistirme-v1.md) · [ekonomi](games/toy-pile/hybrid-casual-economy-v1.md) |
+| 2026-11-24 | Çekçek (`squeegee_wash`) yeşil ışık — 59/70, rekabet = 1 vetosu **bilinçli override**; sigortası kreatif testi (eşik geçilmezse iterasyon hakkı yok → ÖLDÜR). Toy Pile ile paralel yürür | M2 | Nazım | 🕐 Taslak — imza oyun reposunda atıldı (2026-11-24); satırı ajan 2026-11-25'te aktardı, "onaylı" işaretini Nazım koyar | [brief.md](games/cleaner/brief.md) · `game-cleaner/docs/03-aday-karti-ve-secim.md` |
 | — | G10 pazarlanabilirlik testi bütçesi ($100–200) | M6 | Nazım | ⬜ Bekliyor (22 Tem) | [ACTIONS.md](ACTIONS.md) F-008 |
 
 ## ADR kayıtları

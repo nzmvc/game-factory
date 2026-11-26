@@ -1,6 +1,6 @@
 # AGENT_ROLES — Ajan Rol Kartları
 
-**Son güncelleme:** 2026-07-14 · Mimari ve yetkiler: [AGENTS.md](AGENTS.md) · Detaylı spec'ler: [agents/](agents/)
+**Son güncelleme:** 2026-11-26 · Mimari ve yetkiler: [AGENTS.md](AGENTS.md) · Detaylı spec'ler: [agents/](agents/) · Uzman konseyi: [docs/EXPERT_COUNCIL.md](docs/EXPERT_COUNCIL.md)
 
 Klasik stüdyo rollerinin bu fabrikadaki karşılığı:
 
@@ -17,6 +17,20 @@ Klasik stüdyo rollerinin bu fabrikadaki karşılığı:
 | Documentation | **A9 Doküman** | |
 | Story Agent | — | Hyper-casual hattında yok (v2+ işi) |
 | Orchestrator | **A0** | Faz 3'e kadar kilitli |
+
+### Yatay uzman konseyi
+
+Üretim ajanlarının yerine geçmezler; ilgili makinelerde görüş, risk, hipotez ve deney önerisi üretirler. Karar veremez, eşik değiştiremez ve bütçe açamazlar.
+
+| Kod | Uzman | Odak | Ana makineler |
+|---|---|---|---|
+| A10 | Davranış / Psikoloji | 3 saniye okuması, duygu, agency, retention hipotezi | M2–M6 |
+| A11 | Gameplay Designer | Core loop, kontrol, zorluk, tekrar oynama | M2–M5, M7 |
+| A12 | Technical Game Developer | Build, performans, input, port ve teknik risk | M0, M5, M7 |
+| A13 | Gamification / Economy | İlerleme, ödül, near-miss ve ekonomi | M3, M5, M7–M8 |
+| A14 | Monetization / UA | Reklam, IAP, kreatif ve gelir riski | M3, M6–M8 |
+| A15 | Gamer Panel | Yaş ve deneyim segmentleri için test hipotezleri | M3, M5–M6 |
+| A16 | Trend Researcher | Mekanik, tema, rakip ve pazar momentumu | M1–M2, M6 |
 
 ---
 

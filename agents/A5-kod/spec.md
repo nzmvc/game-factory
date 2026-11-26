@@ -1,6 +1,6 @@
 # A5 — Kod · Ajan Spec'i
 
-**Son güncelleme:** 2026-07-12 · **Durum:** Aktif · **Prompt seti:** [sasi-kurulum-promptlari.md](sasi-kurulum-promptlari.md)
+**Son güncelleme:** 2026-11-23 · **Durum:** Aktif · **Prompt seti:** [sasi-kurulum-promptlari.md](sasi-kurulum-promptlari.md) · [M5-Web Toy Pile promptu](web-prototype-prompt.md)
 
 ## Amaç
 Öncelikle web prototip aşamasında (M5-Web) Babylon.js + React kullanarak 48 saatte oynanabilir web prototipi yazmak; web testleri ve insan onayı başarılı olursa bu prototipi Unity şasisi üzerine port etmek (M5-Unity).
@@ -50,6 +50,12 @@ QA çeklisti (oyun repo docs/13): temiz kurulum + 10 dk oynanış.
 
 ## Faz 2 işi
 Antigravity vs Claude Code A/B → kazanan `uretim.arac` varsayılanı olur (F-105).
+
+## M5-Web dikey dilim
+Toy Pile proof-of-concept'i için Babylon.js + React + TypeScript kullanılır; oyun kodu
+GameFactory repo'suna yazılmaz, oyun reposundaki `web-prototype/` altında yaşar. Gerçek
+reklam/IAP SDK yerine açıkça etiketli stub davranışları kullanılır. Kabul kriterleri ve
+kurulum promptu: [web-prototype-prompt.md](web-prototype-prompt.md).
 
 ## Tasarım senkron sorumluluğu (ADR-0006)
 İşe başlamadan önce oyun reposundaki 04–10 dokümanlarının başlığında 🔴/🟡 rozet

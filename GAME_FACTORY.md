@@ -1,6 +1,6 @@
 # GAME_FACTORY — Fabrika Modeli
 
-**Son güncelleme:** 2026-07-12 · **Kaynak strateji:** [docs/strategy/main_analysis.md](docs/strategy/main_analysis.md) (v1.1)
+**Son güncelleme:** 2026-11-26 · **Kaynak strateji:** [docs/strategy/main_analysis.md](docs/strategy/main_analysis.md) (v1.1)
 
 Fabrikanın üst modeli budur: katmanlar, makine hattı, değişmez kurallar.
 Metrik eşiklerinin tek kaynağı [ops/esikler.md](ops/esikler.md)'dir — buraya kopyalanmaz.
@@ -22,6 +22,9 @@ Hedef: fikirden yayına tüm sürecin aynı standartla, onlarca kez tekrarlanabi
 AJAN KATMANI     — A1 Producer · A2 Radar · A3 GDD · A4 Görsel · A5 Kod · A6 Test
                    A7 İnfaz · A8 ASO · A9 Doküman   (Faz 1–2: prompt ile manuel ·
        │           Faz 3: SDK orkestrasyonu)         ayrıntı: AGENTS.md
+UZMAN KONSEYİ     — A10 Psikoloji · A11 Gameplay · A12 Technical · A13 Gamification
+       │           A14 Monetization/UA · A15 Gamer Panel · A16 Trend Research
+       │           Yatay danışmanlık; karar, veto, bütçe ve eşik yetkisi yoktur.
 MAKİNE HATTI     — M0 Şasi · M1 Radar · M2 Seçim · M3 GDD · M4 Görsel · M5 Kod
        │           M6 Pazarlanabilirlik · M7 Veri&İnfaz · M8 ASO&Yayın
 VERİ SÖZLEŞMELERİ— GameBrief v1 · aday kartı · event şeması · ops/esikler.md
@@ -30,6 +33,7 @@ VERİ SÖZLEŞMELERİ— GameBrief v1 · aday kartı · event şeması · ops/es
 
 Kural: **Makine numaraları (M0–M8) fiziksel hatta aittir, değişmez. Ajanlar A-öneki alır.**
 Bir ajan bir makinenin otomasyon kabuğudur; makine değildir.
+Uzman konseyi üretim ajanlarının yerine geçmez; ilgili makinede kaynaklı risk, hipotez ve deney önerisi üretir.
 Gerekçe: [ADR-0002](docs/decisions/ADR-0002-makine-ajan-katmanlari.md)
 
 ## 3. Makine kataloğu
@@ -48,6 +52,17 @@ Her makine: **Girdi → Süreç → Çıktı → İnsan kapısı**
 | 7 | Veri & İnfaz | Test verileri | ÖLDÜR / DÜZELT / BÜYÜT raporu | A7 | ✔ **Nihai karar** |
 | 8 | ASO & Yayın | BÜYÜT kararı | Store metni, keyword, görseller (TR+EN) | A8 | Yayın onayı |
 
+### Yatay uzman konseyi
+
+A10–A16, M0–M8 boyunca üretim çıktısını farklı risk lenslerinden inceler. Her uzman görüşü
+`docs/EXPERT_COUNCIL.md` ve [ortak spec](agents/uzman-konseyi/spec.md) formatına uyar;
+oyun kaydında `games/<oyun>/reviews/<uzman>-review.md` altında tutulur. Review dosyası,
+ilgili insan kapısının girdisidir; tek başına kapıyı geçirmez.
+
+Özellikle M5-Web için sıra şöyledir: build ve teknik QA → uzman review paketi → insanın
+bizzat game-feel testi → M6 kreatif/pazarlanabilirlik hazırlığı. İnsan his kapısı kapanmadan
+M6 bütçe talebi veya Unity Port Kapısı açılmaz.
+
 Süreç detayı ve aşama geçiş koşulları: [WORKFLOW.md](WORKFLOW.md)
 
 ## 4. Değişmez kurallar
@@ -64,6 +79,7 @@ Süreç detayı ve aşama geçiş koşulları: [WORKFLOW.md](WORKFLOW.md)
 8. **Her kapının tek karar sahibi vardır.** Danışılır, oylanmaz. İnşa eden infaz etmez.
 9. **Tek doğruluk kaynağı ilkesi:** her bilgi tek dosyada yaşar, diğerleri link verir.
 10. **Şema disiplini:** ajanlar arası veri yalnız schemas/ altındaki sözleşmelerle taşınır.
+11. **Uzman görüşü karar değildir:** A10–A16 veto veremez, eşik değiştiremez, bütçe/kampanya/store işlemi başlatamaz; görüş kanıt, hipotez ve deney önerisi olarak kaydedilir.
 
 ## 5. İki repo modeli
 
@@ -86,4 +102,3 @@ near-miss · Zeigarnik (streak, ilerleme) · 2–5 dakikalık oturum ritmi · **
 Pahalı model → düşük hacim/yüksek değer kararları; ucuz model → yüksek hacim taramaları.
 Görsel/video üretimi LLM işi değildir. Görev→model matrisi: [docs/strategy/main_analysis.md](docs/strategy/main_analysis.md) §3.
 Model adları hızla eskir — **her harcama kararından önce güncel sürüm/fiyat doğrulanır.**
-

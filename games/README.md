@@ -8,6 +8,8 @@ kendi Unity reposu vardır ([ADR-0001](../docs/decisions/ADR-0001-iki-repo-model
 | Oyun | Durum | Hat konumu | Unity repo | Brief | Karar |
 |---|---|---|---|---|---|
 | [Toy Pile](toy-pile/) | 🟢 Aktif (Faz 1) | M4 🟡 (asset kaplama) | `game-toy-pile` | [gdd-lite.md](toy-pile/gdd-lite.md) | Yeşil ışık 53/70 override (2026-07-11) |
+| [Arrow Puzzle](arrow-puzzle/) | 🟢 Aktif (Faz 1) | M3 🔴 (GDD tasarım) | *TBD* | [brief.md](arrow-puzzle/brief.md) | Yeşil ışık 63/70 (2026-07-14) |
+| [Çekçek](cleaner/) | 🟢 Aktif (Faz 1) | M5-Web 🟡 (web prototip — his onayı) | `game-cleaner` *(Unity projesi yok; git deposu değil)* | [brief.md](cleaner/brief.md) | Yeşil ışık 59/70 — rekabet vetosu override (2026-11-24) |
 
 Durumlar: 🟢 Aktif · 🔵 BÜYÜT (soft launch/yayın) · 🟡 DÜZELT (tek hak) · ⚫ ÖLDÜRÜLDÜ (kill-log'a bakınız) · ⚪ Beklemede
 

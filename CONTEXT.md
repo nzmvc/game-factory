@@ -4,7 +4,7 @@
 > **bu dosyayı güncelleyerek biter** (bkz. CLAUDE.md kapanış ritüeli).
 > Burada yalnız güncel durum yaşar; tarihçe DECISIONS.md ve MEMORY.md'dedir.
 
-**Son güncelleme:** 2026-07-14 · **Güncelleyen:** Antigravity (Web-First Prototipleme & Hibrit-Casual Monetizasyon entegrasyonu)
+**Son güncelleme:** 2026-11-25 · **Güncelleyen:** Claude Code (Çekçek oyun kaydı: "Faz ve aktif oyun"a Çekçek maddesi, "Bu haftanın işleri"ne bir satır; diğer içerik Manus, 2026-11-23)
 
 ---
 
@@ -14,6 +14,19 @@
 - **Aktif oyun:** **Toy Pile** (tap triple-match + shockwave cascade, şasi-lite)
   - Kayıt: [games/toy-pile/](games/toy-pile/) · Unity repo: `game-toy-pile`
   - Hat durumu: M0 ✅ · M1 ✅ · M2 ✅ (53/70 bilinçli override) · M3 ✅ · **M4 🟡 (asset+SFX+game feel tamam — yalnız T-203 partikül devam)** · M5 ✅ (T-204/T-205 game feel ince ayarı tamamlandı) · **M6 🟡 (kreatif hazırlık T-301/302 tamam; T-303 store kanalları + bütçe onayı bekliyor)** · M7 🔴 · M8 🔴 — detay: `game-toy-pile/docs/00-DEVFLOW.md` (güncellenmesi gerekiyor)
+- **Tasarım aşamasındaki oyun:** **Arrow Puzzle** (yön/ok bulmacası + kombo/shockwave twist, şasi-lite)
+  - Kayıt: [games/arrow-puzzle/](games/arrow-puzzle/)
+  - Hat durumu: M0 ✅ · M1 ✅ · M2 ✅ (63/70) · **M3 🟡 (GDD v1.1 revize taslak hazır — Nazım onayı bekliyor)**
+  - 2026-07-14 revizyonu (`game-arrow-puzzle/docs/04+05+02+09`): **hamle limiti → kalp (hata hakkı) modeli**
+    (gerekçe: 04-GDD §4 karar kutusu), sayısal zorluk eğrisi + FTUE, girdi/raycast kural düzeltmeleri,
+    Shuffle kalıntısı çıkarıldı, event şeması dolduruldu. Onay ön koşulu: F-109 (referans oyunları oynama).
+- **Web prototip aşamasındaki oyun:** **Çekçek** (köpük + çekçekle halı yıkama, kirli su dalgası twist'i, şasi-lite)
+  - Kayıt: [games/cleaner/](games/cleaner/) · Oyun reposu: `game-cleaner` (Unity projesi yok; git deposu değil)
+  - Hat durumu: M0 🟡 (şasi `game-toy-pile/Assets/_Chassis` altında; sözleşme uyumu açık) · M1 ✅ · M2 ✅ (59/70,
+    rekabet vetosu override — 2026-11-24) · M3 🟡 (GDD v0.1 taslak + 2026-11-25 karar eki) · **M5-Web 🟡 (spike var;
+    kapsam: kahraman an + 15 sn video; dilim 1 planı Nazım onayı bekliyor)** · M6-Web 🔴 (kreatif testi = Unity kapısı)
+  - Yön (Nazım, 2026-11-25): web yalnız test prototipi, web'den gelir hedefi yok; gelir Faz 2'de mobilden.
+    Kararlar: `game-cleaner/DECISIONS.md`.
 
 ## Aktif konu: Toy Pile tasarım revizyonu
 
@@ -63,6 +76,18 @@ Aktif kuyruk: [ACTIONS.md](ACTIONS.md) · Toy Pile görev detayı: `game-toy-pil
 
 - Nazım: M4/M5 — asset kaplama + juice + her akşam cihaz build; G7 (19 Tem) game feel günü.
 - Analist: rakip kreatif analizi (G8 öncesi) → test altyapısı + Play Store kısıt doğrulaması → radar taraması.
+- A2: İlk tam radar taraması ✅ → [radar/taramalar/2026-W29.md](radar/taramalar/2026-W29.md)
+  (10 kart; 63/70 ile Arrow Puzzle yeşil ışık aldı, delik yutma 63/70 izleme listesinde).
+  Tamamlama taraması: F-108 · Referans oyunları bizzat oynama adımı açık: F-109.
+- ✅ `ops/esikler.md` web-first ve Hybrid-Casual eşikleri Nazım'ın 2026-11-23 roadmap
+  onayıyla doğrulandı; uygulama notu ve karar kaydı eklendi.
+- ✅ Roadmap V1 uygulandı: Toy Pile için `game-toy-pile/web-prototype/` altında Babylon.js + React PoC,
+  [Hybrid-Casual ekonomi sözleşmesi](games/toy-pile/hybrid-casual-economy-v1.md) ve A2
+  [webpage_extract protokolü](agents/A2-radar/webpage-extract-protocol.md) hazır.
+- ⛔ Açık insan adımı: web prototipini tarayıcıda oynayıp M5-Web game-feel onayı vermek;
+  web stub etkileşimleri CPI/LTV/ARPU kanıtı değildir.
+- Çekçek: fabrika işleri [ACTIONS.md](ACTIONS.md) F-113…F-118 · oyun içi kuyruk `game-cleaner/ACTIONS.md`
+  (GC-014…GC-018). İlk insan adımı: dilim 1 plan onayı.
 
 ## Repo durumu
 

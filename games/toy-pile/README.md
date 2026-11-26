@@ -10,6 +10,8 @@ aynı türden 3'ünü bulup toplayarak kutuyu boşaltma; her pop fizik impulse'l
 | Mekanik | tap-triple-match (7 slot bar) · şasi-lite |
 | Unity repo | `~/dev/GitHub/game-toy-pile` (doküman seti: `docs/00–15`) |
 | GDD-lite | [gdd-lite.md](gdd-lite.md) *(Faz 2'de GameBrief v1 şemasına geçirilecek)* |
+| Hybrid-Casual ekonomi | [hybrid-casual-economy-v1.md](hybrid-casual-economy-v1.md) *(taslak, M3/M6 insan kapıları açık)* |
+| Web-first PoC | `game-toy-pile/web-prototype/` *(Babylon.js + React, rewarded stub)* |
 | Seçim kaydı | 53/70 — **bilinçli override**, sigortası M6 testi ([DECISIONS.md](../../DECISIONS.md)) |
 | Üretim aracı | Antigravity (6 prompt seti) |
 

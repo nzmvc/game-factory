@@ -1,6 +1,6 @@
 # AGENTS — Ajan Mimarisi
 
-**Son güncelleme:** 2026-07-12 · Rol kartları: [AGENT_ROLES.md](AGENT_ROLES.md) · Spec'ler: [agents/](agents/)
+**Son güncelleme:** 2026-11-26 · Rol kartları: [AGENT_ROLES.md](AGENT_ROLES.md) · Spec'ler: [agents/](agents/)
 
 Bu dosya ajanların **nasıl çalıştığını** tanımlar: organizasyon, haberleşme, yetki
 sınırları, doğrulama. Kim olduklarını AGENT_ROLES.md tanımlar.
@@ -22,6 +22,9 @@ sınırları, doğrulama. Kim olduklarını AGENT_ROLES.md tanımlar.
    bugün her oturum fiilen A1 şapkasıyla açılır).
 4. **Karar ajanı yoktur.** Ajanlar rapor, öneri ve skor üretir; ✔ kapılarında karar insanındır.
    M7'de karar mantığı deterministik eşik tablosudur — LLM yalnız "neden" raporu yazar.
+5. **Yatay uzman konseyi** (A10–A16) üretim ajanlarına danışmanlık yapar; karar, veto, bütçe,
+   kampanya, store ve eşik yetkisi taşımaz. Ayrıntılı rol ve review formatı:
+   [docs/EXPERT_COUNCIL.md](docs/EXPERT_COUNCIL.md).
 
 ## 2. Haberleşme: dosya-tabanlı sözleşmeler
 
@@ -34,6 +37,8 @@ A2 Radar ──aday kartı (schemas/aday-karti.v1.yaml)──▶ radar/taramalar
 A1 Producer ──GameBrief (schemas/gamebrief.v1.json)──▶ games/<oyun>/brief.md
                                                           │
 A3 GDD ──gdd.md (templates/game-docs/04-GDD.md)──▶ games/<oyun>/
+                                                          │
+A10–A16 ──uzman review paketi──────────────────────▶ games/<oyun>/reviews/
                                                           │
 A4 Görsel ──stil + asset listesi──▶ games/<oyun>/   A5 Kod ──build──▶ oyun reposu
                                                           │
@@ -60,6 +65,7 @@ uymayan çıktı "tamamlandı" sayılmaz.
 | A7 İnfaz | test verileri + ops/esikler.md | karar raporu · ops/kill-log.md | Eşik yumuşatmak; karar vermek |
 | A8 ASO | oyun + karar raporu | games/*/aso/ | Yayın onayı olmadan store işlemi |
 | A9 Doküman | Tüm repo | CONTEXT/ACTIONS/MEMORY · docs/ · link/şema bakımı | İçerik kararı almak; eşik/kural değiştirmek |
+| A10–A16 Uzman Konseyi | İlgili makine çıktısı · GDD · capture · test verisi · önceki review'lar | `games/*/reviews/<uzman>-review.md` | Karar/veto vermek; eşik değiştirmek; bütçe/kampanya/store işlemi başlatmak |
 
 Ortak sınır: `ops/esikler.md`, `GAME_FACTORY.md` değişmez kuralları ve `schemas/`
 yalnız insan onaylı ADR ile değişir.
@@ -72,6 +78,8 @@ yalnız insan onaylı ADR ile değişir.
   yorum ve veri ayrı bölümlerde yazılır (kaynağı karışmaz).
 - **Kalite denetimi:** A3/A4 çıktıları GAME_FACTORY.md §6 psikoloji spesifikasyonuna
   karşı madde madde denetlenir; A9 doküman tutarlılığını (link, tarih, şema) denetler.
+- **Uzman review denetimi:** A10–A16 çıktıları gözlem, kanıt, hipotez/tahmin, risk ve
+  önerilen deneyi ayrı yazar; gerçek kullanıcı verisi yoksa `doğrulanamadı` veya `tahmin` etiketi kullanır.
 - **Dış oturum kuralı:** ChatGPT/Gemini oturumlarından gelen her doküman entegre
   edilmeden önce bu reponun isimlendirmesine çevrilir (denetim: A9).
 

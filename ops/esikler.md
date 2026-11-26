@@ -4,7 +4,7 @@
 > Başka dosyaya kopyalanmaz — link verilir. Karar mantığı LLM'e bırakılmaz;
 > A7 raporu bu tabloyla deterministik karşılaştırma yapar.
 
-**Son güncelleme:** 2026-07-12 · Kaynak: [main_analysis](../docs/strategy/main_analysis.md) §5 (v1.1, onaylı)
+**Son güncelleme:** 2026-11-23 · Kaynak: [main_analysis](../docs/strategy/main_analysis.md) §5 (v1.1, onaylı) + [Toy Pile Hybrid-Casual ekonomi](../games/toy-pile/hybrid-casual-economy-v1.md)
 
 ---
 
@@ -21,6 +21,10 @@
 | LTV (Lifetime Value) | > $0.50 (veya > CPI) |
 | ARPU (Avg. Revenue Per User)| > $0.45 |
 | IAP Gelir Oranı | Toplam gelirin ≥ %20–30'u |
+
+> **Uygulama notu (2026-11-23):** LTV, ARPU ve IAP gelir oranı hedefleri Hybrid-Casual
+> M7 karşılaştırma alanlarıdır; web stub etkileşimi gelir kanıtı değildir. Gerçek gelir
+> cohort'u yoksa sonuç `doğrulanamadı` yazılır ve insan kararı beklenir.
 
 ## Kapı kuralları
 

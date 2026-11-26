@@ -4,7 +4,7 @@
 > (Toy Pile: `game-toy-pile/docs/14-BACKLOG.md`); burada yalnız hat/kapı seviyesi işler tutulur.
 > Durumlar: ⬜ TODO · ⏳ IN_PROGRESS · ✅ DONE · ⛔ BLOKE (insan kapısı bekliyor)
 
-**Son güncelleme:** 2026-07-14
+**Son güncelleme:** 2026-11-25
 
 ---
 
@@ -22,6 +22,7 @@
 | F-006 | Gameplay kaydı → 3–5 reklam kreatifi (3 sn kuralı) | M6 | Nazım (+A6) | ✅ (T-301/302) | 21 Tem |
 | F-007 | İmza mutabakatı (kim ödüyor + gelir modeli taahhüdü) — yazılı | Kapı | Nazım + Analist | ⬜ | 21 Tem |
 | F-008 | Pazarlanabilirlik testi canlıya alma ($100–200) | M6 | Analist | ⛔ **F-000 + F-007 ön koşul** — tasarımı beğenmediğin haliyle test için para harcama | 22 Tem (kayabilir) |
+| F-009 | **Arrow Puzzle GDD Tasarımı:** GDD v1.1 revize taslak hazır (2026-07-14: kalp modeli pivotu + mekanik düzeltmeler, `game-arrow-puzzle/docs/04+05+02+09`). Kalan: Nazım M3 onayı (ön koşul: F-109) | M3 | A3 GDD (+Nazım) | ⏳ | 21 Tem |
 
 ## Sırada (Faz 1 sonrası)
 
@@ -30,9 +31,24 @@
 | F-101 | İlk 48 saat test okuması + pano raporu | M6 | Analist (+A6) | ⬜ |
 | F-102 | M7 karar paketi: eşik karşılaştırma raporu | M7 | Analist (+A7) | ⬜ |
 | F-103 | GameBrief v1 şemasının kilitlenmesi (schemas/gamebrief.v1.json) | — | A1 + Nazım | ⬜ |
-| F-104 | İlk tam radar taraması (10 aday kartı) | M1 | Analist (+A2) | ⬜ |
+| F-104 | İlk tam radar taraması (10 aday kartı) → [radar/taramalar/2026-W29.md](radar/taramalar/2026-W29.md) | M1 | Analist (+A2) | ✅ 2026-07-14 |
+| F-107 | W29 M2 skorlaması + yeşil ışık kapısı — Arrow Puzzle 63/70 (kayıt: [DECISIONS.md](DECISIONS.md) + [brief](games/arrow-puzzle/brief.md)) | M2 | A1 + Nazım | ✅ 2026-07-14 |
+| F-109 | Yeşil ışık ritüelinin insan adımı: referans oyunları bizzat indir + 10'ar dk oyna (Arrow Puzzle ailesi; All in Hole kıyas için) + TikTok CC reklamlarını izle — M3 GDD onayından ÖNCE | M2 | Nazım + Analist | ⬜ |
+| F-108 | W29 tamamlama taraması: R-01 publisher/indirme + R-10 Magic Sort mekanik doğrulaması (arama limiti sonrası) | M1 | Analist (+A2) | ⬜ |
 | F-105 | Antigravity vs Claude Code A/B kararı (`uretim.arac` varsayılanı) | — | Nazım | ⬜ |
 | F-106 | Dış araç kurulumları: Claude Desktop projesi + ChatGPT projesi + ilk Manus görev denemesi (talimatlar: `agents/_dis-araclar/`) | — | Nazım + Analist | ⬜ |
+| F-110 | Toy Pile M5-Web proof-of-concept: Babylon.js + React dikey dilim oluşturuldu; tarayıcıda insan game-feel kontrolü bekliyor | M5-Web | A5 + Nazım | ⏳ |
+| F-111 | Toy Pile Hybrid-Casual ekonomi sözleşmesi + LTV/ARPU/IAP ölçüm notları | M3/M7 | A3/A9 + Nazım | ✅ 2026-11-23 |
+| F-112 | A2 `webpage_extract` işletim protokolü ve radar komut entegrasyonu | M1 | A2/A9 | ✅ 2026-11-23 |
+| F-113 | **Çekçek kayıt mutabakatı:** [DECISIONS.md](DECISIONS.md)'deki yeşil ışık satırına (59/70, rekabet vetosu override) "onaylı" işareti; override'ın [ops/esikler.md](ops/esikler.md) "Kayıtlı istisnalar"a işlenip işlenmeyeceği (dosya yalnız Nazım'ın). Kayıt: [games/cleaner/](games/cleaner/) | M2 | Nazım | ⛔ insan işareti bekliyor |
+| F-114 | Çekçek GDD: v0.1 taslak + 2026-11-25 karar eki oyun reposunda (`game-cleaner/docs/04-GDD-v0.1.md`). Kalan: açık sorular + araç modu seçimi → v1.0 onayı (`game-cleaner` GC-004, GC-015) | M3 | A3 GDD (+Nazım) | ⏳ |
+| F-115 | Çekçek M5-Web: "kahraman an + 15 sn video" kapsamı (Nazım kararı 2026-11-25); iki dilim (`game-cleaner` GC-014, GC-016) → web his onayı | M5-Web | A5 (+Nazım) | ⛔ dilim 1 plan onayı bekliyor |
+| F-116 | Çekçek kreatif testi: web'den çekilen 15 sn video ile. Ölçü ve kanal (CTR-proxy / web prototip CPI) ile bütçe test günü ayrıca onaylanır; sonuç Unity Port Kapısı'nın dayanağı. F-004 sonucu girdidir | M6-Web | Nazım (+A6) | ⛔ F-115 + bütçe onayı ön koşul |
+| F-117 | Çekçek Unity hazırlığı: şasi dağıtım biçimi (kopya / Unity package) ve sözleşme uyumu — şasi `game-toy-pile/Assets/_Chassis` altında, farklar [durum kartında](games/cleaner/README.md); oyun reposunda git + Unity projesi; eksik `templates/game-docs` dokümanları | M0/M5-Unity | Nazım (+A5) | ⛔ Unity Port Kapısı (F-116) ön koşul |
+| F-118 | Çekçek Hybrid-Casual ekonomi sözleşmesi ([Toy Pile örneği](games/toy-pile/hybrid-casual-economy-v1.md)) — Unity kapısı geçilince, port başlamadan önce | M3/M7 | A3 (+Nazım) | ⛔ Unity Port Kapısı (F-116) ön koşul |
+| F-119 | **M5-Web human feel gate:** public URL'de `contextual`, `auto-phase`, `manual` modlarını karşılaştır; K1–K3 capture'larını izle; sonucu `game-cleaner/DECISIONS.md`'ye kaydet | M5-Web | Nazım | ⛔ insan oynama testi bekliyor |
+| F-120 | İnsan sonucu olumluysa K1–K3 üzerinden M6 kreatif/CPI test brief'i hazırla; bütçe ve kanal onayı olmadan kampanya başlatma | M6-Web | A6 + Nazım | 🔒 F-119 + bütçe onayı |
+| F-121 | M6 kreatif testi geçerse Unity Port Kapısı'nı değerlendir; aksi halde tek polish/kill raporu | M5-Unity | A5/A7 + Nazım | 🔒 F-120 sonucu |
 
 ## Kural
 

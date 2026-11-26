@@ -5,6 +5,9 @@
 		},
 		{
 			"path": "../../../game-toy-pile"
+		},
+		{
+			"path": "../../../game-arrow-puzzle"
 		}
 	],
 	"settings": {}

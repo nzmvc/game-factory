@@ -1,6 +1,6 @@
 # A2 — Radar · Ajan Spec'i
 
-**Son güncelleme:** 2026-07-12 · **Durum:** Aktif · **Promptlar:** [tarama-promptlari.md](tarama-promptlari.md)
+**Son güncelleme:** 2026-11-23 · **Durum:** Aktif · **Promptlar:** [tarama-promptlari.md](tarama-promptlari.md) · [webpage_extract protokolü](webpage-extract-protocol.md)
 
 ## Amaç
 Hyper/hybrid-casual pazarında yükselen, tek parmakla oynanan "satisfying" mekanikleri
@@ -44,3 +44,8 @@ Sıfır aday geçerli bir sonuçtur — kart doldurmak için kalite düşürülm
 ## İşletim (Faz 1–2)
 Analist, haftalık 60–90 dk (Pzt); model: web erişimli orta sınıf model (haftalık derin) +
 ucuz model (günlük hafif). Faz 3: zamanlanmış tarama (orchestrator).
+
+## webpage_extract işletimi
+Sayfalar anonim ve ToS uyumlu biçimde `webpage_extract`/eşdeğer sayfa çıkarımıyla okunur;
+giriş, form ve hesap açma yasaktır. Her iddia URL + erişim tarihiyle ham nota alınır;
+çıkarma başarısızsa `doğrulanamadı` yazılır. Ayrıntılı akış: [webpage-extract-protocol.md](webpage-extract-protocol.md).

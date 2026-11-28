@@ -1,0 +1,43 @@
+# A13 Gamification / Economy Review — Çekçek (cleaner) — M5-Web
+
+- Tarih: 2026-11-27
+- Uzman ajan: A13 Gamification / Economy (belge ve config okuması; oyun oynanmadı, gerçek oyuncu verisi yok)
+- İncelenen çıktı: M5-Web prototipinde coin, perfect stroke / kombo, yıldız kuralı, tank near-miss, ödüllü "TANKI DOLDUR" (stub), çekçek 3 boy (çalışma ağacında, commit'siz). Ekonomi sözleşmesi (GC-017) henüz yok; bu review tasarım dayatmaz, deney önerir.
+- Kanıt (yollar `game-cleaner/` köküne göre; yalnız dosyada yazanlar):
+  - K1 `web-prototype/src/core/config.ts`: coin = round(dalga × 18), en az 1 (tam dalga = 18); bitiş +20; perfect = 5 × min(kombo, 3) → 5/10/15; perfect şartı: sapma ≤ 1,6 hücre, iş ≥ 1.
+  - K2 `web-prototype/src/core/rules.ts` starsOnComplete / starsOnAccept: 3★ = tank ≥ 0,22 ve doldurma yok; aksi 2★; "böyle kalsın" 1★ (≥ %90). `threeStarTankMin` yalnız `rules.ts`'te kullanılıyor; HUD'da 3★ göstergesi yok (arama). Sonuç metni yalnız "N yıldız" (`ui/strings.ts` result.stars).
+  - K3 `DECISIONS.md` 2026-11-26 (GC-014): foamCostPerCell 0,0022 → 0,0020; "kusursuz oyun ≈ 0,29 bırakır" (L2). `config.ts` yorumu: 0,0022'de L2'de kusursuz oyun 0,218 bırakıyordu.
+  - K4 `docs/04-GDD-v0.1.md` §5, §6: "ortalama oyuncu %15–25 artanla bitirir"; tank çarpanı L1 ×1,6 → L30 ×1,2. Ek A-1: tank yalnız köpük harcar. Kodda seviye başına tank çarpanı bulunamadı (`game.ts`: tank = CONFIG.tankStart = 1; `foamCostPerCell` sabit).
+  - K5 GDD §10, Ek A "Sonuçlar" 6 + `ACTIONS.md` GC-017: rw_tank_refill / rw_special_rug / rw_double_coin tanımlı; ekonomi sözleşmesi Unity kapısından sonra. `web-prototype/src/ui/session.ts`: coin yalnız bellekte oturum sayacı, "SONRAKİ HALI"da artar.
+  - K6 `CLAUDE.md` "Kapsam kilidi (v2)" + GDD §13 "v2 park yeri": koleksiyon, yükseltme ağacı, dükkân, günlük görev v1 dışı.
+  - K7 `web-prototype/src` içinde "kayıp eşya" (GDD §4) ve "özel halı" izi bulunamadı (arama).
+  - K8 GDD §9 "Dürüst not": D7 ve playtime riskli; "v1'de dönüş sebebi ince". K9: `config.ts` squeegeeSizes (yarıçap 1,4/2,1/3; dalga çarpanı 0,8/1/1,25; sızıntı çarpanı 0,35/1/2) + Ek A-9; yorumdaki "büyük boş halıda ≈ 2,3× az vuruş" ölçümü README'de yok.
+  - K10 Coin / yıldız hiçbir oyuncuda gözlenmedi; tek veri Nazım'ın notları (n=1, tasarımcı).
+- Gözlem (kanıttan çıkarım; davranış iddiası değil):
+  - G1 Coin üç kaynaktan akar: dökülme (tam dalga 18), perfect (5/10/15), bitiş (20). Perfect ×3 (15) tam dalganın ≈ %83'ü; GDD "küçük coin bonusu" der, kombo tavanında küçük değil. Bitiş bonusu ≈ bir tam dalga.
+  - G2 Dalga coin'i dökülen suya bağlı; halıdan sessizce akan su coin vermez (`config.ts` leakRing yorumu). Koddan okuma: halı başına coin ağırlıkla kir miktarına bağlı, beceri payı perfect + su kaybı. Ölçülmedi.
+  - G3 Coin'in harcama yeri yok, sayaç sayfa yenilenince sıfırlanır (K5). Kapsam kilidi (K6) tipik sink'lerin hepsini v1 dışında tutar: eksiklik ihmal değil kapsam sonucu; GC-017'ye kadar böyle.
+  - G4 Yıldızın tüketicisi yok (açma, ilerleme, ödül); yalnız sonuç ekranında bilgi. 3★ eşiği oyun içinde görünmez, sonuç ekranı nedeni söylemez (K2).
+  - G5 Hesap (config'ten; yalnız L2, kusursuz köpükleme = Nazım'ın tanımı): kusursuz oyun 0,71 harcar; 3★ en çok 0,78 harcamaya izin verir (kusursuzun ≈ ×1,10'u); tank ≈ ×1,41'de biter. 3★ bandı dar, 2★ bandı geniş. GDD'nin "%15–25 artan" iddiası (K4) 3★ eşiğine (0,22) denk düşer. GDD çarpan tablosu (L1 ×1,6) ile L2'de ölçülen ×1,41 birebir örtüşmüyor; seviye çarpanı koda girmemiş.
+  - G6 Near-miss iki ayrı şey: (a) 3★ sınırı: görünmez; (b) tank sıfırlanıp "%96 — bir leke kaldı" ekranı (GDD §5): görünür ve güçlü, ama yalnız tank 0 + çekilecek yer kalmamışsa tetiklenir (`rules.ts` shouldSoftStop).
+  - G7 Ödüllü doldurma: tank 0 iken 3★ zaten kapalı (son tank ≥ 0,22 gerekir) → doldurmanın yıldız maliyeti yok. Getirisi: kuru kirli yer kaldıysa halıyı bitirmek (1★ → 2★; bitiş +20 coin yalnız `completeLevel`'da, "böyle kalsın"da yok) ve kapanış. "Bu halı en çok 2★" bilgisinin oyuncuya nasıl gösterildiği doğrulanamadı.
+  - G8 Değişken ödül (kayıp eşya, özel halı) yok (K7): değişkenlik beceri ve kir kaynaklı, rastgele değil.
+  - G9 Boy (K9): yıldız tanka, tank köpüğe bağlı → boy yıldızı değiştirmez; zamanlayıcı yok → hızın doğrudan ödülü yok. Boy; vuruş sayısını, birikinti ve coin akışını etkiler. Perfect / kombo ile etkileşimi doğrulanamadı.
+- Hipotez / tahmin (hepsi **doğrulanamadı**):
+  - T1 [tahmin] Sink'siz coin ilk 2–3 halıda "+N" juice'u olarak çalışır (sayı, ses, uçuş); 10+ halıda ya da ikinci oturumda anlamı erir, dönüş sebebi olmaz. GDD §9'un kabul ettiği D7 zayıflığını büyütür.
+  - T2 [tahmin] Değeri belirsiz birimi ikilemek (rw_double_coin) düşük dönüşüm verir; ödüllü tekliflerin asıl çekimi kapanış (rw_tank_refill), coin değil.
+  - T3 [tahmin] Görünmez 3★ eşiği tank near-miss'in "bir daha" etkisini yok eder; görünür yapılırsa kaçırma dürtüsü doğar ama cezasız/rahat vaadini sertleştirebilir.
+  - T4 [tahmin] Kombo ×3 ≈ tam dalga ödülü; coin'le motive oyuncuyu "kenardan kenara düz çizgi" optimizasyonuna iter, rahatlatıcı döngü skor avına kayar.
+  - T5 [tahmin] Büyük boyun sızıntı maliyeti ek vuruşla dengelenmezse "kolay mod" baskın seçim olur; perfect'in iş ≥ 1 şartı büyükte kolay aşılırsa kombo coin'i boyla şişer. Boy başına coin/dk eşit mi olmalı: insan kararı.
+  - T6 [tahmin] Kreatifte (K1 sahnesi: +coin, PERFECT) coin vaadi, harcama yeri bulamayan oyuncuda beklenti boşluğu yaratabilir. A14 / M6'ya not; A13 kreatif kararı vermez.
+- Risk seviyesi: orta — M5-Web his kapısı için düşük (coin burada yalnız juice); asıl risk M7'de retention okunurken ve GC-017 yazılırken; yıldız / near-miss görünürlüğü ve boy-coin dengesi orta.
+- Önerilen deney (tasarım dayatmaz; karar insanın):
+  - E1 Kaynak dökümü: A5, dev panelinde (şemaya event eklemeden) halı başına coin'i dalga / perfect / bitiş ve boy olarak ayırıp gösterebilir; Nazım 5 halıda not alır → G2, T5.
+  - E2 Coin görünürlüğü: aynı iki halıyı (L2, L3) normal ve `?clean=1` (HUD / sayaç yok) ile oyna; "bir halı daha" isteği hangisinde? (n=1, tasarımcı yanlılığı: yalnız yön sinyali.)
+  - E3 3★ çizgisi: dev bayrağıyla tank çubuğuna işaret (A5 küçük iş); Nazım 3 halıda "çizgiye yakın kaçırma" anını işaretler: motive mi, sinir bozucu mu?
+  - E4 Sink beklentisi (GC-017 öncesi, kod yok): gerçek panelde (A15) tek soru "coin ile ne yapabilmeyi beklerdin?"; yanıtlar GC-017 girdisidir, sink seçimi kapsam kilidi gereği ayrı insan kararıdır.
+  - E5 Ödüllü doldurma: TANKI DOLDUR / BÖYLE KALSIN seçimini, halı yüzdesini ve gerekçeni 3 kez not et.
+- İnsan kapısında sorulacak soru (test kartına ek, en çok 2):
+  1. Sonuçtaki coin ve yıldız davranışını değiştirdi mi (örn. köpüğü tutumlu kullanmak)? Coin ile ne yapmayı beklerdin?
+  2. 2★ aldığında nedenini biliyor muydun; 3★ için neyi farklı yapacağını söyleyebilir misin?
+- Karar sahibi: insan (Nazım); ekonomi sözleşmesi GC-017 sahibi A3 + Nazım. A13'ün veto, eşik, bütçe yetkisi yok; M7'de A7 sonuçları eşik tablosuyla karşılaştırır.

@@ -21,10 +21,12 @@
     (gerekçe: 04-GDD §4 karar kutusu), sayısal zorluk eğrisi + FTUE, girdi/raycast kural düzeltmeleri,
     Shuffle kalıntısı çıkarıldı, event şeması dolduruldu. Onay ön koşulu: F-109 (referans oyunları oynama).
 - **Web prototip aşamasındaki oyun:** **Çekçek** (köpük + çekçekle halı yıkama, kirli su dalgası twist'i, şasi-lite)
-  - Kayıt: [games/cleaner/](games/cleaner/) · Oyun reposu: `game-cleaner` (Unity projesi yok; git deposu değil)
-  - Hat durumu: M0 🟡 (şasi `game-toy-pile/Assets/_Chassis` altında; sözleşme uyumu açık) · M1 ✅ · M2 ✅ (59/70,
-    rekabet vetosu override — 2026-11-24) · M3 🟡 (GDD v0.1 taslak + 2026-11-25 karar eki) · **M5-Web 🟡 (spike var;
-    kapsam: kahraman an + 15 sn video; dilim 1 planı Nazım onayı bekliyor)** · M6-Web 🔴 (kreatif testi = Unity kapısı)
+  - Kayıt: [games/cleaner/](games/cleaner/) · Oyun reposu: `game-cleaner` (git + GitHub, 2026-11-26; Unity projesi 2026-11-28, P0–P1 ✅)
+  - Hat durumu: M0 🟡 (şasi kopyası d10cc4b → `game-cleaner/Assets/_Chassis`, 2026-11-28; sözleşme farkları açık) · M1 ✅ · M2 ✅ (59/70,
+    rekabet vetosu override — 2026-11-24) · M3 🟡 (GDD v0.1 taslak + karar eki) · **M5-Web 🟡 (dilim 1 + dilim 2
+    kodu tamam; araç seçimi `manual` (2026-11-27); 2026-11-28: eski modlar silindi, görsel geçiş + ıslak-kuru makine kodu; yerel + telefon his testi bekliyor;
+    Unity hazırlığı kısmi override ile başladı; ekonomi sözleşmesi onaylı)** · M6-Web 🔴
+    (kreatif testi = Unity kapısı)
   - Yön (Nazım, 2026-11-25): web yalnız test prototipi, web'den gelir hedefi yok; gelir Faz 2'de mobilden.
     Kararlar: `game-cleaner/DECISIONS.md`.
 
@@ -86,8 +88,9 @@ Aktif kuyruk: [ACTIONS.md](ACTIONS.md) · Toy Pile görev detayı: `game-toy-pil
   [webpage_extract protokolü](agents/A2-radar/webpage-extract-protocol.md) hazır.
 - ⛔ Açık insan adımı: web prototipini tarayıcıda oynayıp M5-Web game-feel onayı vermek;
   web stub etkileşimleri CPI/LTV/ARPU kanıtı değildir.
-- Çekçek: fabrika işleri [ACTIONS.md](ACTIONS.md) F-113…F-118 · oyun içi kuyruk `game-cleaner/ACTIONS.md`
-  (GC-014…GC-018). İlk insan adımı: dilim 1 plan onayı.
+- Çekçek: fabrika işleri [ACTIONS.md](ACTIONS.md) F-113…F-119 · oyun içi kuyruk `game-cleaner/ACTIONS.md`
+  (GC-014…GC-019). Uzman review paketi (EXPERT_COUNCIL §7 pilotu): [games/cleaner/reviews/](games/cleaner/reviews/).
+  Sıradaki insan adımı: telefonda his testi (`game-cleaner/docs/M5-HUMAN-FEEL-TEST.md`, F-119).
 
 ## Repo durumu
 

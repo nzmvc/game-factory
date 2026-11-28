@@ -1,0 +1,42 @@
+# A10 Psychology Review — Çekçek (cleaner) — M5-Web
+
+- Tarih: 2026-11-27
+- Uzman ajan: A10 Davranış / Psikoloji (belge ve config okuması; oyun oynanmadı, gerçek oyuncu gözlemi yok)
+- İncelenen çıktı: M5-Web prototipi — GDD v0.1 + Ek A-1…A-9, `web-prototype/README.md`, `config.ts`, `docs/M5-HUMAN-FEEL-TEST.md`. Varsayılan `manual` (KÖPÜK / ÇEKÇEK düğmeleri). Çekçek 3 boy çalışma ağacında, commit'siz.
+- Kanıt (yollar `game-cleaner/` köküne göre; yalnız dosyada yazanlar):
+  - K1 `docs/04-GDD-v0.1.md` Ek A-3, A-6: L1 köpüklü açılır, ilk dokunuş çekçek, ilk dökülme ≤ 10 sn; tek satır ipucu "Köpük hazır — çek!" (`web-prototype/src/ui/strings.ts` hint.level1) ilk vuruşta söner.
+  - K2 `docs/04-GDD-v0.1.md` Ek A-2 + `DECISIONS.md` 2026-11-27: `manual` seçildi; tank boşken KÖPÜK devre dışı, araç ÇEKÇEK'e döner; dokunma kayması 72 → 44 px. Kaynak: Nazım'ın tek telefon notu.
+  - K3 `web-prototype/README.md` "Nazım için his testi" madde 17, 19 + Ek A-1/A-7: tank yalnız köpük harcar; tank 0 → HUD'da isteğe bağlı "TANKI DOLDUR" (ödüllü, stub); L2 ipucu "KÖPÜK seçili — halıyı köpükle, sonra ÇEKÇEK'e geç". Düğmeler manual modda hep görünür.
+  - K4 `web-prototype/src/core/config.ts` waveLeakPerCell / waveLeakFree / waterDoneMax + Ek A-5: yoruma göre dolu dalgayla 40 hücrelik vuruş ≈ 1 tam dalga sızdırır; küçük dalga (≤ 0,12) sızdırmaz; kalan su > 0,05 ise halı bitmez (yorum: eşik "gözle görünmez toz").
+  - K5 `DECISIONS.md` 2026-11-26 (Ek A-8): Nazım notu "her şeyi temizledim zannediyorum, oyun kalıyor"; çözüm: %90 sonrası 1 sn boşta → nabızlı halkalar + ipucu. Bitiş eşiği üç ayrı değer (GDD %100, şema %99,5, kod 0,985; Ek A "Sonuçlar" 7).
+  - K6 `config.ts` squeegeeSizes + Ek A-9 + `DECISIONS.md` 2026-11-27: küçük/orta/büyük (yarıçap 1,4/2,1/3; sızıntı çarpanı 0,35/1/2); seçili ÇEKÇEK düğmesine tekrar basma boyu döndürür; büyük boy "çok taşar". README'de boy bölümü henüz yok.
+  - K7 `web-prototype/README.md` "Durum": arayüz ajan tarafından hiçbir tarayıcıda oynanmadı; his testi koşulmadı. Tek davranış verisi Nazım'ın kendi notları (n=1, tasarımcı; "ilk kez görme" etkisi ondan alınamaz).
+  - K8 `docs/01-psikoloji-pazar-analizi.md` §1: PowerWash çalışmasında etki küçük [güçlü]; oyuncular kendi hızını ister, reklam yoğunluğu rahatlama vaadini bozar [orta]. Harici veri; bu oyunda ölçülmedi.
+  - K9 `web-prototype/src` içinde GDD §4 "kayıp eşya" (değişken ödül) izi bulunamadı (arama).
+- Gözlem (kanıttan çıkarım; davranış iddiası değil):
+  - G1 L1 yalnız "çek" eylemini ister; zincirin köpük halkası L1'de oynanmaz, bütün zincir L2'de ilk kez gelir. L1'de ikinci düğme de görünür ama gerekmez (K3).
+  - G2 L2 aynı anda dört yeni şey getirir: kuru halı, köpükleme, iki düğme, tank çubuğu (K1, K3). Sürtünmenin yoğunlaştığı yer.
+  - G3 Tank yalnız köpüğü kısıtlar; en tatmin edici faz (çekçek) kaygısızdır. Azalan çubuk, "cezasız, zamansız" vaadinin (K8) tek yumuşak kısıtıdır.
+  - G4 Sızıntı (K4), GDD'nin hedef becerisi "uzun, kesintisiz çekiş"i hem ödüllendirir (büyük dökülme, perfect) hem en çok birikinti ürettirir; boy büyüdükçe bu iç gerilim artar (K6).
+  - G5 "Bitmiyor" anında yardım (halka) ancak 1 sn durunca gelir; su kilidinin eşiği gözle ayırt edilemeyebilir (K4, K5). Nazım bu anı bir kez bildirdi.
+  - G6 TANKI DOLDUR, tank sıfırlandığı anda, halı büyük ölçüde temizken sunulur; oyuncu başlatır, zorlama yok (Ek A-7).
+  - G7 Değişken ödül web'de yok (K9); GAME_FACTORY §6 cetvelinde istenen madde bu prototipte karşılanmıyor. Bilinçli erteleme kaydı bulunamadı.
+  - G8 Boyla birlikte görünür düğme 2, durum 4 (KÖPÜK, ÇEKÇEK × 3 boy); "tekrar bas = boy" davranışı yalnız metinde, oynanmadı. CLAUDE.md kapsam kilidi uyarlaması telefon testine bağlı (DECISIONS 2026-11-27).
+- Hipotez / tahmin (hepsi **doğrulanamadı**; gerçek oyuncu verisi yok):
+  - T1 [tahmin] İlk 3 sn okunur: kirli desen + köpüklü yüzey + tek ipucu tek eylem söylüyor. L1'deki fazladan düğme dikkat bölebilir; ses/titreşim kapalıysa dökülme anının yarısı kaybolur.
+  - T2 [tahmin] L2, ilk oturum terkinin en olası noktası; "parmakla sür" bekleyen oyuncuda ilk kez "yanlış araç" hatası mümkün olur. Nabızlı dürtmenin yetip yetmediği bilinmiyor.
+  - T3 [tahmin] Azalan tank çubuğu bazı oyuncuları köpüğü tutumlu kullanmaya iter; "bol köpük" hazzı kısılır.
+  - T4 [tahmin] Sızan su, "ustalığımın sonucu" okunursa yetkinlik; "oyun beni uğraştırıyor" okunursa ceza/yorgunluk. Büyük boyda ikincisi daha olası. Nazım isteği (A-5) n=1 destek, genelleme değil.
+  - T5 [tahmin] Boyla agency artar (kenar için küçük, hız için büyük = kendi hızını seçmek, K8 ile uyumlu); gizli "tekrar bas" etkileşimi bulunamayabilir ya da yanlışlıkla tetiklenebilir.
+  - T6 [tahmin] Halı temiz görünüp bitmiyorsa oyuncu hatayı kendinde ya da oyunda arar: rahatlatıcı bir oyunda en kırılgan duygu anı.
+  - T7 [tahmin] Zirve motivasyonda sunulan ödüllü doldurma "kapanış satın alma" gibi çalışır; ilk halılarda sorun değil, sık tekrar rahatlama vaadini aşındırır (K8).
+- Risk seviyesi: orta — ilk 3 sn düşük görünüyor (tahmin); L2 yoğunluğu, sızıntı/ceza dengesi ve "bitmiyor" anı orta; üçü de doğrulanmadı.
+- Önerilen deney (Nazım'ın 10 dk'lık testini bozmadan; ek iş ≤ 5 dk):
+  - D1 Sürtünme günlüğü: takıldığın her an için tek satır (yaklaşık saniye, ne yapıyordun, ne hissettin); özellikle L2'nin ilk 30 sn'si, ilk tank bitişi, ilk "bitmiyor", istemeden boy değişimi.
+  - D2 Sızıntı karşılaştırması: aynı halıda (L2) bir tur uzun-kesintisiz, bir tur kısa-orta çekiş; ardından aynı halıda orta ve büyük boy. Hangisi tatmin, hangisi "iş"? (`docs/05-WEB_GAME_FEEL_PASS.md` soru 2 ile örtüşür.)
+  - D3 Bitiş: halıyı %90'a getir, halka çıkmadan son lekeyi kendin bulmaya çalış; "neden bitmiyor" dediğin süreyi not et.
+  - D4 İlk 3 sn Nazım'la ölçülemez (oyunu biliyor): `a15-gamer-panel-review.md` senaryosuna bağlanır.
+- İnsan kapısında sorulacak soru (test kartına ek, en çok 2):
+  1. Kirli su yanlara taşınca bunu "ustalık gerektiren iş" mi, "oyun beni uğraştırıyor" mu diye hissettin? (Hangi boyda, hangi an?)
+  2. Halı temiz görünüp bitmediğinde halkalar gelmeden önce kaç saniye bekledin ve ne düşündün?
+- Karar sahibi: insan (Nazım). A10'un veto, eşik, bütçe yetkisi yok; his kapısı kararı `docs/M5-HUMAN-FEEL-TEST.md` §4–5'te. Bu review üretim ajanına (A1/A5) girdi olarak bağlanır, zorunlu gereksinim değildir.

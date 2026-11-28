@@ -49,6 +49,7 @@
 | F-119 | **M5-Web human feel gate:** public URL'de `contextual`, `auto-phase`, `manual` modlarını karşılaştır; K1–K3 capture'larını izle; sonucu `game-cleaner/DECISIONS.md`'ye kaydet. *2026-11-27: mod seçildi (`manual`); kart yalnız `manual` + çekçek boyları için doldurulur. Girdi: uzman review paketi [games/cleaner/reviews/](games/cleaner/reviews/)* | M5-Web | Nazım | ⛔ insan oynama testi bekliyor |
 | F-120 | İnsan sonucu olumluysa K1–K3 üzerinden M6 kreatif/CPI test brief'i hazırla; bütçe ve kanal onayı olmadan kampanya başlatma | M6-Web | A6 + Nazım | 🔒 F-119 + bütçe onayı |
 | F-121 | M6 kreatif testi geçerse Unity Port Kapısı'nı değerlendir; aksi halde tek polish/kill raporu | M5-Unity | A5/A7 + Nazım | 🔒 F-120 sonucu |
+| F-122 | **Web ↔ Unity eşzamanlılık** ([ADR-0007](docs/decisions/ADR-0007-web-unity-eszamanlilik.md), taslak): Çekçek pilotu (web önde, Unity izler; `game-cleaner` GC-022, `docs/09`). Pilot sonucu → WORKFLOW Aşama 7 alt bölümü + şablon belgesi | M5-Web / M5-Unity | A5 + Nazım | ⏳ pilot (2026-11-28); değerlendirme Çekçek Unity P4 ya da ilk 5 ortak iş |
 
 ## Kural
 

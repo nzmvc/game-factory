@@ -14,6 +14,7 @@ büyüyen **kirli su dalgası** — uzun, kesintisiz çekişle halının kenarı
 | Web prototip | `game-cleaner/web-prototype/` — React + TypeScript + Canvas 2D; reklam yalnız stub. Araç seçimi iki düğme (`manual`); kayıt modu `?capture=k1\|k2\|k3` |
 | Uzman review | [reviews/](reviews/) — EXPERT_COUNCIL §7 pilot paketi (A10–A16), 2026-11-27 |
 | İnsan test kartı | `game-cleaner/docs/M5-HUMAN-FEEL-TEST.md` |
+| Web ↔ Unity | Web önde, Unity izler (Nazım, 2026-11-28; pilot) — `game-cleaner/docs/09-WEB-UNITY-ESZAMANLILIK.md`, fabrika [ADR-0007](../../docs/decisions/ADR-0007-web-unity-eszamanlilik.md) (taslak), F-122 |
 | Seçim kaydı | 59/70 — rekabet = 1 vetosu **bilinçli override** (Nazım, 2026-11-24); sigortası kreatif testi ([DECISIONS.md](../../DECISIONS.md)) |
 | Oyun içi kararlar | `game-cleaner/DECISIONS.md` (2026-11-25: yön düzeltmesi + 8 karar) |
 | Üretim aracı | Claude Code *(web spike'ını Manus yazdı)* |

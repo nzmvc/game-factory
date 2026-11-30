@@ -149,7 +149,7 @@
           "durum": "bitti",
           "basladi": "2026-11-24",
           "bitti": "2026-11-29",
-          "not": "His kapısı ikinci turda geçti (2026-11-29; ilk tur geçmedi → polish GC-024). Ekonomi (GC-017) web kodu tamam (2026-11-30), telefon testi bekliyor; kapı değildir"
+          "not": "His kapısı ikinci turda geçti (2026-11-29; ilk tur geçmedi → polish GC-024). Ekonomi (GC-017) web kodu tamam (2026-11-30), telefon testi bekliyor; kapı değildir. Dil desteği (GC-025, 9 dil, EN varsayılan) web kodu tamam (2026-11-30); telefon testi + anadili gözden geçirme bekliyor; Unity P4 borcu"
         },
         "M6-Web": {
           "durum": "suruyor",
@@ -159,7 +159,7 @@
         "M5-Unity": {
           "durum": "suruyor",
           "basladi": "2026-11-28",
-          "not": "Override genişledi (2026-11-29): P2 (oyun mantığı C# portu) kreatif testle paralel; P3–P5 test sonucunu bekler. P0–P1 tamam (EditMode 41/41); P2a (belirlenimci matematik) + P2b (rules + spots) ✅ EditMode 79/79 (2026-11-30); sırada P2c"
+          "not": "Override genişledi (2026-11-29): P2 (oyun mantığı C# portu) kreatif testle paralel; P3–P5 test sonucunu bekler. P0–P1 tamam (EditMode 41/41); P2a (belirlenimci matematik) + P2b (rules + spots) ✅ EditMode 79/79; P2c (game + ekonomi çekirdeği) ✅ EditMode 101/101 (2026-11-30); sırada P2d"
         },
         "M6-Unity": {
           "durum": "baslamadi"
@@ -177,7 +177,7 @@
         "bekleyen": "2026-11-29",
         "onkosul": "K1–K3 videoları (game-cleaner GC-010; kayıt modu hazır)"
       },
-      "sonraki_adim": "Unity P2c (game.ts portu) ∥ ekonomi telefon testi (GC-017) ∥ K1–K3 video (coin sayıları değişti) → kreatif test bütçe + kanal onayı (F-116) → sonuç Unity Port Kapısı (P3–P5)",
+      "sonraki_adim": "Unity P2d (tekrar fikstürleri + K1–K3 pinleri C#'ta) ∥ ekonomi + dil telefon testi (GC-017, GC-025) ∥ K1–K3 video (coin sayıları değişti) → kreatif test bütçe + kanal onayı (F-116) → sonuç Unity Port Kapısı (P3–P5)",
       "oldurme_kosulu": "Kreatif testi eşiği geçilmezse iterasyon hakkı yok → ÖLDÜR (aday kartı koşulu)",
       "uyari": [
         "Efor kaydı yok: M5-Web tavanıyla (ops/esikler.md) karşılaştırma yapılamıyor",

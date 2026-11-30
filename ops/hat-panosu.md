@@ -8,7 +8,7 @@
 
 ## Özet
 - Aktif oyun: 2 · insan kapısında bekleyen: 2 · pazar testinden geçen: 0
-- Geri besleme: yeni 21 · kabul 0 · işlendi 0 · red 0
+- Geri besleme: yeni 24 · kabul 0 · işlendi 0 · red 0
 
 ## Hat
 | Oyun | M0 | M1 | M2 | M3 | M4 | M5-Web | M6-Web | M5-Unity | M6-Unity | M7 | M8 | Sıradaki kapı | Sahip | Kapıda |
@@ -47,7 +47,7 @@
 ### Çekçek — squeegee_wash — köpük + çekçekle halı yıkama
 - Repo `game-cleaner` · [durum kartı](../games/cleaner/README.md) · yeşil ışık 2026-11-24 · skor 59/70 — rekabet vetosu override · durum aktif
 - Konum: M6-Web (Kreatif testi) — aşamada 1 gün
-- Sıradaki adım: Unity P2c (game.ts portu) ∥ ekonomi telefon testi (GC-017) ∥ K1–K3 video (coin sayıları değişti) → kreatif test bütçe + kanal onayı (F-116) → sonuç Unity Port Kapısı (P3–P5)
+- Sıradaki adım: Unity P2d (tekrar fikstürleri + K1–K3 pinleri C#'ta) ∥ ekonomi + dil telefon testi (GC-017, GC-025) ∥ K1–K3 video (coin sayıları değişti) → kreatif test bütçe + kanal onayı (F-116) → sonuç Unity Port Kapısı (P3–P5)
 - Öldürme koşulu: Kreatif testi eşiği geçilmezse iterasyon hakkı yok → ÖLDÜR (aday kartı koşulu)
 - Uyarılar:
   - Efor kaydı yok: M5-Web tavanıyla (ops/esikler.md) karşılaştırma yapılamıyor
@@ -60,9 +60,9 @@
 | M2 Seçim | ✅ bitti · bitiş 2026-11-24 | 59/70; rekabet vetosu override |
 | M3 GDD | 🟡 sürüyor · başladı 2026-11-23 | GDD v0.1 + karar eki (Ek A); v1.0 onayı açık (GC-004) |
 | M4 Görsel | ⬜ başlamadı | Web prototipte yüzey prosedürel |
-| M5-Web Web prototip | ✅ bitti · 2026-11-24 → 2026-11-29 | His kapısı ikinci turda geçti (2026-11-29; ilk tur geçmedi → polish GC-024). Ekonomi (GC-017) web kodu tamam (2026-11-30), telefon testi bekliyor; kapı değildir |
+| M5-Web Web prototip | ✅ bitti · 2026-11-24 → 2026-11-29 | His kapısı ikinci turda geçti (2026-11-29; ilk tur geçmedi → polish GC-024). Ekonomi (GC-017) web kodu tamam (2026-11-30), telefon testi bekliyor; kapı değildir. Dil desteği (GC-025, 9 dil, EN varsayılan) web kodu tamam (2026-11-30); telefon testi + anadili gözden geçirme bekliyor; Unity P4 borcu |
 | **M6-Web Kreatif testi** | 🟡 sürüyor · başladı 2026-11-29 | K1–K3 videoları (GC-010, Nazım) → kreatif test bütçe + kanal onayı (GC-011, F-116); sonuç = Unity Port Kapısı (P3–P5) |
-| M5-Unity Unity port | 🟡 sürüyor · başladı 2026-11-28 | Override genişledi (2026-11-29): P2 (oyun mantığı C# portu) kreatif testle paralel; P3–P5 test sonucunu bekler. P0–P1 tamam (EditMode 41/41); P2a (belirlenimci matematik) + P2b (rules + spots) ✅ EditMode 79/79 (2026-11-30); sırada P2c |
+| M5-Unity Unity port | 🟡 sürüyor · başladı 2026-11-28 | Override genişledi (2026-11-29): P2 (oyun mantığı C# portu) kreatif testle paralel; P3–P5 test sonucunu bekler. P0–P1 tamam (EditMode 41/41); P2a (belirlenimci matematik) + P2b (rules + spots) ✅ EditMode 79/79; P2c (game + ekonomi çekirdeği) ✅ EditMode 101/101 (2026-11-30); sırada P2d |
 | M6-Unity Mobil test | ⬜ başlamadı |  |
 | M7 Karar | ⬜ başlamadı |  |
 | M8 Yayın | ⬜ başlamadı |  |
@@ -71,10 +71,10 @@
 | Oyun | yeni | kabul | işlendi | red | toplam |
 |---|--:|--:|--:|--:|--:|
 | Arrow Puzzle | 0 | 0 | 0 | 0 | 0 |
-| Çekçek | 21 | 0 | 0 | 0 | 21 |
-| **Toplam** | **21** | **0** | **0** | **0** | **21** |
+| Çekçek | 24 | 0 | 0 | 0 | 24 |
+| **Toplam** | **24** | **0** | **0** | **0** | **24** |
 
-Tür: ders 6 · şasi 2 · şablon 4 · araç 6 · süreç 3
+Tür: ders 6 · şasi 3 · şablon 5 · araç 7 · süreç 3
 
 ## Alan sözlüğü
 - `guncelleme · guncelleyen` — Verinin en son elle güncellendiği gün ve güncellemeyi yapan; veri neye dayanıyor (not).

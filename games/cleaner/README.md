@@ -1,6 +1,6 @@
 # Çekçek (çalışma adı) — Durum Kartı
 
-**Son güncelleme:** 2026-11-28 · **Durum:** 🟢 Aktif (M5-Web — yerel + telefon his testi; Unity hazırlığı paralel)
+**Son güncelleme:** 2026-11-29 · **Durum:** 🟢 Aktif (M6-Web — his kapısı ikinci turda geçti, 2026-11-29 → K1–K3 videoları + kreatif test; Unity P2 paralel, override genişlemesi)
 
 Köpükle + çekçekle halı yıkama; tek parmak, portre, hyper-casual. Twist: çekçeğin önünde
 büyüyen **kirli su dalgası** — uzun, kesintisiz çekişle halının kenarından dökülür.
@@ -25,12 +25,16 @@ büyüyen **kirli su dalgası** — uzun, kesintisiz çekişle halının kenarı
   hedefi yok**; portal yayını ve portal SDK'sı yapılmaz.
 - Gelir hedefi **Faz 2'de, mobilden** — oyun ilk çıktığında değil. *(Ajan yorumu: Faz 2 =
   M7'de BÜYÜT kararından sonraki gerçek SDK + soft launch aşaması.)*
-- Sıra (güncel, 2026-11-28): uzman paketi ✅ → eğri + kuruma ✅ → eski modların silinmesi ✅ → görsel
+- Sıra (güncel, 2026-11-29): telefon his testi geçmedi (27,5/40) → tek polish turu GC-024 ✅ (web) → tekrar his testi ✅ geçti → Unity P2 (override genişlemesi) ∥ ekonomi web'de (GC-017) ∥ videolar → kreatif test → Unity P3–P5. Önceki (2026-11-28): uzman paketi ✅ → eğri + kuruma ✅ → eski modların silinmesi ✅ → görsel
   geçiş (kod ✅) → ıslak-kuru makine (kod ✅) → yerel + telefon testi → Unity hazırlığı (kısmi override,
   oyun reposu DECISIONS 2026-11-28; P0–P1 ✅) ∥ videolar + kreatif test. Ekonomi sözleşmesi öne alındı ve onaylandı (GC-017, oyun reposu `docs/08`; kod Unity P2+). Önceki: telefonda his testi → görsel geçiş, yalnız kahraman an (GC-019) → 15 sn video → kreatif testi (bütçe +
   kanal onayı ayrıca) → ekonomi sözleşmesi → Unity portu.
 
 ## Hat konumu
+
+> **Güncel aşama durumu [hat panosundadır](../../ops/hat-panosu.md)** (kaynak `ops/hat-durumu.json`; ADR-0008).
+> Aşağıdaki zincir ve tablo 2026-11-28 itibarıyla panoyla birebir değildir (ör. M5-Unity hazırlığı başladı);
+> karta yalnız oyuna özgü notlar kalacak şekilde sadeleştirilecek (fabrika ACTIONS F-126).
 
 ```
 M0 🟡 → M1 ✅ → M2 ✅ → M3 🟡 → M4 🔴 → M5-Web 🟡 → M6-Web 🔴 → M5-Unity 🔴 → M6 🔴 → M7 🔴 → M8 🔴

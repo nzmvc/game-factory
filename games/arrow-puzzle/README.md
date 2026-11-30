@@ -15,6 +15,9 @@ Geleneksel ok bulmaca oyunlarına zincirleme uçuş kombosu ve son okta tüm sah
 
 ## Hat konumu
 
+> **Güncel aşama durumu [hat panosundadır](../../ops/hat-panosu.md)** (kaynak `ops/hat-durumu.json`; ADR-0008).
+> Aşağıdaki zincir bayat olabilir; sadeleştirme: fabrika ACTIONS F-126.
+
 ```
 M0 ✅ → M1 ✅ → M2 ✅ → M3 🔴 → M4 🔴 → M5 🔴 → M6 🔴 → M7 🔴 → M8 🔴
                        GDD aşaması bekliyor

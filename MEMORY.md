@@ -4,7 +4,11 @@
 > CONTEXT.md "şu an"ı, DECISIONS.md "neye karar verildiğini", bu dosya
 > "**ne öğrenildiğini**" tutar. Öldürülen oyunların ayrıntılı kaydı: [ops/kill-log.md](ops/kill-log.md)
 
-**Son güncelleme:** 2026-07-14
+**Son güncelleme:** 2026-11-28
+
+> **Giriş kapısı:** oyunlardan gelen bulgular önce [ops/geri-besleme.md](ops/geri-besleme.md) defterine düşer
+> (tek satır, `yeni`). Nazım'ın ayıklamasında `kabul` edilen **dersler** buraya taşınır; şasi, şablon ve araç
+> bulguları kendi işine gider ([WORKFLOW](WORKFLOW.md) §5). Bu dosya süzülmüş hafızadır, gelen kutusu değildir.
 
 ---
 
@@ -24,6 +28,8 @@
 | 2026-07-11 | Çalışan ama kurgu veriyle karar veren otomasyon, çalışmayan otomasyondan tehlikelidir (AOS_ORCHESTRATOR simüle veri + çelişen cetvel). | [archive/aos-gemini/](archive/aos-gemini/) |
 | 2026-07-11 | İki paralel skorlama cetveli fabrikayı ikiye böler; cetvel tek dosyada yaşar, koda gömülmez. | main_analysis §1.1 karar 3 |
 | 2026-07-12 | Doküman setinde birden çok "tek doğruluk kaynağı" iddiası birikiyor; hiyerarşi açıkça yazılmalı. | [ADR-0003](docs/decisions/ADR-0003-dogruluk-hiyerarsisi.md) |
+| 2026-11-28 | Bir kural, işin yapıldığı repoda yazılı değilse işlemez. "Her oyun buraya ders bırakır" kuralı yalnız fabrika reposundaydı; oyun reposunun kuralları bunu söylemiyordu. Sonuç: 2026-07-14 ile 2026-11-28 arasında bu dosyaya tek satır düşmedi, oysa Çekçek aynı dönemde 14 aktarılabilir bulgu üretti. Bundan sonra: yukarı akış kuralı oyun reposunun CLAUDE.md'sinde durur, her iş paketi sonunda tek soruyla tetiklenir. | [ADR-0008](docs/decisions/ADR-0008-geri-besleme-ve-hat-panosu.md) · [ops/geri-besleme.md](ops/geri-besleme.md) |
+| 2026-11-28 | Aynı durum bilgisi birden çok dosyada elle tutulursa ayrışır: hat konumu beş yerde yazılıydı, kayıt defteri ile CONTEXT iki oyunda farklı aşama gösteriyordu; bir oyun reposunun AGENTS'ı dört gün önce kapanmış kapıyı açık gösteriyordu. Bundan sonra: aşama durumu tek veri dosyasında, görünümler ondan üretilir. | [ADR-0008](docs/decisions/ADR-0008-geri-besleme-ve-hat-panosu.md) |
 
 ## Üretim / teknik dersler
 

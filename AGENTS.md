@@ -1,6 +1,6 @@
 # AGENTS — Ajan Mimarisi
 
-**Son güncelleme:** 2026-11-26 · Rol kartları: [AGENT_ROLES.md](AGENT_ROLES.md) · Spec'ler: [agents/](agents/)
+**Son güncelleme:** 2026-11-28 · Rol kartları: [AGENT_ROLES.md](AGENT_ROLES.md) · Spec'ler: [agents/](agents/)
 
 Bu dosya ajanların **nasıl çalıştığını** tanımlar: organizasyon, haberleşme, yetki
 sınırları, doğrulama. Kim olduklarını AGENT_ROLES.md tanımlar.
@@ -47,6 +47,10 @@ A6 Test ──kreatif brief + kampanya sonuçları──▶ games/<oyun>/test/
 A7 İnfaz ──karar raporu──▶ games/<oyun>/test/ + ops/kill-log.md
                                                           │
 A8 ASO ──store paketi──▶ games/<oyun>/aso/
+
+Geri dönüş kanalı (her ajan, her aşama — ADR-0008):
+işi yapan ajan ──aktarılabilir bulgu (tek satır)──▶ ops/geri-besleme.md ──Nazım ayıklar──▶ MEMORY · templates · şasi işi
+işi yapan ajan ──aşama / kapı / sıradaki adım──▶ ops/hat-durumu.json ──tools/pano.mjs──▶ ops/hat-panosu.md
 ```
 
 Kural: bir ajanın çıktısı, sonraki ajanın **girdi şemasına** uymuyorsa hat durur;
@@ -60,15 +64,19 @@ uymayan çıktı "tamamlandı" sayılmaz.
 | A2 Radar | ops/esikler.md · schemas/ | radar/taramalar/ | Aday kartına kanıtsız veri yazmak |
 | A3 GDD | brief + strateji + templates | games/*/gdd.md | Kapsamı 2 hafta tavanının üstüne çıkarmak |
 | A4 Görsel | gdd.md | games/*/stil-rehberi.md, asset listesi, games/*/gorsel/ (Stitch HTML/JPG ve promptlar) | Store asset'ine CPI testinden önce efor |
-| A5 Kod | gdd + şablon promptlar | **Oyun reposu** & **Web Prototip** (Babylon.js + React) | Bu repoda Unity kodu yazmak; şasiyi oyuna göre değiştirmek |
+| A5 Kod | gdd + şablon promptlar | **Oyun reposu** & **Web Prototip** (Babylon.js + React) · bu repoda yalnız: `ops/geri-besleme.md`'ye satır, `ops/hat-durumu.json`'da kendi oyununun kaydı | Bu repoda Unity kodu yazmak; şasiyi oyuna göre değiştirmek; oyun oturumundan şablon/şema/spec/kural değiştirmek |
 | A6 Test | gdd + kreatif analiz | games/*/test/ | Kampanyayı bütçe onayı olmadan başlatmak |
 | A7 İnfaz | test verileri + ops/esikler.md | karar raporu · ops/kill-log.md | Eşik yumuşatmak; karar vermek |
 | A8 ASO | oyun + karar raporu | games/*/aso/ | Yayın onayı olmadan store işlemi |
-| A9 Doküman | Tüm repo | CONTEXT/ACTIONS/MEMORY · docs/ · link/şema bakımı | İçerik kararı almak; eşik/kural değiştirmek |
+| A9 Doküman | Tüm repo | CONTEXT/ACTIONS/MEMORY · docs/ · link/şema bakımı · geri besleme ayıklama hazırlığı · hat panosu tutarlılığı | İçerik kararı almak; eşik/kural değiştirmek; geri besleme satırını `kabul` / `red` yapmak |
 | A10–A16 Uzman Konseyi | İlgili makine çıktısı · GDD · capture · test verisi · önceki review'lar | `games/*/reviews/<uzman>-review.md` | Karar/veto vermek; eşik değiştirmek; bütçe/kampanya/store işlemi başlatmak |
 
 Ortak sınır: `ops/esikler.md`, `GAME_FACTORY.md` değişmez kuralları ve `schemas/`
 yalnız insan onaylı ADR ile değişir.
+
+Ortak yetki (tüm ajanlar): `ops/geri-besleme.md`'ye satır **ekleyebilir** (durum `yeni`); satır silemez,
+durumunu `kabul` / `red` yapamaz. Aşamasını değiştirdiği oyunun `ops/hat-durumu.json` kaydını günceller.
+Süreç: [WORKFLOW.md](WORKFLOW.md) §5–§6.
 
 ## 4. Çapraz doğrulama
 
@@ -95,7 +103,7 @@ yalnız insan onaylı ADR ile değişir.
 
 - Bu repoda oturum açan Claude Code, [CLAUDE.md](CLAUDE.md) anayasasına tabidir ve
   görev hangi ajana aitse o spec'i yükler.
-- `.claude/commands/` sık akışları kısayola bağlar (`/new-game`, `/radar`, `/durum`).
+- `.claude/commands/` sık akışları kısayola bağlar (`/new-game`, `/radar`, `/durum`, `/retro`).
 - `.claude/agents/` bazı ajanların Claude Code subagent tanımlarını içerir
   (ör. A2 radar taraması arka planda ayrı bağlamda koşabilir).
 - Faz 3'te orkestrasyon SDK'sı seçilir (bkz. ROADMAP.md); ajan spec'leri aynen taşınır.

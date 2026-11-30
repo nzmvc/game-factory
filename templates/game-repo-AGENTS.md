@@ -22,6 +22,14 @@
 - Bir prompt = bir iş paketi; sonunda değişen dosyalar + commit mesajı önerisi.
 - Unity Editor işleri "İNSAN GÖREVİ" başlığıyla ayrı listelenir.
 
+## Fabrikaya geri besleme (GameFactory ADR-0008)
+Kuralın tamamı bu reponun CLAUDE.md'sindedir. Özet:
+- Her iş paketi sonunda süzgeç: bu bulgu farklı mekanikli bir oyunda da çıkar mı? Çıkarsa
+  GameFactory `ops/geri-besleme.md`'ye tek satır (şasi bulgusu dahil; şasi koduna dokunma).
+- Aşama, kapı ya da sıradaki adım değişince GameFactory `ops/hat-durumu.json`'da oyunun kaydı + `node tools/pano.mjs`.
+- Fabrikanın şablon, şema, spec, eşik ve kural dosyaları bu repodaki işin parçası olarak değiştirilmez.
+- Rapor: "Fabrikaya: GB-0xx" ya da "Fabrikaya: yok".
+
 ## Yasaklar
 - Multiplayer, meta katman, gerçek reklam/IAP SDK'sı, sunucu (v2).
 - Editor dışında çalışmayan kod bırakma; her adım cihaz build'iyle uyumlu.

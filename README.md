@@ -5,7 +5,7 @@
 Her oyun bir ürün denemesidir: hızlı üret → gerçek parayla test et → **ÖLDÜR ya da BÜYÜT**.
 Mobil oyun bir "oyun yapma" işi değil, kullanıcı edinme işidir; tek denklem: **LTV > CPI**.
 
-> **Durum:** güncel durum için tek kaynak → [CONTEXT.md](CONTEXT.md)
+> **Durum:** güncel durum için tek kaynak → [CONTEXT.md](CONTEXT.md) · tüm oyunların hat üzerindeki yeri → [ops/hat-panosu.md](ops/hat-panosu.md)
 
 ---
 
@@ -57,8 +57,14 @@ Claude dışı kod ajanları (Antigravity vb.) için giriş noktası: [AGENTS.md
 karşılaştırma raporu üretir → nihai kararı Nazım verir → ÖLDÜR ise kill-log + ders MEMORY'ye.
 
 ### S5 — Durum kontrolü / bakım
-`/durum` → tek ekran durum raporu + tutarlılık denetimi (kırık link, bayat tarih,
-çelişen durum dosyaları).
+`/durum` → hat panosunu tazeler (`node tools/pano.mjs`), tek ekran durum raporu verir (önce en uzun
+bekleyen insan kapısı) + tutarlılık denetimi (kırık link, bayat tarih, çelişen durum dosyaları).
+Büyük resim: [ops/hat-panosu.md](ops/hat-panosu.md) · görsel sürüm `website/pano.html`.
+
+### S5b — Oyundan fabrikaya geri besleme
+Oyun reposundaki oturum, başka oyunda da işe yarayacak her bulguyu [ops/geri-besleme.md](ops/geri-besleme.md)
+defterine tek satır yazar. İnsan kapısı kapanırken `/retro <oyun>` → satırlar ayıklanır, Nazım `kabul` / `red`
+der; kabul edilen ders MEMORY'ye, şablon ve şasi bulgusu kendi işine gider ([WORKFLOW.md](WORKFLOW.md) §5).
 
 ### S6 — Süreç/standart değiştirmek
 Eşik, şema, şablon veya kural değişikliği = ADR: [docs/decisions/_sablon.md](docs/decisions/_sablon.md)
@@ -96,6 +102,10 @@ GameFactory/
 ├── games/               # oyun kayıt defteri; oyun başına brief + durum (kod ayrı repoda)
 ├── radar/               # M1 haftalık tarama çıktıları + aday kartları (analist yazar)
 ├── ops/                 # esikler.md (TARTIŞILMAZ) · roller.md (RACI) · kill-log.md
+│                        # hat-durumu.json (hat durumunun TEK kaynağı) → hat-panosu.md (üretilir)
+│                        # geri-besleme.md (oyunlardan fabrikaya gelen bulgular; gelen kutusu)
+├── tools/               # pano.mjs — hat panosu üreticisi (bağımlılıksız; bu repodaki tek betik, ADR-0008)
+├── website/             # metodoloji sitesi + pano.html (üretilir)
 ├── docs/                # strateji dokümanları, ADR kayıtları, standartlar
 ├── orchestrator/        # Faz 3'e kadar KİLİTLİ — yalnız README + tetik koşulları
 └── archive/             # kullanılmayan orijinaller, gerekçeli README'lerle

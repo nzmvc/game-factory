@@ -8,7 +8,7 @@
 > Kural: Ajan karar satırını **taslak** olarak ekleyebilir; "onaylı" işaretini yalnız
 > karar sahibi insan koyar. Kayıtsız karar yok sayılır.
 
-**Son güncelleme:** 2026-11-25
+**Son güncelleme:** 2026-11-28
 
 ---
 
@@ -25,6 +25,7 @@
 | 2026-07-14 | Arrow Puzzle yeşil ışık — 63/70 puan ile yeşil ışık onaylandı | M2 | Nazım | ✅ Onaylı | [brief.md](games/arrow-puzzle/brief.md) |
 | 2026-11-23 | Onaylanan V1 roadmap aksiyonları uygulandı: Toy Pile M5-Web PoC, Hybrid-Casual ekonomi sözleşmesi, A2 webpage_extract protokolü ve 2026 eşik notu | M3/M5-Web/M7/M1 | Nazım | ✅ Onaylı | [roadmap](docs/strategy/roadmap-gelistirme-v1.md) · [ekonomi](games/toy-pile/hybrid-casual-economy-v1.md) |
 | 2026-11-24 | Çekçek (`squeegee_wash`) yeşil ışık — 59/70, rekabet = 1 vetosu **bilinçli override**; sigortası kreatif testi (eşik geçilmezse iterasyon hakkı yok → ÖLDÜR). Toy Pile ile paralel yürür | M2 | Nazım | 🕐 Taslak — imza oyun reposunda atıldı (2026-11-24); satırı ajan 2026-11-25'te aktardı, "onaylı" işaretini Nazım koyar | [brief.md](games/cleaner/brief.md) · `game-cleaner/docs/03-aday-karti-ve-secim.md` |
+| 2026-11-28 | **Fabrika iki yönlü çalışır:** GameFactory her oyunun tabanıdır ve her oyundan beslenerek gelişir. Bir oyunda öğrenilen ya da çözülen şey başka oyunlara yarayacaksa fabrika da güncellenir; her oyun bir üretim hattı gibi izlenir ve raporlanır, büyük resim tek yerden görülür. Mekanizma (ajan önerisi): geri besleme defteri + süzgeç sorusu + kapı kapanışında ayıklama; hat durumu tek veri dosyasından üretilen panoda | Süreç / tüm hat | Nazım | 🕐 Taslak — yön Nazım'ın 2026-11-28 oturum talimatı (satırı ajan girdi); mekanizma ve "onaylı" işareti Nazım'da (F-123) | [ADR-0008](docs/decisions/ADR-0008-geri-besleme-ve-hat-panosu.md) · [geri-besleme](ops/geri-besleme.md) · [pano](ops/hat-panosu.md) |
 | — | G10 pazarlanabilirlik testi bütçesi ($100–200) | M6 | Nazım | ⬜ Bekliyor (22 Tem) | [ACTIONS.md](ACTIONS.md) F-008 |
 
 ## ADR kayıtları
@@ -38,6 +39,7 @@
 | [ADR-0005](docs/decisions/ADR-0005-sablon-tabanli-oyun-dokumantasyonu.md) | Şablon tabanlı oyun dokümantasyonu (templates/game-docs) | Taslak |
 | [ADR-0006](docs/decisions/ADR-0006-tasarim-degisim-yonetimi.md) | Tasarım Değişiklik Kaydı ve Kod Senkron Durumu (04–10 dokümanları) | Taslak |
 | [ADR-0007](docs/decisions/ADR-0007-web-unity-eszamanlilik.md) | Unity portundan sonra web ↔ Unity eşzamanlılığı (web önde, Unity izler; pilot: Çekçek) | Taslak |
+| [ADR-0008](docs/decisions/ADR-0008-geri-besleme-ve-hat-panosu.md) | Oyun → fabrika geri besleme döngüsü ve hat panosu (defter + süzgeç + ayıklama; tek veri dosyası + üretici betik) | Taslak |
 
 ## ADR süreci
 

@@ -4,7 +4,7 @@
 > (Toy Pile: `game-toy-pile/docs/14-BACKLOG.md`); burada yalnız hat/kapı seviyesi işler tutulur.
 > Durumlar: ⬜ TODO · ⏳ IN_PROGRESS · ✅ DONE · ⛔ BLOKE (insan kapısı bekliyor)
 
-**Son güncelleme:** 2026-11-25
+**Son güncelleme:** 2026-11-28 · Büyük resim ve kapıda bekleme süreleri: [ops/hat-panosu.md](ops/hat-panosu.md)
 
 ---
 
@@ -37,7 +37,7 @@
 | F-108 | W29 tamamlama taraması: R-01 publisher/indirme + R-10 Magic Sort mekanik doğrulaması (arama limiti sonrası) | M1 | Analist (+A2) | ⬜ |
 | F-105 | Antigravity vs Claude Code A/B kararı (`uretim.arac` varsayılanı) | — | Nazım | ⬜ |
 | F-106 | Dış araç kurulumları: Claude Desktop projesi + ChatGPT projesi + ilk Manus görev denemesi (talimatlar: `agents/_dis-araclar/`) | — | Nazım + Analist | ⬜ |
-| F-110 | Toy Pile M5-Web proof-of-concept: Babylon.js + React dikey dilim oluşturuldu; tarayıcıda insan game-feel kontrolü bekliyor | M5-Web | A5 + Nazım | ⏳ |
+| F-110 | Toy Pile M5-Web proof-of-concept: Babylon.js + React dikey dilim oluşturuldu; pointer pick/state ref akışı düzeltildi, seçili oyuncak outline'ı eklendi, FTUE yalnız ilk level'a sınırlandı ve near-miss sonrası bar geneli üçlü taraması yapıldı. Tarayıcıda insan game-feel kontrolü bekliyor | M5-Web | A5 + Nazım | ⏳ |
 | F-111 | Toy Pile Hybrid-Casual ekonomi sözleşmesi + LTV/ARPU/IAP ölçüm notları | M3/M7 | A3/A9 + Nazım | ✅ 2026-11-23 |
 | F-112 | A2 `webpage_extract` işletim protokolü ve radar komut entegrasyonu | M1 | A2/A9 | ✅ 2026-11-23 |
 | F-113 | **Çekçek kayıt mutabakatı:** [DECISIONS.md](DECISIONS.md)'deki yeşil ışık satırına (59/70, rekabet vetosu override) "onaylı" işareti; override'ın [ops/esikler.md](ops/esikler.md) "Kayıtlı istisnalar"a işlenip işlenmeyeceği (dosya yalnız Nazım'ın). Kayıt: [games/cleaner/](games/cleaner/) | M2 | Nazım | ⛔ insan işareti bekliyor |
@@ -50,6 +50,12 @@
 | F-120 | İnsan sonucu olumluysa K1–K3 üzerinden M6 kreatif/CPI test brief'i hazırla; bütçe ve kanal onayı olmadan kampanya başlatma | M6-Web | A6 + Nazım | 🔒 F-119 + bütçe onayı |
 | F-121 | M6 kreatif testi geçerse Unity Port Kapısı'nı değerlendir; aksi halde tek polish/kill raporu | M5-Unity | A5/A7 + Nazım | 🔒 F-120 sonucu |
 | F-122 | **Web ↔ Unity eşzamanlılık** ([ADR-0007](docs/decisions/ADR-0007-web-unity-eszamanlilik.md), taslak): Çekçek pilotu (web önde, Unity izler; `game-cleaner` GC-022, `docs/09`). Pilot sonucu → WORKFLOW Aşama 7 alt bölümü + şablon belgesi | M5-Web / M5-Unity | A5 + Nazım | ⏳ pilot (2026-11-28); değerlendirme Çekçek Unity P4 ya da ilk 5 ortak iş |
+| F-123 | **Geri besleme döngüsü + hat panosu onayı** ([ADR-0008](docs/decisions/ADR-0008-geri-besleme-ve-hat-panosu.md), taslak): yön Nazım'ın 2026-11-28 talimatı; mekanizma (defter, süzgeç, ayıklama ritüeli, tek veri dosyası + `tools/pano.mjs`) onay bekliyor. Onayla ya da değişiklik iste | Tüm hat | Nazım | ⛔ insan onayı bekliyor |
+| F-124 | Geri besleme kuralını `game-arrow-puzzle` klasörüne işle (CLAUDE.md / AGENTS.md "Fabrikaya geri besleme" bölümü; şablon: [templates/game-repo-CLAUDE.md](templates/game-repo-CLAUDE.md)). Aynı oturumda `arrow-puzzle` hat kaydı denetlenir (bugünkü kayıt yalnız fabrika kayıtlarından aktarıldı). Genel kural: hat verisinde kaydı olmayan oyunun kaydını ve kural kopyasını o oyunun kendi oturumu açar | Tüm hat | A9 (+Nazım) | ⬜ F-123 sonrası |
+| F-125 | **İlk geri besleme ayıklaması:** Çekçek'in 14 satırı (GB-001…GB-014) — `/retro cleaner`. Zaman: web his kapısı (F-119) kapanırken | Tüm hat | Nazım (+A9) | ⬜ F-119 ile birlikte |
+| F-126 | Hat verisinde kaydı olan oyunların durum kartlarındaki "Hat konumu" tablolarını panoya indir (`games/cleaner/README.md`, `games/arrow-puzzle/README.md`): aşama zinciri karttan çıkar, oyuna özgü notlar kalır. Bugün bu iki karta yalnız pano işareti kondu | — | A9 | ⬜ |
+| F-127 | Hat verisine efor kaydı: aşama başına harcanan saat (web tavanı ve Unity tavanıyla karşılaştırma için; tavanlar [ops/esikler.md](ops/esikler.md)). Alan adı ve kimin, ne zaman yazacağı kararı; defter satırı GB-013 | M5 | Nazım (+A9) | ⬜ F-125'te kararlaştırılır |
+| F-128 | Metodoloji sitesinin ana stili eksik: `website/styles.css` yalnız `.experts-*` kurallarını içeriyor (1,4 KB; git geçmişinde de öyle), `index.html`'de satır içi stil yok. Sayfanın tarayıcıda nasıl göründüğü doğrulanmadı | — | Nazım | ⬜ bulgu (2026-11-28, pano üretimi sırasında) |
 
 ## Kural
 

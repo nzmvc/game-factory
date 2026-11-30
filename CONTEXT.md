@@ -4,7 +4,15 @@
 > **bu dosyayı güncelleyerek biter** (bkz. CLAUDE.md kapanış ritüeli).
 > Burada yalnız güncel durum yaşar; tarihçe DECISIONS.md ve MEMORY.md'dedir.
 
-**Son güncelleme:** 2026-11-25 · **Güncelleyen:** Claude Code (Çekçek oyun kaydı: "Faz ve aktif oyun"a Çekçek maddesi, "Bu haftanın işleri"ne bir satır; diğer içerik Manus, 2026-11-23)
+**Son güncelleme:** 2026-11-28 · **Güncelleyen:** Claude Code (geri besleme döngüsü + hat panosu, ADR-0008 taslak). Önceki: Manus, 2026-11-27 (Toy Pile web prototipi: level popup ve near-miss akışı düzeltmesi; insan QA açık)
+
+> **Büyük resim → [ops/hat-panosu.md](ops/hat-panosu.md).** Hat verisine alınan her oyunun M0 → M8 üzerindeki
+> yeri, açık insan kapısı ve kaç gündür beklediği yalnız orada tutulur (kaynak `ops/hat-durumu.json`). O oyunların
+> aşama zinciri bu dosyada tekrarlanmaz; aşağıda yalnız oyuna özgü notlar durur.
+>
+> **2026-11-28 panosu:** hat verisinde 2 oyun, ikisi de insan kapısında. Arrow Puzzle GDD onayı 137 gün,
+> Çekçek web his onayı 0 gün. Pazar testinden geçen oyun: 0. Pano yalnız hat verisinde kaydı olan oyunu
+> gösterir; kaydı oyunun kendi oturumu açar, o zamana kadar durum kartı geçerlidir.
 
 ---
 
@@ -16,17 +24,16 @@
   - Hat durumu: M0 ✅ · M1 ✅ · M2 ✅ (53/70 bilinçli override) · M3 ✅ · **M4 🟡 (asset+SFX+game feel tamam — yalnız T-203 partikül devam)** · M5 ✅ (T-204/T-205 game feel ince ayarı tamamlandı) · **M6 🟡 (kreatif hazırlık T-301/302 tamam; T-303 store kanalları + bütçe onayı bekliyor)** · M7 🔴 · M8 🔴 — detay: `game-toy-pile/docs/00-DEVFLOW.md` (güncellenmesi gerekiyor)
 - **Tasarım aşamasındaki oyun:** **Arrow Puzzle** (yön/ok bulmacası + kombo/shockwave twist, şasi-lite)
   - Kayıt: [games/arrow-puzzle/](games/arrow-puzzle/)
-  - Hat durumu: M0 ✅ · M1 ✅ · M2 ✅ (63/70) · **M3 🟡 (GDD v1.1 revize taslak hazır — Nazım onayı bekliyor)**
+  - Hat durumu: [pano](ops/hat-panosu.md). Not: GDD v1.1 revize taslak hazır — Nazım onayı bekliyor.
   - 2026-07-14 revizyonu (`game-arrow-puzzle/docs/04+05+02+09`): **hamle limiti → kalp (hata hakkı) modeli**
     (gerekçe: 04-GDD §4 karar kutusu), sayısal zorluk eğrisi + FTUE, girdi/raycast kural düzeltmeleri,
     Shuffle kalıntısı çıkarıldı, event şeması dolduruldu. Onay ön koşulu: F-109 (referans oyunları oynama).
 - **Web prototip aşamasındaki oyun:** **Çekçek** (köpük + çekçekle halı yıkama, kirli su dalgası twist'i, şasi-lite)
   - Kayıt: [games/cleaner/](games/cleaner/) · Oyun reposu: `game-cleaner` (git + GitHub, 2026-11-26; Unity projesi 2026-11-28, P0–P1 ✅)
-  - Hat durumu: M0 🟡 (şasi kopyası d10cc4b → `game-cleaner/Assets/_Chassis`, 2026-11-28; sözleşme farkları açık) · M1 ✅ · M2 ✅ (59/70,
-    rekabet vetosu override — 2026-11-24) · M3 🟡 (GDD v0.1 taslak + karar eki) · **M5-Web 🟡 (dilim 1 + dilim 2
-    kodu tamam; araç seçimi `manual` (2026-11-27); 2026-11-28: eski modlar silindi, görsel geçiş + ıslak-kuru makine kodu; yerel + telefon his testi bekliyor;
-    Unity hazırlığı kısmi override ile başladı; ekonomi sözleşmesi onaylı)** · M6-Web 🔴
-    (kreatif testi = Unity kapısı)
+  - Hat durumu: [pano](ops/hat-panosu.md). Not: şasi kopyası d10cc4b → `game-cleaner/Assets/_Chassis` (2026-11-28; sözleşme
+    farkları açık); M5-Web'de dilim 1 + dilim 2 kodu tamam, araç seçimi `manual` (2026-11-27); 2026-11-28: eski modlar
+    silindi, görsel geçiş + ıslak-kuru makine kodu; yerel + telefon his testi bekliyor; Unity hazırlığı kısmi
+    override ile başladı; ekonomi sözleşmesi onaylı; kreatif testi = Unity kapısı
   - Yön (Nazım, 2026-11-25): web yalnız test prototipi, web'den gelir hedefi yok; gelir Faz 2'de mobilden.
     Kararlar: `game-cleaner/DECISIONS.md`.
 
@@ -83,10 +90,11 @@ Aktif kuyruk: [ACTIONS.md](ACTIONS.md) · Toy Pile görev detayı: `game-toy-pil
   Tamamlama taraması: F-108 · Referans oyunları bizzat oynama adımı açık: F-109.
 - ✅ `ops/esikler.md` web-first ve Hybrid-Casual eşikleri Nazım'ın 2026-11-23 roadmap
   onayıyla doğrulandı; uygulama notu ve karar kaydı eklendi.
+- ✅ Toy Pile web prototipinde Babylon pointer akışı yalnız gerçek `POINTERPICK` olaylarına alındı; callback state ref'leriyle güncel tutuldu. Seçilen oyuncaklara görünür outline eklendi; FTUE yalnız ilk level'da açılıyor. Near-miss sonrası bar'ın tamamında üçlü taraması yapılıyor; insan tarayıcı/game-feel kontrolü hâlâ açık.
 - ✅ Roadmap V1 uygulandı: Toy Pile için `game-toy-pile/web-prototype/` altında Babylon.js + React PoC,
   [Hybrid-Casual ekonomi sözleşmesi](games/toy-pile/hybrid-casual-economy-v1.md) ve A2
   [webpage_extract protokolü](agents/A2-radar/webpage-extract-protocol.md) hazır.
-- ⛔ Açık insan adımı: web prototipini tarayıcıda oynayıp M5-Web game-feel onayı vermek;
+- ⛔ Açık insan adımı: güncel web prototipini tarayıcıda oynayıp M5-Web game-feel onayı vermek;
   web stub etkileşimleri CPI/LTV/ARPU kanıtı değildir.
 - Çekçek: fabrika işleri [ACTIONS.md](ACTIONS.md) F-113…F-119 · oyun içi kuyruk `game-cleaner/ACTIONS.md`
   (GC-014…GC-019). Uzman review paketi (EXPERT_COUNCIL §7 pilotu): [games/cleaner/reviews/](games/cleaner/reviews/).
@@ -94,6 +102,15 @@ Aktif kuyruk: [ACTIONS.md](ACTIONS.md) · Toy Pile görev detayı: `game-toy-pil
 
 ## Repo durumu
 
+- 2026-11-28: **Oyun → fabrika geri besleme döngüsü ve hat panosu** kuruldu (Nazım'ın oturum talimatı;
+  [ADR-0008](docs/decisions/ADR-0008-geri-besleme-ve-hat-panosu.md) taslak, onay F-123).
+  Yeni: [ops/geri-besleme.md](ops/geri-besleme.md) (Çekçek'ten 14 satır, hepsi `yeni`),
+  [ops/hat-durumu.json](ops/hat-durumu.json) → [ops/hat-panosu.md](ops/hat-panosu.md) + `website/pano.html`
+  (`node tools/pano.mjs`), `/retro` komutu. Kural işlendi: CLAUDE.md, WORKFLOW §5–§6, AGENTS §2–§3, A5 / A9
+  spec'leri, oyun reposu şablonları, `game-cleaner` kuralları. Açık: `game-arrow-puzzle` klasörüne kural
+  kopyası (F-124), ilk ayıklama (F-125), durum kartlarındaki aşama tablolarının panoya indirilmesi (F-126).
+  Hat verisinde iki kayıt var: `cleaner` (oyun reposundan) ve `arrow-puzzle` (fabrika kayıtlarından; oyun
+  klasörü ayrıca denetlenmedi).
 - 2026-07-12: GameFactory framework yapısı kuruldu (bu düzenleme). Eski dosyalar
   taşındı; gerekçeler [archive/README.md](archive/README.md) ve [DECISIONS.md](DECISIONS.md)'de.
 - 2026-07-12: `game-toy-pile` reposu framework standardına hizalandı — doküman

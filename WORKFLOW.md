@@ -1,6 +1,6 @@
 # WORKFLOW — Fikirden Yayına Ana Akış
 
-**Son güncelleme:** 2026-11-26 · Makine tanımları: [GAME_FACTORY.md](GAME_FACTORY.md) · Eşikler: [ops/esikler.md](ops/esikler.md) · Uzman konseyi: [docs/EXPERT_COUNCIL.md](docs/EXPERT_COUNCIL.md)
+**Son güncelleme:** 2026-11-28 · Makine tanımları: [GAME_FACTORY.md](GAME_FACTORY.md) · Eşikler: [ops/esikler.md](ops/esikler.md) · Uzman konseyi: [docs/EXPERT_COUNCIL.md](docs/EXPERT_COUNCIL.md) · Oyunların hat üzerindeki yeri: [ops/hat-panosu.md](ops/hat-panosu.md)
 
 ```
 Idea / Radar sinyali
@@ -34,6 +34,8 @@ Gerçek şasi yatırımı (Firebase, mediation, IAP, consent) + soft launch
    ↓  M8  (A8 ASO)                                ✔ KAPI: Yayın onayı
 Release → Post-Release → Analytics → Continuous Improvement
    ↓  (A7 kohort takibi · A2 radar döngüsü devam eder · MEMORY.md'ye dersler)
+
+Her aşamadan fabrikaya geri: aktarılabilir bulgu → ops/geri-besleme.md (§5) · aşama durumu → ops/hat-durumu.json (§6)
 ```
 
 ---
@@ -52,7 +54,7 @@ Release → Post-Release → Analytics → Continuous Improvement
 | Pazarlanabilirlik | M6 | A6 | Capture + kreatif analiz + uzman review | Kreatif brief'ler + kampanya + pano | 3 sn kuralı; kreatif matris | ✔ Bütçe ve kanal onayı |
 | Karar | M7 | A7 | Test verileri | Karar raporu (eşik karşılaştırmalı) | Deterministik eşik tablosu — LLM karar vermez | ✔ Nihai karar |
 | Yayın | M8 | A8 | BÜYÜT kararı | Store metni + keyword + görsel konseptleri | Release checklist | Yayın onayı |
-| Sürekli iyileştirme | — | A7+A9 | Analytics + retrolar | MEMORY.md güncellemesi, kill-log | Ders çıkarılmadan oyun kapanmaz | — |
+| Sürekli iyileştirme | Tüm hat | İşi yapan ajan (satır) · A9 (ayıklama hazırlığı) · A7 (kill-log) | Oyun oturumları + analytics + retrolar | [ops/geri-besleme.md](ops/geri-besleme.md) satırları → MEMORY.md, şablon, şasi işi; kill-log | Defterinde `yeni` satırı kalan oyun kapanmaz (§5) | Ayıklama: Nazım |
 
 ## 2. Aşama geçiş kuralları
 
@@ -63,6 +65,8 @@ Release → Post-Release → Analytics → Continuous Improvement
 - **M6 sırası:** İnsan game-feel kapısı kapanmadan K1–K3 capture değerlendirmesi ve kreatif brief hazırlığı tamamlanabilir; ancak bütçe/kanal onayı olmadan kampanya başlatılamaz.
 - **Unity'ye Geçiş:** Web-playable prototip insan tarafından onaylanır ve M6 kreatif sinyali/insan kapısı sağlanırsa Unity projesi oluşturulur ve şasi geliştirmelerine başlanır.
 - Her aşama sonunda CONTEXT.md and ACTIONS.md güncellenir (bkz. CLAUDE.md kapanış ritüeli).
+- Aşama ya da kapı değişince `ops/hat-durumu.json` güncellenir ve pano yeniden üretilir (§6).
+- İnsan kapısı kapanırken o oyunun geri besleme satırları ayıklanır (§5).
 
 ## 3. Yeni oyun başlatma
 
@@ -76,6 +80,8 @@ Tetik: M2'den yeşil ışık almış bir GameBrief.
 6. **Aşama 6 - Capture ve M6 Hazırlığı:** İnsan his kapısı geçerse K1–K3 gameplay capture'ları değerlendirilir ve A6, A14–A16 desteğiyle kreatif test brief'i hazırlar. Bütçe ve kanal onayı olmadan kampanya başlatılmaz.
 7. **Aşama 7 - Unity Geliştirmelerine Geçiş (M5-Unity):** Web oyunu insan tarafından onaylanıp M6 kreatif kapısı geçildikten sonra Unity geliştirmelerine başlanır. Bu onay ile birlikte Unity oyun reposunda Unity dosyaları oluşturulur, `templates/game-docs/` seti kopyalanır ve Unity portu/geliştirmesi tetiklenir (efor ≤ 2 hafta).
 8. `games/README.md` kayıt defterine satır eklenir; CONTEXT.md aktif oyunu gösterir.
+9. `ops/hat-durumu.json`'a oyun kaydı eklenir (yeşil ışık tarihi, skor, öldürme koşulu, ilk kapı) ve pano üretilir.
+   Oyun reposunun CLAUDE.md / AGENTS.md dosyaları şablondaki "Fabrikaya geri besleme" bölümüyle açılır.
 
 Claude Code kısayolu: `/new-game <isim>` (bkz. [.claude/commands/new-game.md](.claude/commands/new-game.md))
 
@@ -86,3 +92,37 @@ Claude Code kısayolu: `/new-game <isim>` (bkz. [.claude/commands/new-game.md](.
 - **Per–Cuma:** Web prototipi testinin yürütülmesi ve insanla karşılıklı yazışarak iyileştirilmesi. CPI < $0.40 doğrulanırsa Unity port (M5-Unity) başlatılması.
 - **Cmt:** Metrik panosu sunumu; game feel'i ikisi de cihazda test eder (son söz Nazım); gerekiyorsa M7 karar oturumu.
 - Yeşil ışık adaylarının referans oyunlarını **ikisi de** indirir ve 10'ar dk oynar.
+
+## 5. Geri besleme döngüsü (oyun → fabrika)
+
+Gerekçe: [ADR-0008](docs/decisions/ADR-0008-geri-besleme-ve-hat-panosu.md) (taslak). Defter: [ops/geri-besleme.md](ops/geri-besleme.md).
+
+| Adım | Ne zaman | Kim | Ne yapar |
+|---|---|---|---|
+| 1. Yakala | Her iş paketinin sonunda (oyun reposunda ya da burada) | İşi yapan ajan | Süzgeç sorusunu sorar: "bu bulgu farklı mekanikli bir oyunda da çıkar mı?" Çıkarsa deftere tek satır (`yeni`). Raporda "Fabrikaya: GB-0xx / yok" |
+| 2. Ayıkla | Her insan kapısı kapanışında; oyun kapanırken (ÖLDÜR / BÜYÜT) | A9 hazırlar, **Nazım karar verir** | `/retro <oyun>`: `yeni` satırlar tek tek `kabul` (ACTIONS'a F-işi) ya da `red` (gerekçe) |
+| 3. İşle | Kabul edilen işin sırası gelince | İlgili ajan | Ders → MEMORY.md · şablon/şema/spec → ADR ile · şasi → şasi işi · süreç → ADR ile. Satır `islendi` olur, işlendiği yere link verir |
+
+Kurallar:
+- Oyun reposundaki oturum fabrikanın şablon, şema, spec, eşik ve kural dosyalarını değiştirmez; yalnız deftere yazar.
+- Satır silinmez. Kanıtı olmayan satır "izlenim" diye işaretlenir.
+- Oyuna özgü denge sayısı, seviye ve tek seferlik hata deftere girmez.
+- **Oyun kapanış kuralı:** defterinde `yeni` satırı kalan oyun kapanmış sayılmaz. Öldürülen oyun en çok ders bırakan oyundur.
+- Defter üretimin yerine geçmez. Ayıklanmayan defter gürültüdür: oyun başına `yeni` satır sayısı panoda görünür.
+
+## 6. Hat panosu (izleme ve raporlama)
+
+Tek kaynak: [ops/hat-durumu.json](ops/hat-durumu.json). Üretilen görünümler: [ops/hat-panosu.md](ops/hat-panosu.md)
+ve `website/pano.html`. Üretim: `node tools/pano.mjs` (denetim: `--kontrol`).
+
+- **Ne gösterir:** her oyunun M0 → M8 üzerindeki yeri, açık insan kapısı ve kaç gündür beklediği, sıradaki adım,
+  öldürme koşulu, uyarılar, oyun başına geri besleme sayıları.
+- **Kim günceller:** aşamayı, kapıyı ya da sıradaki adımı değiştiren işi yapan ajan, aynı oturumda.
+- **Tekrar yok:** hat verisinde kaydı olan oyunun aşama durumu `games/README.md`, durum kartları, CONTEXT ya da
+  oyun reposunda tekrarlanmaz; oralar panoya link verir. Çelişki görülürse hat verisi düzeltilir ve çelişen
+  satır silinir.
+- **Kapsam:** pano yalnız hat verisinde kaydı olan oyunu gösterir. Kaydı yeni oyunda `/new-game`, mevcut oyunda
+  o oyunun kendi oturumu açar; o zamana kadar oyunun durum kartı geçerlidir.
+- **Eşik yok:** pano eşik kopyalamaz, karar vermez; eşikler [ops/esikler.md](ops/esikler.md)'dedir.
+- **Okuma sırası:** önce "Bekleyen insan kapıları" tablosu. En uzun bekleyen kapı o haftanın ilk işidir.
+- Kısayol: `/durum`.

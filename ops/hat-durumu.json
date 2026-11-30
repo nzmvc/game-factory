@@ -1,0 +1,188 @@
+{
+  "surum": 1,
+  "aciklama": "Hat durumunun TEK kaynağı (ADR-0008). Pano bu dosyadan üretilir: node tools/pano.mjs. Aşama durumu başka dosyada tekrarlanmaz; diğer dosyalar panoya link verir. Alan sözlüğü: ops/hat-panosu.md sonu.",
+  "guncelleme": "2026-11-28",
+  "guncelleyen": "Claude Code — kuruluş; cleaner kaydı oyun reposundan, arrow-puzzle kaydı fabrika kayıtlarından aktarıldı (oyun klasörü ayrıca denetlenmedi). Kaydı olmayan oyunu kendi oturumu ekler",
+  "hat": [
+    {
+      "id": "M0",
+      "ad": "Şasi"
+    },
+    {
+      "id": "M1",
+      "ad": "Radar"
+    },
+    {
+      "id": "M2",
+      "ad": "Seçim"
+    },
+    {
+      "id": "M3",
+      "ad": "GDD"
+    },
+    {
+      "id": "M4",
+      "ad": "Görsel"
+    },
+    {
+      "id": "M5-Web",
+      "ad": "Web prototip"
+    },
+    {
+      "id": "M6-Web",
+      "ad": "Kreatif testi"
+    },
+    {
+      "id": "M5-Unity",
+      "ad": "Unity port"
+    },
+    {
+      "id": "M6-Unity",
+      "ad": "Mobil test"
+    },
+    {
+      "id": "M7",
+      "ad": "Karar"
+    },
+    {
+      "id": "M8",
+      "ad": "Yayın"
+    }
+  ],
+  "oyunlar": [
+    {
+      "id": "arrow-puzzle",
+      "ad": "Arrow Puzzle",
+      "mekanik": "yön/ok bulmacası + kombo/shockwave",
+      "repo": "game-arrow-puzzle",
+      "kart": "games/arrow-puzzle/README.md",
+      "durum": "aktif",
+      "yesil_isik": "2026-07-14",
+      "skor": "63/70",
+      "konum": "M3",
+      "asamalar": {
+        "M0": {
+          "durum": "bitti",
+          "not": "Şasi-lite varsayımı; oyun reposunda doğrulanmadı"
+        },
+        "M1": {
+          "durum": "bitti",
+          "not": "Radar 2026-W29"
+        },
+        "M2": {
+          "durum": "bitti",
+          "bitti": "2026-07-14",
+          "not": "63/70"
+        },
+        "M3": {
+          "durum": "kapida",
+          "basladi": "2026-07-14",
+          "not": "GDD v1.1 revize taslak hazır (kalp modeli); Nazım onayı bekliyor"
+        },
+        "M4": {
+          "durum": "baslamadi"
+        },
+        "M5-Web": {
+          "durum": "baslamadi"
+        },
+        "M6-Web": {
+          "durum": "baslamadi"
+        },
+        "M5-Unity": {
+          "durum": "baslamadi"
+        },
+        "M6-Unity": {
+          "durum": "baslamadi"
+        },
+        "M7": {
+          "durum": "baslamadi"
+        },
+        "M8": {
+          "durum": "baslamadi"
+        }
+      },
+      "kapi": {
+        "ad": "GDD onayı (M3)",
+        "sahip": "Nazım",
+        "bekleyen": "2026-07-14",
+        "onkosul": "Referans oyunları bizzat oynama (F-109)"
+      },
+      "sonraki_adim": "F-109 → GDD v1.1 onayı (F-009) → M4 / M5-Web",
+      "oldurme_kosulu": "Kayıtlı değil",
+      "uyari": []
+    },
+    {
+      "id": "cleaner",
+      "ad": "Çekçek",
+      "mekanik": "squeegee_wash — köpük + çekçekle halı yıkama",
+      "repo": "game-cleaner",
+      "kart": "games/cleaner/README.md",
+      "durum": "aktif",
+      "yesil_isik": "2026-11-24",
+      "skor": "59/70 — rekabet vetosu override",
+      "konum": "M6-Web",
+      "asamalar": {
+        "M0": {
+          "durum": "suruyor",
+          "not": "Şasi kopyası (d10cc4b) oyun reposunda derleniyor; sözleşme farkları açık (F-117)"
+        },
+        "M1": {
+          "durum": "bitti",
+          "bitti": "2026-11-23",
+          "not": "Birincil kaynak doğrulaması yapılmadı"
+        },
+        "M2": {
+          "durum": "bitti",
+          "bitti": "2026-11-24",
+          "not": "59/70; rekabet vetosu override"
+        },
+        "M3": {
+          "durum": "suruyor",
+          "basladi": "2026-11-23",
+          "not": "GDD v0.1 + karar eki (Ek A); v1.0 onayı açık (GC-004)"
+        },
+        "M4": {
+          "durum": "baslamadi",
+          "not": "Web prototipte yüzey prosedürel"
+        },
+        "M5-Web": {
+          "durum": "bitti",
+          "basladi": "2026-11-24",
+          "bitti": "2026-11-29",
+          "not": "His kapısı ikinci turda geçti (2026-11-29; ilk tur geçmedi → polish GC-024). Ekonomi (GC-017) web kodu tamam (2026-11-30), telefon testi bekliyor; kapı değildir"
+        },
+        "M6-Web": {
+          "durum": "suruyor",
+          "basladi": "2026-11-29",
+          "not": "K1–K3 videoları (GC-010, Nazım) → kreatif test bütçe + kanal onayı (GC-011, F-116); sonuç = Unity Port Kapısı (P3–P5)"
+        },
+        "M5-Unity": {
+          "durum": "suruyor",
+          "basladi": "2026-11-28",
+          "not": "Override genişledi (2026-11-29): P2 (oyun mantığı C# portu) kreatif testle paralel; P3–P5 test sonucunu bekler. P0–P1 tamam (EditMode 41/41); P2a (belirlenimci matematik) + P2b (rules + spots) ✅ EditMode 79/79 (2026-11-30); sırada P2c"
+        },
+        "M6-Unity": {
+          "durum": "baslamadi"
+        },
+        "M7": {
+          "durum": "baslamadi"
+        },
+        "M8": {
+          "durum": "baslamadi"
+        }
+      },
+      "kapi": {
+        "ad": "Kreatif test bütçe + kanal onayı (M6-Web)",
+        "sahip": "Nazım",
+        "bekleyen": "2026-11-29",
+        "onkosul": "K1–K3 videoları (game-cleaner GC-010; kayıt modu hazır)"
+      },
+      "sonraki_adim": "Unity P2c (game.ts portu) ∥ ekonomi telefon testi (GC-017) ∥ K1–K3 video (coin sayıları değişti) → kreatif test bütçe + kanal onayı (F-116) → sonuç Unity Port Kapısı (P3–P5)",
+      "oldurme_kosulu": "Kreatif testi eşiği geçilmezse iterasyon hakkı yok → ÖLDÜR (aday kartı koşulu)",
+      "uyari": [
+        "Efor kaydı yok: M5-Web tavanıyla (ops/esikler.md) karşılaştırma yapılamıyor",
+        "Unity hazırlığı ve P2 M6-Web sinyalinden önce başladı (kayıtlı override: 2026-11-28 kısmi, 2026-11-29 P2'ye genişledi)"
+      ]
+    }
+  ]
+}

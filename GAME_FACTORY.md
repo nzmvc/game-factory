@@ -91,6 +91,12 @@ Süreç detayı ve aşama geçiş koşulları: [WORKFLOW.md](WORKFLOW.md)
 Oyun reposu, [templates/game-docs/](templates/game-docs/) şablon setiyle ve
 kendi CLAUDE.md/AGENTS.md'siyle açılır. Gerekçe: [ADR-0001](docs/decisions/ADR-0001-iki-repo-modeli.md)
 
+**Akış iki yönlüdür** (2026-11-28; [ADR-0008](docs/decisions/ADR-0008-geri-besleme-ve-hat-panosu.md), taslak).
+Fabrika her oyunun tabanıdır: şasi, şablon, şema, eşik ve promptlar oyuna buradan iner. Her oyun da fabrikayı
+besler: başka oyuna yarayacak ders, çözülen hata, şasi ve şablon eksiği [ops/geri-besleme.md](ops/geri-besleme.md)
+defterine tek satır olarak çıkar; Nazım'ın ayıklamasıyla kurala, şablona ya da şasi işine dönüşür. Tüm oyunların
+hat üzerindeki yeri tek dosyadan izlenir: [ops/hat-panosu.md](ops/hat-panosu.md). Süreç: [WORKFLOW.md](WORKFLOW.md) §5–§6.
+
 ## 6. Kalite standardı (psikoloji spesifikasyonu)
 
 Her tasarım çıktısı şu cetvele karşı denetlenir (kaynak: [docs/strategy/01-oyun-fabrikasi-analiz.md](docs/strategy/01-oyun-fabrikasi-analiz.md) §4):

@@ -1,6 +1,6 @@
 # A5 — Kod · Ajan Spec'i
 
-**Son güncelleme:** 2026-11-23 · **Durum:** Aktif · **Prompt seti:** [sasi-kurulum-promptlari.md](sasi-kurulum-promptlari.md) · [M5-Web Toy Pile promptu](web-prototype-prompt.md)
+**Son güncelleme:** 2026-11-28 · **Durum:** Aktif · **Prompt seti:** [sasi-kurulum-promptlari.md](sasi-kurulum-promptlari.md) · [M5-Web Toy Pile promptu](web-prototype-prompt.md)
 
 ## Amaç
 Öncelikle web prototip aşamasında (M5-Web) Babylon.js + React kullanarak 48 saatte oynanabilir web prototipi yazmak; web testleri ve insan onayı başarılı olursa bu prototipi Unity şasisi üzerine port etmek (M5-Unity).
@@ -47,6 +47,18 @@ Mimari onay (M0) · **Web prototip onayı** (M5-Web — interaktif chat ile) · 
 ## Kalite kontrol
 Bir prompt = bir iş paketi; sonunda değişen dosya listesi + commit önerisi.
 QA çeklisti (oyun repo docs/13): temiz kurulum + 10 dk oynanış.
+
+## Fabrikaya geri besleme (ADR-0008)
+Oyun kodunu yazan ajan, fabrikanın en çok şey öğrenen ajanıdır. Her iş paketinin sonunda:
+1. **Süzgeç:** bu bulgu farklı mekanikli bir oyunda da karşımıza çıkar mı? Çıkarsa
+   [ops/geri-besleme.md](../../ops/geri-besleme.md)'ye tek satır (tür: ders / sasi / sablon / arac / surec).
+   Şaside eksik ya da yanlış görülen her şey buraya `sasi` türüyle yazılır; şasi koduna dokunulmaz.
+2. **Hat verisi:** aşama, kapı ya da sıradaki adım değiştiyse `ops/hat-durumu.json`'da oyunun kaydı
+   güncellenir, `node tools/pano.mjs` çalıştırılır.
+3. **Rapor:** "Fabrikaya: GB-0xx" ya da "Fabrikaya: yok" satırı.
+
+Oyun oturumundan bu repoda başka dosya değiştirilmez (şablon, şema, spec, eşik, kural). Süreç:
+[WORKFLOW.md](../../WORKFLOW.md) §5–§6.
 
 ## Faz 2 işi
 Antigravity vs Claude Code A/B → kazanan `uretim.arac` varsayılanı olur (F-105).

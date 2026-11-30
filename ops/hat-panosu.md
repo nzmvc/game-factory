@@ -8,7 +8,7 @@
 
 ## Özet
 - Aktif oyun: 2 · insan kapısında bekleyen: 2 · pazar testinden geçen: 0
-- Geri besleme: yeni 32 · kabul 0 · işlendi 0 · red 0
+- Geri besleme: yeni 34 · kabul 0 · işlendi 0 · red 0
 
 ## Hat
 | Oyun | M0 | M1 | M2 | M3 | M4 | M5-Web | M6-Web | M5-Unity | M6-Unity | M7 | M8 | Sıradaki kapı | Sahip | Kapıda |
@@ -20,7 +20,7 @@
 
 ## Bekleyen insan kapıları
 1. **Arrow Puzzle** — GDD onayı (M3) · Nazım · 139 gün (2026-07-14 tarihinden beri) · ön koşul: Referans oyunları bizzat oynama (F-109)
-2. **Çekçek** — Kreatif test bütçe + kanal onayı (M6-Web) · Nazım · 1 gün (2026-11-29 tarihinden beri) · ön koşul: K1–K3 videoları (game-cleaner GC-010; kayıt modu hazır)
+2. **Çekçek** — Kreatif test bütçe + kanal onayı (M6-Web) · Nazım · 1 gün (2026-11-29 tarihinden beri) · ön koşul: K1–K3 nihai videoları (game-cleaner GC-010; Unity P3–P4 + Recorder)
 
 ## Oyunlar
 
@@ -47,7 +47,7 @@
 ### Çekçek — squeegee_wash — köpük + çekçekle halı yıkama
 - Repo `game-cleaner` · [durum kartı](../games/cleaner/README.md) · yeşil ışık 2026-11-24 · skor 59/70 — rekabet vetosu override · durum aktif
 - Konum: M6-Web (Kreatif testi) — aşamada 1 gün
-- Sıradaki adım: Nazım: sesli K1–K3 kaydı + K3 gerçek kesit → ajan kurgu ∥ Cloudflare Pages yayını (GC-026) → Meta reklam hesabı + test günü (GC-011) → sonuç → Unity kapısı (P3–P5)
+- Sıradaki adım: Unity P3b (aletler, dokunma, alt çubuk, PNG çizim; ajan) → P3–P4 tamamı → kayıt modu + Recorder → K1–K3 videoları (K3 gerçek kesit Nazım) ∥ Cloudflare Pages (GC-026) → Meta test günü (GC-011) → sonuç → P5
 - Öldürme koşulu: Kreatif testi eşiği geçilmezse iterasyon hakkı yok → ÖLDÜR (aday kartı koşulu)
 - Uyarılar:
   - Efor kaydı yok: M5-Web tavanıyla (ops/esikler.md) karşılaştırma yapılamıyor
@@ -61,8 +61,8 @@
 | M3 GDD | 🟡 sürüyor · başladı 2026-11-23 | GDD v0.1 + karar eki (Ek A); v1.0 onayı açık (GC-004) |
 | M4 Görsel | ⬜ başlamadı | Web prototipte yüzey prosedürel |
 | M5-Web Web prototip | ✅ bitti · 2026-11-24 → 2026-11-29 | His kapısı ikinci turda geçti (2026-11-29; ilk tur geçmedi → polish GC-024). Ekonomi (GC-017) web kodu tamam, telefon testi ✅ (2026-11-30); kapı değildir. Dil desteği (GC-025, 9 dil, EN varsayılan) web kodu tamam (2026-11-30); telefon testi ✅; anadili gözden geçirme bekliyor; Unity P4 borcu |
-| **M6-Web Kreatif testi** | 🟡 sürüyor · başladı 2026-11-29 | kreatif test protokolü onaylı 2026-11-30 (CTR-proxy Meta TR, 10k gösterim/kreatif, tavan $100, en iyi ≥ %1.5); kreatifler ve yayın bekliyor (GC-010, GC-026); sonuç = Unity Port Kapısı (P3–P5) |
-| M5-Unity Unity port | 🟡 sürüyor · başladı 2026-11-28 | Override genişledi (2026-11-29): P2 (oyun mantığı C# portu) kreatif testle paralel; P3–P5 test sonucunu bekler. P0–P1 tamam (EditMode 41/41); P2a (belirlenimci matematik) + P2b (rules + spots) ✅ EditMode 79/79; P2c (game + ekonomi çekirdeği) ✅ EditMode 101/101 (2026-11-30); P2d (K1–K3 pinleri C#'ta) + P2e (EventBus) + level_accepted eki ✅ EditMode 131/131 (2026-11-30); P2f ekonomi mantığı ✅ EditMode 151/151 (2026-11-30); P3–P5 kapısı korunur (Nazım, 2026-11-30) |
+| **M6-Web Kreatif testi** | 🟡 sürüyor · başladı 2026-11-29 | kreatif test protokolü onaylı 2026-11-30 (CTR-proxy Meta TR, 10k gösterim/kreatif, tavan $100, en iyi ≥ %1.5); kreatifler ve yayın bekliyor (GC-010, GC-026); sonuç = Unity Port Kapısı (P3–P5); kreatifler Unity P3–P4 sonrasında çekilecek (2026-11-30) |
+| M5-Unity Unity port | 🟡 sürüyor · başladı 2026-11-28 | Override genişledi (2026-11-29): P2 (oyun mantığı C# portu) kreatif testle paralel; P3–P5 test sonucunu bekler. P0–P1 tamam (EditMode 41/41); P2a (belirlenimci matematik) + P2b (rules + spots) ✅ EditMode 79/79; P2c (game + ekonomi çekirdeği) ✅ EditMode 101/101 (2026-11-30); P2d (K1–K3 pinleri C#'ta) + P2e (EventBus) + level_accepted eki ✅ EditMode 131/131 (2026-11-30); P2f ekonomi mantığı ✅ EditMode 151/151 (2026-11-30); override (Nazım, 2026-11-30): P3–P4 kreatif testten önce, nihai K1–K3 videoları Unity Recorder ile; P3a çizim temeli ✅ EditMode 171/171 (GPU paritesi dahil, 2026-11-30); P3b sırada; P5 kapıda |
 | M6-Unity Mobil test | ⬜ başlamadı |  |
 | M7 Karar | ⬜ başlamadı |  |
 | M8 Yayın | ⬜ başlamadı |  |
@@ -71,10 +71,10 @@
 | Oyun | yeni | kabul | işlendi | red | toplam |
 |---|--:|--:|--:|--:|--:|
 | Arrow Puzzle | 0 | 0 | 0 | 0 | 0 |
-| Çekçek | 32 | 0 | 0 | 0 | 32 |
-| **Toplam** | **32** | **0** | **0** | **0** | **32** |
+| Çekçek | 34 | 0 | 0 | 0 | 34 |
+| **Toplam** | **34** | **0** | **0** | **0** | **34** |
 
-Tür: ders 7 · şasi 5 · şablon 5 · araç 11 · süreç 4
+Tür: ders 8 · şasi 5 · şablon 5 · araç 12 · süreç 4
 
 ## Alan sözlüğü
 - `guncelleme · guncelleyen` — Verinin en son elle güncellendiği gün ve güncellemeyi yapan; veri neye dayanıyor (not).

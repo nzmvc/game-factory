@@ -154,12 +154,12 @@
         "M6-Web": {
           "durum": "suruyor",
           "basladi": "2026-11-29",
-          "not": "kreatif test protokolü onaylı 2026-11-30 (CTR-proxy Meta TR, 10k gösterim/kreatif, tavan $100, en iyi ≥ %1.5); kreatifler ve yayın bekliyor (GC-010, GC-026); sonuç = Unity Port Kapısı (P3–P5)"
+          "not": "kreatif test protokolü onaylı 2026-11-30 (CTR-proxy Meta TR, 10k gösterim/kreatif, tavan $100, en iyi ≥ %1.5); kreatifler ve yayın bekliyor (GC-010, GC-026); sonuç = Unity Port Kapısı (P3–P5); kreatifler Unity P3–P4 sonrasında çekilecek (2026-11-30)"
         },
         "M5-Unity": {
           "durum": "suruyor",
           "basladi": "2026-11-28",
-          "not": "Override genişledi (2026-11-29): P2 (oyun mantığı C# portu) kreatif testle paralel; P3–P5 test sonucunu bekler. P0–P1 tamam (EditMode 41/41); P2a (belirlenimci matematik) + P2b (rules + spots) ✅ EditMode 79/79; P2c (game + ekonomi çekirdeği) ✅ EditMode 101/101 (2026-11-30); P2d (K1–K3 pinleri C#'ta) + P2e (EventBus) + level_accepted eki ✅ EditMode 131/131 (2026-11-30); P2f ekonomi mantığı ✅ EditMode 151/151 (2026-11-30); P3–P5 kapısı korunur (Nazım, 2026-11-30)"
+          "not": "Override genişledi (2026-11-29): P2 (oyun mantığı C# portu) kreatif testle paralel; P3–P5 test sonucunu bekler. P0–P1 tamam (EditMode 41/41); P2a (belirlenimci matematik) + P2b (rules + spots) ✅ EditMode 79/79; P2c (game + ekonomi çekirdeği) ✅ EditMode 101/101 (2026-11-30); P2d (K1–K3 pinleri C#'ta) + P2e (EventBus) + level_accepted eki ✅ EditMode 131/131 (2026-11-30); P2f ekonomi mantığı ✅ EditMode 151/151 (2026-11-30); override (Nazım, 2026-11-30): P3–P4 kreatif testten önce, nihai K1–K3 videoları Unity Recorder ile; P3a çizim temeli ✅ EditMode 171/171 (GPU paritesi dahil, 2026-11-30); P3b sırada; P5 kapıda"
         },
         "M6-Unity": {
           "durum": "baslamadi"
@@ -175,9 +175,9 @@
         "ad": "Kreatif test bütçe + kanal onayı (M6-Web)",
         "sahip": "Nazım",
         "bekleyen": "2026-11-29",
-        "onkosul": "K1–K3 videoları (game-cleaner GC-010; kayıt modu hazır)"
+        "onkosul": "K1–K3 nihai videoları (game-cleaner GC-010; Unity P3–P4 + Recorder)"
       },
-      "sonraki_adim": "Nazım: sesli K1–K3 kaydı + K3 gerçek kesit → ajan kurgu ∥ Cloudflare Pages yayını (GC-026) → Meta reklam hesabı + test günü (GC-011) → sonuç → Unity kapısı (P3–P5)",
+      "sonraki_adim": "Unity P3b (aletler, dokunma, alt çubuk, PNG çizim; ajan) → P3–P4 tamamı → kayıt modu + Recorder → K1–K3 videoları (K3 gerçek kesit Nazım) ∥ Cloudflare Pages (GC-026) → Meta test günü (GC-011) → sonuç → P5",
       "oldurme_kosulu": "Kreatif testi eşiği geçilmezse iterasyon hakkı yok → ÖLDÜR (aday kartı koşulu)",
       "uyari": [
         "Efor kaydı yok: M5-Web tavanıyla (ops/esikler.md) karşılaştırma yapılamıyor",

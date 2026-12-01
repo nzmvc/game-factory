@@ -1,8 +1,8 @@
 {
   "surum": 1,
   "aciklama": "Hat durumunun TEK kaynağı (ADR-0008). Pano bu dosyadan üretilir: node tools/pano.mjs. Aşama durumu başka dosyada tekrarlanmaz; diğer dosyalar panoya link verir. Alan sözlüğü: ops/hat-panosu.md sonu.",
-  "guncelleme": "2026-11-28",
-  "guncelleyen": "Claude Code — kuruluş; cleaner kaydı oyun reposundan, arrow-puzzle kaydı fabrika kayıtlarından aktarıldı (oyun klasörü ayrıca denetlenmedi). Kaydı olmayan oyunu kendi oturumu ekler",
+  "guncelleme": "2026-12-01",
+  "guncelleyen": "Claude Code — cleaner kaydı: K1–K3 sesli finaller + Unity P4a (2026-12-01); önceki: kreatif test paralel kararı (2026-11-30). Kuruluş notu: cleaner kaydı oyun reposundan, arrow-puzzle kaydı fabrika kayıtlarından aktarıldı (oyun klasörü ayrıca denetlenmedi). Kaydı olmayan oyunu kendi oturumu ekler",
   "hat": [
     {
       "id": "M0",
@@ -154,12 +154,12 @@
         "M6-Web": {
           "durum": "suruyor",
           "basladi": "2026-11-29",
-          "not": "kreatif test protokolü onaylı 2026-11-30 (CTR-proxy Meta TR, 10k gösterim/kreatif, tavan $100, en iyi ≥ %1.5); kreatifler ve yayın bekliyor (GC-010, GC-026); sonuç = Unity Port Kapısı (P3–P5); kreatifler Unity P3–P4 sonrasında çekilecek (2026-11-30)"
+          "not": "kreatif test protokolü onaylı 2026-11-30 (CTR-proxy Meta TR, 10k gösterim/kreatif, tavan $100, en iyi ≥ %1.5); kreatifler ve yayın bekliyor (GC-010, GC-026); sonuç = Unity Port Kapısı (P3–P5); kreatifler web kayıt modundan + ses katmanıyla, test bu hafta; Unity P3–P4 paralel sürer (Nazım, 2026-11-30 ikinci karar; önceki plan: P3–P4 sonrasında Unity Recorder ile); K1–K3 sesli finaller ✅ (2026-12-01, web kayıt modu + oyunun kendi sesi, −14 LUFS, 10,1/10,0/12,6 sn; sessiz kuyruk kısaldı; kulakla dinleme Nazım'da; K3 gerçek kesit bekliyor)"
         },
         "M5-Unity": {
           "durum": "suruyor",
           "basladi": "2026-11-28",
-          "not": "Override genişledi (2026-11-29): P2 (oyun mantığı C# portu) kreatif testle paralel; P3–P5 test sonucunu bekler. P0–P1 tamam (EditMode 41/41); P2a (belirlenimci matematik) + P2b (rules + spots) ✅ EditMode 79/79; P2c (game + ekonomi çekirdeği) ✅ EditMode 101/101 (2026-11-30); P2d (K1–K3 pinleri C#'ta) + P2e (EventBus) + level_accepted eki ✅ EditMode 131/131 (2026-11-30); P2f ekonomi mantığı ✅ EditMode 151/151 (2026-11-30); override (Nazım, 2026-11-30): P3–P4 kreatif testten önce, nihai K1–K3 videoları Unity Recorder ile; P3a çizim temeli ✅ EditMode 171/171 (GPU paritesi dahil, 2026-11-30); P3b sırada; P5 kapıda"
+          "not": "Override genişledi (2026-11-29): P2 (oyun mantığı C# portu) kreatif testle paralel; P3–P5 test sonucunu bekler. P0–P1 tamam (EditMode 41/41); P2a (belirlenimci matematik) + P2b (rules + spots) ✅ EditMode 79/79; P2c (game + ekonomi çekirdeği) ✅ EditMode 101/101 (2026-11-30); P2d (K1–K3 pinleri C#'ta) + P2e (EventBus) + level_accepted eki ✅ EditMode 131/131 (2026-11-30); P2f ekonomi mantığı ✅ EditMode 151/151 (2026-11-30); override (Nazım, 2026-11-30): P3–P4 kreatif testten önce, nihai K1–K3 videoları Unity Recorder ile; P3a çizim temeli ✅ EditMode 171/171 (GPU paritesi dahil, 2026-11-30); P3b sabit çizim ✅ EditMode 194/194 (web çiziminden PNG, 2026-11-30); P3c dokunma + alt çubuk ✅ EditMode 233/233 (P3 tamam); P4a ses ✅ EditMode 259/259 (2026-12-01; web sesi WAV klip, dinleme Nazım'da); P4b sırada; P5 kapıda; kreatif test P3–P4'ü beklemez, web videosuyla paralel yürür (Nazım, 2026-11-30 ikinci karar)"
         },
         "M6-Unity": {
           "durum": "baslamadi"
@@ -175,13 +175,13 @@
         "ad": "Kreatif test bütçe + kanal onayı (M6-Web)",
         "sahip": "Nazım",
         "bekleyen": "2026-11-29",
-        "onkosul": "K1–K3 nihai videoları (game-cleaner GC-010; Unity P3–P4 + Recorder)"
+        "onkosul": "K1–K3 videoları (game-cleaner GC-010; sesli finaller ✅ 2026-12-01, dinleme + K3 kesit bekliyor) + Cloudflare Pages yayını (GC-026)"
       },
-      "sonraki_adim": "Unity P3b (aletler, dokunma, alt çubuk, PNG çizim; ajan) → P3–P4 tamamı → kayıt modu + Recorder → K1–K3 videoları (K3 gerçek kesit Nazım) ∥ Cloudflare Pages (GC-026) → Meta test günü (GC-011) → sonuç → P5",
+      "sonraki_adim": "GC-010: Nazım dinler (K3 gerçek kesit Nazım) ∥ Cloudflare Pages (GC-026) → Meta test günü (GC-011; bütçe + kanal onayı Nazım) → sonuç → P5. Paralel, testi beklemeden: Unity P4b bitiş sırası + sonuç + üst gösterge (plan onayı → ajan)",
       "oldurme_kosulu": "Kreatif testi eşiği geçilmezse iterasyon hakkı yok → ÖLDÜR (aday kartı koşulu)",
       "uyari": [
         "Efor kaydı yok: M5-Web tavanıyla (ops/esikler.md) karşılaştırma yapılamıyor",
-        "Unity hazırlığı ve P2 M6-Web sinyalinden önce başladı (kayıtlı override: 2026-11-28 kısmi, 2026-11-29 P2'ye genişledi)"
+        "Unity hazırlığı, P2 ve P3–P4 M6-Web sinyalinden önce başladı (kayıtlı override: 2026-11-28 kısmi, 2026-11-29 P2, 2026-11-30 P3–P4)"
       ]
     }
   ]

@@ -8,7 +8,7 @@
 
 ## Özet
 - Aktif oyun: 2 · insan kapısında bekleyen: 2 · pazar testinden geçen: 0
-- Geri besleme: yeni 52 · kabul 0 · işlendi 0 · red 0
+- Geri besleme: yeni 63 · kabul 0 · işlendi 0 · red 0
 
 ## Hat
 | Oyun | M0 | M1 | M2 | M3 | M4 | M5-Web | M6-Web | M5-Unity | M6-Unity | M7 | M8 | Sıradaki kapı | Sahip | Kapıda |
@@ -47,7 +47,7 @@
 ### Çekçek — squeegee_wash — köpük + çekçekle halı yıkama
 - Repo `game-cleaner` · [durum kartı](../games/cleaner/README.md) · yeşil ışık 2026-11-24 · skor 59/70 — rekabet vetosu override · durum aktif
 - Konum: M6-Web (Kreatif testi) — aşamada 2 gün
-- Sıradaki adım: GC-010: Nazım dinler (K3 gerçek kesit Nazım) ∥ Cloudflare Pages (GC-026) → Meta test günü (GC-011; bütçe + kanal onayı Nazım) → sonuç → P5. Paralel, testi beklemeden: Unity P4 tamam, Nazım'ın Editor ve cihaz turu (P3–P4e, titreşim, CJK/Kiril harfleri, 60 FPS)
+- Sıradaki adım: GC-010: Nazım dinler (K3 gerçek kesit Nazım) ∥ Cloudflare Pages (GC-026) → Meta test günü (GC-011; bütçe + kanal onayı Nazım) → sonuç → P5. Paralel, testi beklemeden: Unity P4 tamam + P5a hazır, Nazım'ın USB Build And Run'ı ve cihaz turu (titreşim, CJK/Kiril harfleri, 60 FPS)
 - Öldürme koşulu: Kreatif testi eşiği geçilmezse iterasyon hakkı yok → ÖLDÜR (aday kartı koşulu)
 - Uyarılar:
   - Efor kaydı yok: M5-Web tavanıyla (ops/esikler.md) karşılaştırma yapılamıyor
@@ -62,7 +62,7 @@
 | M4 Görsel | ⬜ başlamadı | Web prototipte yüzey prosedürel |
 | M5-Web Web prototip | ✅ bitti · 2026-11-24 → 2026-11-29 | His kapısı ikinci turda geçti (2026-11-29; ilk tur geçmedi → polish GC-024). Ekonomi (GC-017) web kodu tamam, telefon testi ✅ (2026-11-30); kapı değildir. Dil desteği (GC-025, 9 dil, EN varsayılan) web kodu tamam (2026-11-30); telefon testi ✅; anadili gözden geçirme bekliyor; Unity P4 borcu |
 | **M6-Web Kreatif testi** | 🟡 sürüyor · başladı 2026-11-29 | kreatif test protokolü onaylı 2026-11-30 (CTR-proxy Meta TR, 10k gösterim/kreatif, tavan $100, en iyi ≥ %1.5); kreatifler ve yayın bekliyor (GC-010, GC-026); sonuç = Unity Port Kapısı (P3–P5); kreatifler web kayıt modundan + ses katmanıyla, test bu hafta; Unity P3–P4 paralel sürer (Nazım, 2026-11-30 ikinci karar; önceki plan: P3–P4 sonrasında Unity Recorder ile); K1–K3 sesli finaller ✅ (2026-12-01, web kayıt modu + oyunun kendi sesi, −14 LUFS, 10,1/10,0/12,6 sn; sessiz kuyruk kısaldı; kulakla dinleme Nazım'da; K3 gerçek kesit bekliyor) |
-| M5-Unity Unity port | 🟡 sürüyor · başladı 2026-11-28 | Override genişledi (2026-11-29): P2 (oyun mantığı C# portu) kreatif testle paralel; P3–P5 test sonucunu bekler. P0–P1 tamam (EditMode 41/41); P2a (belirlenimci matematik) + P2b (rules + spots) ✅ EditMode 79/79; P2c (game + ekonomi çekirdeği) ✅ EditMode 101/101 (2026-11-30); P2d (K1–K3 pinleri C#'ta) + P2e (EventBus) + level_accepted eki ✅ EditMode 131/131 (2026-11-30); P2f ekonomi mantığı ✅ EditMode 151/151 (2026-11-30); override (Nazım, 2026-11-30): P3–P4 kreatif testten önce, nihai K1–K3 videoları Unity Recorder ile; P3a çizim temeli ✅ EditMode 171/171 (GPU paritesi dahil, 2026-11-30); P3b sabit çizim ✅ EditMode 194/194 (web çiziminden PNG, 2026-11-30); P3c dokunma + alt çubuk ✅ EditMode 233/233 (P3 tamam); P4a ses ✅ EditMode 259/259 (2026-12-01; web sesi WAV klip, dinleme Nazım'da); P4b bitiş sırası + sonuç + üst gösterge ✅ EditMode 294/294 (2026-12-01); P4c efektler + titreşim ✅ EditMode 354/354 (2026-12-01); P4d ekonomi arayüzü + giriş/ipucu + sahte reklam ekranı ✅ EditMode 399/399 (2026-12-01); P4e 9 dil ✅ EditMode 442/442 (2026-12-01; CJK harfleri cihazda doğrulanacak); P4 tamam; sırada Nazım'ın Editor ve cihaz turu (ajan bekler); P5 kapıda; kreatif test P3–P4'ü beklemez, web videosuyla paralel yürür (Nazım, 2026-11-30 ikinci karar) |
+| M5-Unity Unity port | 🟡 sürüyor · başladı 2026-11-28 | Override genişledi (2026-11-29): P2 (oyun mantığı C# portu) kreatif testle paralel; P3–P5 test sonucunu bekler. P0–P1 tamam (EditMode 41/41); P2a (belirlenimci matematik) + P2b (rules + spots) ✅ EditMode 79/79; P2c (game + ekonomi çekirdeği) ✅ EditMode 101/101 (2026-11-30); P2d (K1–K3 pinleri C#'ta) + P2e (EventBus) + level_accepted eki ✅ EditMode 131/131 (2026-11-30); P2f ekonomi mantığı ✅ EditMode 151/151 (2026-11-30); override (Nazım, 2026-11-30): P3–P4 kreatif testten önce, nihai K1–K3 videoları Unity Recorder ile; P3a çizim temeli ✅ EditMode 171/171 (GPU paritesi dahil, 2026-11-30); P3b sabit çizim ✅ EditMode 194/194 (web çiziminden PNG, 2026-11-30); P3c dokunma + alt çubuk ✅ EditMode 233/233 (P3 tamam); P4a ses ✅ EditMode 259/259 (2026-12-01; web sesi WAV klip, dinleme Nazım'da); P4b bitiş sırası + sonuç + üst gösterge ✅ EditMode 294/294 (2026-12-01); P4c efektler + titreşim ✅ EditMode 354/354 (2026-12-01); P4d ekonomi arayüzü + giriş/ipucu + sahte reklam ekranı ✅ EditMode 399/399 (2026-12-01); P4e 9 dil ✅ EditMode 442/442 (2026-12-01; CJK harfleri cihazda doğrulanacak); P4 tamam; P5a cihaz build'i hazırlığı ✅ EditMode 469/469 (2026-12-01; menü, BuildGuard, 60 FPS, geliştirme FPS sayacı; USB, mağaza sonra); sırada Nazım'ın Build And Run'ı ve cihaz turu (ajan bekler); kreatif test P3–P4'ü beklemez, web videosuyla paralel yürür (Nazım, 2026-11-30 ikinci karar) |
 | M6-Unity Mobil test | ⬜ başlamadı |  |
 | M7 Karar | ⬜ başlamadı |  |
 | M8 Yayın | ⬜ başlamadı |  |
@@ -71,10 +71,10 @@
 | Oyun | yeni | kabul | işlendi | red | toplam |
 |---|--:|--:|--:|--:|--:|
 | Arrow Puzzle | 0 | 0 | 0 | 0 | 0 |
-| Çekçek | 52 | 0 | 0 | 0 | 52 |
-| **Toplam** | **52** | **0** | **0** | **0** | **52** |
+| Çekçek | 63 | 0 | 0 | 0 | 63 |
+| **Toplam** | **63** | **0** | **0** | **0** | **63** |
 
-Tür: ders 15 · şasi 9 · şablon 6 · araç 17 · süreç 5
+Tür: ders 18 · şasi 10 · şablon 8 · araç 19 · süreç 8
 
 ## Alan sözlüğü
 - `guncelleme · guncelleyen` — Verinin en son elle güncellendiği gün ve güncellemeyi yapan; veri neye dayanıyor (not).

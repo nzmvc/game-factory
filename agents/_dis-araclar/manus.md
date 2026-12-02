@@ -1,6 +1,6 @@
 # Manus Talimatı — Web Araştırma Görevleri (M1 / M6 destek)
 
-**Son güncelleme:** 2026-07-14 · Eşik damgası: [ops/esikler.md](../../ops/esikler.md) 2026-07-12 sürümü
+**Son güncelleme:** 2026-12-02 · Eşik sayısı bu dosyada yoktur; araştırma görevlerinde eşik gerekmez, gerekirse [ops/esikler.md](../../ops/esikler.md) oturuma yapıştırılır
 **Şema:** [schemas/aday-karti.v1.yaml](../../schemas/aday-karti.v1.yaml) · **Ajan spec'leri:** [A2 Radar](../A2-radar/spec.md) · [A6 Test](../A6-test/spec.md)
 
 Manus otonom çalışır: görevi baştan eksiksiz ver, ara yönlendirme bekleme.

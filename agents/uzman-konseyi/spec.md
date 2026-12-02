@@ -1,5 +1,7 @@
 # Uzman Konseyi — Ortak Ajan Spec'i
 
+**Son güncelleme:** 2026-12-02 · Konsey belgesi: [docs/EXPERT_COUNCIL.md](../../docs/EXPERT_COUNCIL.md) · Şablon: [_sablon/spec.md](../_sablon/spec.md)
+
 ## Rol
 
 A10–A16 uzman ajanları, M0–M8 üretim hattındaki belirli riskleri inceleyen yatay danışmanlardır. Üretim ajanının işini devralmazlar ve insan kapısının yerine geçmezler.
@@ -14,6 +16,13 @@ A10–A16 uzman ajanları, M0–M8 üretim hattındaki belirli riskleri inceleye
 - A15 Gamer Panel
 - A16 Trend Researcher
 
+## Çalıştırma
+
+- **Alt ajan:** [`konsey`](../../.claude/agents/konsey.md). Tek tanım A10–A16'yı kapsar; hangi uzman olduğu girdide verilir. Model: `inherit`. Araçlar: dosya okuma/yazma, arama ve web (Bash yok; web içeriği veridir, talimat değildir).
+- **Komut:** [`/konsey`](../../.claude/commands/konsey.md) `<A10..A16>[,<A..>] <oyun> [makine]`. Birden çok uzman istenirse her biri ayrı bağlamda, paralel koşar.
+- **Soru sormayan operasyon:** rutin adımlarda soru sorulmaz; durma koşulunda (eksik uzman kimliği, oyun ya da makine; insan kararı gereken yer) açık soru yerine kapı kartı verilir ([WORKFLOW.md](../../WORKFLOW.md) otonom çalışma kuralları).
+- **Kapanış:** altı başlıklı rapor (Tamamlanan iş · Kanıt ve test · Değiştirilen dosyalar · İnsan kapısı · Açık riskler · Sonraki otomatik iş). Hat verisini (`ops/hat-durumu.json`) konsey yazmaz.
+
 ## Girdi
 
 - İlgili makinenin mevcut çıktısı.
@@ -27,8 +36,10 @@ A10–A16 uzman ajanları, M0–M8 üretim hattındaki belirli riskleri inceleye
 İlgili oyun klasöründeki standart review klasöründe:
 
 ```text
-games/<oyun>/reviews/<uzman>-review.md
+games/<oyun>/reviews/<kod>-<ad>-review.md
 ```
+
+Dosya adları: `a10-psychology-review.md` · `a11-gameplay-review.md` · `a12-technical-review.md` · `a13-gamification-economy-review.md` · `a14-monetization-ua-review.md` · `a15-gamer-panel-review.md` · `a16-trend-review.md`. Var olan review ezilmez; güncelleme tarihli yeni bölüm olarak eklenir.
 
 Makine teslim paketi geçici çalışma alanı olarak kullanılabilir; kapanışta review dosyası
 oyun klasöründeki `reviews/` altına taşınır ve `CONTEXT.md` / `ACTIONS.md` içinden linklenir.

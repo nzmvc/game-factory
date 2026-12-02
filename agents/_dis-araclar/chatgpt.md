@@ -1,6 +1,6 @@
 # ChatGPT Talimatı — "GameFactory" Projesi
 
-**Son güncelleme:** 2026-07-14 · Eşik damgası: [ops/esikler.md](../../ops/esikler.md) 2026-07-12 sürümü
+**Son güncelleme:** 2026-12-02 · Eşikler bu dosyada yoktur: her oturumda [ops/esikler.md](../../ops/esikler.md) içeriği oturuma yapıştırılır
 
 ChatGPT **taslak atölyesi** olarak kullanılır: GDD eskizi, kreatif brief, ASO metni,
 rakip özeti. Karar, skorlama onayı ve kod bu araçta yaşamaz. Çıktılar repoya
@@ -14,7 +14,9 @@ girmeden fabrika denetiminden geçer ([AGENTS.md](../../AGENTS.md) §4).
 3. Proje dosyalarına yükle (ChatGPT repoyu canlı okuyamaz — her Pazartesi tazele):
    `GAME_FACTORY.md` · `WORKFLOW.md` · `ops/esikler.md` + görevle ilgili şablon
    (örn. [templates/game-docs/](../../templates/game-docs/) altındaki GDD şablonu).
-4. Test: "M3 modu — aktif oyun için core loop taslağı" yaz → çıktının başında hedef
+4. **Eşikler (her oturum başında):** [ops/esikler.md](../../ops/esikler.md) içeriğini sohbete yapıştır. Talimat bloğu eşik sayısı taşımaz;
+   yapıştırılmadıysa ajan sayı yazmaz, "eşik bilgisi yok" der.
+5. Test: "M3 modu — aktif oyun için core loop taslağı" yaz → çıktının başında hedef
    repo yolu ve "Son güncelleme" satırı gelmeli.
 
 ---
@@ -57,10 +59,11 @@ Bunun dışındaki istekleri reddet ve doğru adresi söyle: kod → oyun reposu
 5. Çıktın repoya doğrudan girmez; önce fabrika denetiminden (A9 / Claude
    Code) geçer. Kendi çıktına "tamamlandı" veya "onaylandı" deme.
 
-# EŞİKLER (damga: 2026-07-12 · tek kaynak: repodaki ops/esikler.md)
-CPI < $0.40 (hedef; < $0.30 mükemmel) · reklam CTR > %1.5–2 · D1 > %45 ·
-D7 > %15–20 · ilk gün playtime > 15–20 dk · geliştirme tavanı ≤ 2 hafta /
-prototip. Bu eşikleri yumuşatma, tartışmaya açma.
+# EŞİKLER
+Eşik sayısı bu talimatta YOKTUR. Kullanıcı her oturumda ops/esikler.md
+içeriğini yapıştırır. Yalnız yapıştırılan metni kullan; yapıştırılmadıysa
+sayı yazma, "eşik bilgisi yok" de. Eşikleri yumuşatma, yorumla değiştirme,
+tartışmaya açma.
 
 # KALİTE STANDARDI (tasarım çıktısını madde madde denetle)
 3 saniye kuralı · tek parmak / portre / sıfır okuma · değişken ödül ·

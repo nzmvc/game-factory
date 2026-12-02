@@ -2,6 +2,7 @@
 
 **Son güncelleme:** <YYYY-AA-GG> · **Üreten:** A4 · İlke: okunabilirlik > gerçekçilik; aşırı tasarım yapma — bu hyper-casual.
 **Kod Senkron Durumu:** 🟢 Senkron | 🟡 Kısmi | 🔴 Bekliyor *(ADR-0006)*
+<!-- ŞABLON sürümü: 2026-12-02 (web-önce düzeni) · kopyalarken bu yorumu sil -->
 
 ## 1. Genel kurallar
 
@@ -22,18 +23,16 @@
 - Palet: <ana, vurgu, uyarı — hex> · Font: <tek font ailesi, 2 ağırlık>
 - İkon seti: <kaynak> — store görselleri M8 işidir, şimdi üretme.
 
-## 4. Google Stitch Arayüz Tasarımı & Prompt Şablonu
+## 4. Arayüz referansı (web önce)
 
-Dokümanlar onaylandıktan sonra, arayüz prototipi Google Stitch kullanılarak üretilir. Stitch promptu aşağıdaki şablona göre hazırlanmalı ve çıktılar (HTML/CSS kodu veya JPG/PNG mockupları) `games/<oyun-adi>/gorsel/` klasörüne kopyalanmalıdır.
+Arayüz referansı, onaylanan bu belgeden (§1–§3) türetilir. M5-Web'de yalnız kahraman anın ihtiyacı olan ekran(lar) çizilir; menü, sonuç ve ayar ekranları M6-Web sinyali geçerse yazılır ([16-WEB_PROTOTYPE.md](16-WEB_PROTOTYPE.md) §2).
 
-- **Stitch Prototip Tipi:** [HTML/CSS Web UI (Önerilen) | JPG/PNG Mockup Referansı]
-- **Google Stitch Promptu:**
+- **Referans türü** (birini seç): [ ] çalışan web ekranı (`web-prototype/`) · [ ] statik mockup (JPG/PNG)
+- **Yapım notu:** referans araç ya da üretim yöntemi serbesttir; çıktı bu belgenin kurallarına (portre, safe-area, dokunma hedefi, palet) uymak zorundadır. Prompt kullanılıyorsa buraya yapıştır:
   ```text
-  [Stitch için tasarlanmış detaylı UI/UX promptunu buraya ekle. Portre mod, buton renk paletleri, safe area mesafeleri, popup geçiş animasyonları ve responsive davranışı belirtilmelidir.]
+  [Portre mod, buton renk paleti, safe-area mesafeleri, geçiş davranışı ve responsive kuralları; yoksa bu bloğu sil.]
   ```
-- **Referans Taslak Dosyaları:**
-  - `games/<oyun-adi>/gorsel/index.html` (Web prototipiyle doğrudan uyumlu)
-  - `games/<oyun-adi>/gorsel/mockup.png` (Görsel referans)
+- **Referans dosyaları:** <yol(lar); oyun reposunda `web-prototype/` ya da `docs/` altında>
 
 ## 5. Asset listesi (M4 çıktısı)
 

@@ -1,11 +1,14 @@
 # <OyunAdı> — GDD
 
-**Son güncelleme:** <YYYY-AA-GG> · **Üreten:** A3 · **Kaynak brief:** `GameFactory/games/<oyun>/brief.md` (completion ≥ 90)
+**Son güncelleme:** <YYYY-AA-GG> · **Üreten:** A3 · **Kaynak brief:** `GameFactory/games/<oyun>/brief.md` (GameBrief kapısı: GameFactory `ops/esikler.md`)
+<!-- ŞABLON sürümü: 2026-12-02 (web-önce düzeni) · kopyalarken bu yorumu sil -->
 **Kod Senkron Durumu:** 🟢 Senkron | 🟡 Kısmi | 🔴 Bekliyor *(kod yazılmadan önce boş bırak; ADR-0006)*
 **Tavan: 2–3 sayfa.** Uzuyorsa kapsam alarmı — bu bir hyper-casual GDD'sidir.
 
 ## 1. Tek cümle
 <Mekanik + twist: "3D fizik kutusundan aynı 3 objeyi tap'le topla; her pop yığını sarsar.">
+
+**Kahraman an:** GameBrief `kanca` alanıdır; burada yeniden yazılmaz. Tanım ve web prototipteki kapsamı: [16-WEB_PROTOTYPE.md](16-WEB_PROTOTYPE.md) §1.
 
 ## 2. Core loop (oturum: 2–5 dk)
 <Bak → ... → ödül → tekrar. Değişken ödülün nerede olduğunu işaretle.>
@@ -51,7 +54,7 @@ Parametreler: <N obje, T tür, ...> — değerler GameConfig/RemoteConfig'te, bu
 | Oturum ritmi 2–5 dk | |
 
 ## 10. Kapsam sınırı
-v1'de OLMAYANLAR: <liste — "v2 işi" etiketiyle>. Geliştirme tavanı: ≤ 2 hafta efor.
+v1'de OLMAYANLAR: <liste — "v2 işi" etiketiyle>. Efor tavanı: GameFactory `ops/esikler.md` (Kapı kuralları; buraya kopyalama).
 
 ## 11. Değişiklik Geçmişi
 *Yalnız kodu zaten yazılmış bir bölüm değişince satır ekle (ADR-0006). Kod Etkisi

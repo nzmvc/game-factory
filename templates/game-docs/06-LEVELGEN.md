@@ -1,6 +1,8 @@
 # <OyunAdı> — Seviye Üretimi
 
 **Son güncelleme:** <YYYY-AA-GG> · **Üreten:** A3 tasarlar, A5 uygular
+<!-- ŞABLON sürümü: 2026-12-02 (web-önce düzeni) · kopyalarken bu yorumu sil -->
+**Açılış istasyonu:** M6-Web sinyali geçtikten sonra (web'de önce). Web fazında açılmaz.
 **Kod Senkron Durumu:** 🟢 Senkron | 🟡 Kısmi | 🔴 Bekliyor *(ADR-0006)*
 
 İlke: içerik %100 algoritmik; elle seviye tasarımı yoktur. Üretilen her seviye

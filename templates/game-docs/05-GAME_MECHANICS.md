@@ -1,6 +1,8 @@
 # <OyunAdı> — Mekanik Detay Referansı
 
 **Son güncelleme:** <YYYY-AA-GG> · **Üreten:** A3 (A5 uygular) · GDD: [04-GDD.md](04-GDD.md)
+<!-- ŞABLON sürümü: 2026-12-02 (web-önce düzeni) · kopyalarken bu yorumu sil -->
+**Açılış istasyonu:** M5-Web: yalnız kahraman anın etkileşim satırları ([16-WEB_PROTOTYPE.md](16-WEB_PROTOTYPE.md) §2); kalanı M6-Web sinyali geçtikten sonra.
 **Kod Senkron Durumu:** 🟢 Senkron | 🟡 Kısmi | 🔴 Bekliyor *(ADR-0006)*
 
 Her etkileşimin teknik parametreleri. Kural: burada yazılan her sayı GameConfig'ten

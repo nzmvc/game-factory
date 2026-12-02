@@ -1,6 +1,7 @@
 # <OyunAdı> — İş Listesi (Backlog)
 
-**Son güncelleme:** <YYYY-AA-GG> · Fabrika seviyesi işler burada değil, GameFactory `ACTIONS.md`'de.
+**Son güncelleme:** <YYYY-AA-GG> · Fabrika seviyesi işler burada değil, GameFactory `ACTIONS.md`'de. Aşama durumu burada tutulmaz (GameFactory `ops/hat-panosu.md`).
+<!-- ŞABLON sürümü: 2026-12-02 (web-önce düzeni) · kopyalarken bu yorumu sil -->
 Durumlar: ⬜ TODO · ⏳ IN_PROGRESS · ✅ DONE · ⛔ BLOKE
 
 ## Görev ID şeması
@@ -12,27 +13,27 @@ Durumlar: ⬜ TODO · ⏳ IN_PROGRESS · ✅ DONE · ⛔ BLOKE
 
 | ID | Görev | Makine | Öncelik | Durum |
 |---|---|---|---|---|
-| T-101 | <Editor'de seviye akışı testi> | M5 | Yüksek | ⬜ |
+| T-101 | <Editor'de seviye akışı testi> | M5-Unity | Yüksek | ⬜ |
 | T-102 | <QA 10 dk çeklisti> | M7 | Yüksek | ⬜ |
 | T-103 | <event loglarının doğrulanması> | M7 | Yüksek | ⬜ |
-| T-104 | <ilk cihaz build + performans> | M0 | Orta | ⬜ |
+| T-104 | <ilk cihaz build + performans> | M5-Unity | Orta | ⬜ |
 
 ## B. Görsel kaplama ve juice
 
 | ID | Görev | Makine | Öncelik | Durum |
 |---|---|---|---|---|
 | T-201 | <asset tedariği> | M4 | Yüksek | ⬜ |
-| T-202 | <SFX seçimi + preset ataması> | M5 | Yüksek | ⬜ |
+| T-202 | <SFX seçimi + preset ataması> | M5-Web / M5-Unity | Yüksek | ⬜ |
 | T-203 | <partikül prefab'ları> | M4 | Orta | ⬜ |
-| T-204 | <game feel ince ayar (cihazda)> | M5 | Yüksek | ⬜ |
+| T-204 | <game feel ince ayar (web his testi, sonra cihazda)> | M5-Web / M5-Unity | Yüksek | ⬜ |
 
 ## C. Pazarlanabilirlik hazırlığı
 
 | ID | Görev | Makine | Öncelik | Durum |
 |---|---|---|---|---|
-| T-301 | <3–5 gameplay videosu (9:16, 3 sn kuralı)> | M6 | Yüksek | ⬜ |
-| T-302 | <kreatif brief + reklam metinleri> | M6 | Orta | ⬜ |
-| T-303 | <test kanalları + bütçe hazırlığı> | M6 | Yüksek | ⬜ |
+| T-301 | <K1–K3 kahraman an kaydı, 15 sn (9:16, 3 sn kuralı; [16](16-WEB_PROTOTYPE.md) §4)> | M5-Web | Yüksek | ⬜ |
+| T-302 | <kreatif brief + reklam metinleri> | M6-Web | Orta | ⬜ |
+| T-303 | <test planı ([12](12-CPI_TEST_PLAN.md) §1–§8) hazırla; bütçe ve kanal onayı Nazım'ındır> | M6-Web | Yüksek | ⬜ |
 
 ## D. Veri ve karar
 

@@ -1,6 +1,8 @@
 # <OyunAdı> — Yayın Öncesi Kontrol Listesi
 
 **Son güncelleme:** <YYYY-AA-GG> · **Üreten:** A8 · ⛔ Ön koşul: M7 **BÜYÜT** kararı (DECISIONS.md kaydı) + tam ortaklık anlaşması
+<!-- ŞABLON sürümü: 2026-12-02 (web-önce düzeni) · kopyalarken bu yorumu sil -->
+**Açılış istasyonu:** M8 (yalnız BÜYÜT kararı sonrası).
 
 ## 1. Teknik
 

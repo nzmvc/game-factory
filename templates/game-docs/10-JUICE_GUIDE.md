@@ -2,8 +2,11 @@
 
 **Son güncelleme:** <YYYY-AA-GG> · **Üreten:** A4 · İlke: **juice üründür** — "satisfying" his süs değil, oyunun kendisi.
 **Kod Senkron Durumu:** 🟢 Senkron | 🟡 Kısmi | 🔴 Bekliyor *(ADR-0006)*
+<!-- ŞABLON sürümü: 2026-12-02 (web-önce düzeni) · kopyalarken bu yorumu sil -->
 
 Her etkileşim üçlüsü: **partikül + ses + haptik** (JuicePreset olarak tek varlıkta).
+
+**Web aşamasında (M5-Web):** önce yalnız kahraman anın juice'u yazılır; geri kalanı sinyal sonrasıdır. Web'de his onayı ve soru listesi: [16-WEB_PROTOTYPE.md](16-WEB_PROTOTYPE.md) §5. Haptik ve cihaz sesi web'de doğrulanamıyorsa o satır M5-Unity'de cihazda onaylanır.
 
 ## 1. Juice checklist
 

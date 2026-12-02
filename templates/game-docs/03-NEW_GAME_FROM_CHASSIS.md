@@ -1,6 +1,8 @@
 # Şasiden Yeni Mekanik Türetme Rehberi
 
 **Son güncelleme:** <YYYY-AA-GG> · Bu doküman şasiyle birlikte gelir; oyundan bağımsızdır.
+<!-- ŞABLON sürümü: 2026-12-02 (web-önce düzeni) · kopyalarken bu yorumu sil -->
+**Açılış istasyonu:** M5-Unity. Web fazında açılmaz.
 
 Amaç: `Assets/_Chassis`'e dokunmadan yeni oynanış modülü eklemek.
 

@@ -1,6 +1,8 @@
 # <OyunAdı> — Mobil Cihaz Test Rehberi
 
 **Son güncelleme:** <YYYY-AA-GG> · **Üreten:** A5 · Kural: her akşam cihaz build'i; editor-only kod bırakılmaz.
+<!-- ŞABLON sürümü: 2026-12-02 (web-önce düzeni) · kopyalarken bu yorumu sil -->
+**Açılış istasyonu:** M5-Unity (ilk cihaz build'i). Web fazında açılmaz.
 
 ## 1. Build alma
 

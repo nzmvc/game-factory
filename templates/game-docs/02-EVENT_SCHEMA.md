@@ -1,6 +1,8 @@
 # <OyunAdı> — Event Şeması
 
 **Son güncelleme:** <YYYY-AA-GG> · **Standart:** GameFactory `schemas/event-schema.md` (çekirdek set oradan; buraya kopyalama)
+<!-- ŞABLON sürümü: 2026-12-02 (web-önce düzeni) · kopyalarken bu yorumu sil -->
+**Açılış istasyonu:** M6-Web sinyali geçtikten sonra (web'de önce); Unity şasi kurulumunda uygulanır. Web fazında açılmaz.
 
 Kural: snake_case; bu dosyada (çekirdek + ekler) kayıtlı olmayan event **gönderilemez** —
 kodda tip güvenli sabitlerle zorlanır (`AnalyticsEvents.cs`).

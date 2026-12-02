@@ -1,6 +1,8 @@
 # <OyunAdı> — Şasi Mimarisi
 
 **Son güncelleme:** <YYYY-AA-GG> · **Üreten:** A5 (şasi kurulumunda) · **Şasi modu:** <lite | full>
+<!-- ŞABLON sürümü: 2026-12-02 (web-önce düzeni) · kopyalarken bu yorumu sil -->
+**Açılış istasyonu:** M5-Unity (şasi kurulumu). Web fazında (M5-Web) açılmaz.
 
 ## 1. Katmanlar
 

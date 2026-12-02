@@ -1,6 +1,8 @@
 # <OyunAdı> — Ekran Akışı
 
 **Son güncelleme:** <YYYY-AA-GG> · **Üreten:** A4 · Kural: UI screen-stack; ekranlar durum makinesi event'lerini dinler.
+<!-- ŞABLON sürümü: 2026-12-02 (web-önce düzeni) · kopyalarken bu yorumu sil -->
+**Açılış istasyonu:** M6-Web sinyali geçtikten sonra (web'de önce). M5-Web'de yalnız kahraman anın tek ekranı vardır; o [09-SCREEN_DESIGN.md](09-SCREEN_DESIGN.md) §2'de tanımlanır.
 **Kod Senkron Durumu:** 🟢 Senkron | 🟡 Kısmi | 🔴 Bekliyor *(ADR-0006)*
 
 ## 1. Akış

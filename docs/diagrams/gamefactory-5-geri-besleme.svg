@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GameFactory çerçeve paftası · 2026-11-30 · üretildi: çerçeve sayfasından (tema: açık). Elle düzenleme; kaynak sayfayı güncelle. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="gf" width="1200" height="776" viewBox="0 0 1200 776" role="img" aria-label="Geri besleme döngüsü. İş paketi biter; ajan süzgeç sorusunu sorar: bulgu farklı mekanikli bir oyunda da çıkar mı. Hayır ise bulgu oyun reposunda kalır. Evet ise ops/geri-besleme.md defterine tek satır girer, durumu yeni. Bu ilk yarı koşuyor: 35 satır, hepsi yeni. İkinci yarı hiç koşmadı: retro komutu, Nazım'ın kabul ya da red kararı, kabul edilenin beş türe dağılması (ders 8, şasi 5, şablon 5, araç 12, süreç 5) ve işlendi durumu. Red satırı silinmez. Döngü, sonraki oyun daha iyi tabanla başlasın diye başa döner.">
+<style>@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;600;700;800&amp;display=swap');
+svg.gf{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color:#172126}
+svg.gf text{fill:#172126;font-size:13px}
+svg.gf .t-s{font-size:11.5px;fill:#55646a}
+svg.gf .t-b{font-weight:700}
+svg.gf .t-h{font-size:15px;font-weight:800}
+svg.gf .mono{font-family:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;font-size:12px}
+svg.gf .lbl{font-family:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.1em;fill:#55646a}
+svg.gf .on-dark{fill:#f7f8f0}
+svg.gf .on-gate{fill:#172126}
+svg.gf .c-gate{fill:#9a5f08}
+svg.gf .c-sage{fill:#3f6b53}
+svg.gf .c-kill{fill:#b23a2a}
+svg.gf .c-grow{fill:#2c7a4b}
+svg.gf .c-muted{fill:#55646a}
+svg.gf .bg{fill:#ffffff}
+svg.gf .frame{fill:none;stroke:#c9d0c6;stroke-width:1.5}
+svg.gf .card{fill:#ffffff;stroke:#c9d0c6;stroke-width:1.2}
+svg.gf .soft{fill:#f7f8f0;stroke:#c9d0c6;stroke-width:1}
+svg.gf .mach{fill:#172126}
+svg.gf .mach-o{fill:#ffffff;stroke:#172126;stroke-width:2}
+svg.gf .gate{fill:#e9a83f}
+svg.gf .gate-soft{fill:#fbeccd;stroke:#9a5f08;stroke-width:1.2}
+svg.gf .dia{fill:#e9a83f;stroke:#9a5f08;stroke-width:1.2}
+svg.gf .dia-o{fill:#ffffff;stroke:#9a5f08;stroke-width:2}
+svg.gf .sage{fill:#e2ebe3;stroke:#3f6b53;stroke-width:1.2;stroke-dasharray:5 4}
+svg.gf .kill{fill:#f7e0db;stroke:#b23a2a;stroke-width:1.5}
+svg.gf .grow{fill:#ffffff;stroke:#2c7a4b;stroke-width:2}
+svg.gf .ghost{fill:none;stroke:#55646a;stroke-width:1.2;stroke-dasharray:4 4}
+svg.gf .ln{fill:none;stroke:#172126;stroke-width:1.6}
+svg.gf .ln-m{fill:none;stroke:#55646a;stroke-width:1.3;stroke-dasharray:4 4}
+svg.gf .ln-sage{fill:none;stroke:#3f6b53;stroke-width:1.6;stroke-dasharray:6 4}
+svg.gf .ln-kill{fill:none;stroke:#b23a2a;stroke-width:1.6}
+svg.gf .ln-grow{fill:none;stroke:#2c7a4b;stroke-width:1.8}
+svg.gf .ln-gate{fill:none;stroke:#9a5f08;stroke-width:1.6}
+svg.gf .ah{fill:#172126}
+svg.gf .ah-m{fill:#55646a}
+svg.gf .ah-sage{fill:#3f6b53}
+svg.gf .ah-kill{fill:#b23a2a}
+svg.gf .ah-grow{fill:#2c7a4b}
+svg.gf .ah-gate{fill:#9a5f08}
+svg.gf .st-bitti{fill:#3f6b53}
+svg.gf .st-suruyor{fill:#e2ebe3;stroke:#3f6b53;stroke-width:1.5}
+svg.gf .st-kapida{fill:#e9a83f;stroke:#9a5f08;stroke-width:1.5}
+svg.gf .st-baslamadi{fill:none;stroke:#c9d0c6;stroke-width:1.2;stroke-dasharray:3 3}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+          <marker id="p5-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p5-ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-sage" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p5-ahk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-kill" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p5-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-grow" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p5-aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-gate" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p5-ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-m" d="M0,0L10,5L0,10z"/></marker>
+        </defs>
+        <text class="lbl" x="40" y="24">GAMEFACTORY · PAFTA 5 · GERİ BESLEME · 2026-11-30</text>
+
+        <!-- DÖNGÜ: sonraki oyuna -->
+        <path class="ln-sage" d="M1142,582 H1180 V62 H20 V170 H58" marker-end="url(#p5-ahs)"/>
+        <text class="t-b c-sage" x="600" y="52" text-anchor="middle">sonraki oyun daha iyi tabanla başlar</text>
+
+        <!-- 1 · YAKALA (koşuyor) -->
+        <rect class="frame" x="40" y="84" width="1120" height="238" rx="4"/>
+        <text class="lbl" x="56" y="106">1 · YAKALA — KOŞUYOR</text>
+
+        <rect class="mach-o" x="60" y="142" width="150" height="56" rx="4"/>
+        <text class="t-b" x="135" y="167" text-anchor="middle">İş paketi biter</text>
+        <text class="t-s" x="135" y="185" text-anchor="middle">işi yapan ajan</text>
+        <line class="ln" x1="210" y1="170" x2="252" y2="170" marker-end="url(#p5-ah)"/>
+
+        <text class="t-s" x="370" y="97" text-anchor="middle">süzgeç sorusu</text>
+        <polygon class="card" points="254,170 370,104 486,170 370,236"/>
+        <text x="370" y="159" text-anchor="middle">farklı mekanikli</text>
+        <text x="370" y="176" text-anchor="middle">bir oyunda da</text>
+        <text class="t-b" x="370" y="193" text-anchor="middle">çıkar mı?</text>
+
+        <line class="ln" x1="486" y1="170" x2="538" y2="170" marker-end="url(#p5-ah)"/>
+        <text class="t-b" x="512" y="160" text-anchor="middle">evet</text>
+
+        <line class="ln" x1="370" y1="236" x2="370" y2="266" marker-end="url(#p5-ah)"/>
+        <text class="t-b" x="382" y="257">hayır</text>
+        <rect class="soft" x="250" y="268" width="240" height="44" rx="4"/>
+        <text class="t-b" x="370" y="287" text-anchor="middle">oyun reposunda kalır</text>
+        <text class="t-s" x="370" y="303" text-anchor="middle">denge sayısı · bu oyuna özgü hata</text>
+
+        <!-- defter satırı -->
+        <rect class="card" x="540" y="108" width="608" height="124" rx="4"/>
+        <text class="mono t-b" x="556" y="130">ops/geri-besleme.md</text>
+        <text class="t-s" x="1132" y="130" text-anchor="end">tek satır · satırı her ajan ekler</text>
+
+        <rect class="soft" x="556" y="142" width="96" height="56" rx="3"/>
+        <text class="t-b" x="604" y="164" text-anchor="middle">tür</text>
+        <text class="t-s" x="604" y="183" text-anchor="middle">5 çeşit</text>
+        <rect class="soft" x="657" y="142" width="160" height="56" rx="3"/>
+        <text class="t-b" x="737" y="164" text-anchor="middle">bulgu → öneri</text>
+        <text class="t-s" x="737" y="183" text-anchor="middle">ne oldu, ne önerilir</text>
+        <rect class="soft" x="822" y="142" width="120" height="56" rx="3"/>
+        <text class="t-b" x="882" y="164" text-anchor="middle">hedef</text>
+        <text class="t-s" x="882" y="183" text-anchor="middle">işlenecek dosya</text>
+        <rect class="soft" x="947" y="142" width="110" height="56" rx="3"/>
+        <text class="t-b" x="1002" y="164" text-anchor="middle">kanıt</text>
+        <text class="t-s" x="1002" y="183" text-anchor="middle">dosya yolu</text>
+        <rect class="soft" x="1062" y="142" width="70" height="56" rx="3"/>
+        <text class="t-b" x="1097" y="164" text-anchor="middle">durum</text>
+        <text class="mono" x="1097" y="183" text-anchor="middle">yeni</text>
+        <text class="t-s" x="556" y="218">kanıt yoksa “izlenim” yazılır · satır silinmez</text>
+
+        <text class="t-s" x="556" y="270">defter bir gelen kutusudur: yazmak ucuzdur,</text>
+        <text class="t-s" x="556" y="288">kurala dönüştürmek bilinçli bir karardır.</text>
+
+        <!-- SAYAÇ -->
+        <rect class="kill" x="40" y="338" width="1120" height="44" rx="4"/>
+        <text x="600" y="365" text-anchor="middle"><tspan class="t-b c-kill">35 satır · 35 yeni · 0 ayıklandı</tspan><tspan dx="8"> — döngünün ikinci yarısı henüz hiç koşmadı (F-125 açık)</tspan></text>
+
+        <!-- 2 · AYIKLA → 3 · İŞLE (hiç koşmadı) -->
+        <rect class="frame" x="40" y="402" width="1120" height="322" rx="4"/>
+        <text class="lbl" x="56" y="424">2 · AYIKLA → 3 · İŞLE — HİÇ KOŞMADI</text>
+        <text class="lbl" x="492" y="450">TÜR · ADET</text>
+        <text class="lbl" x="652" y="450">KABUL EDİLİNCE İŞLENDİĞİ YER</text>
+
+        <rect class="ghost" x="60" y="538" width="172" height="88" rx="4"/>
+        <text class="mono" x="146" y="560" text-anchor="middle">/retro &lt;oyun&gt;</text>
+        <text class="t-s" x="146" y="578" text-anchor="middle">insan kapısı kapanışında</text>
+        <text class="t-s" x="146" y="594" text-anchor="middle">ve oyun kapanırken</text>
+        <text class="t-s" x="146" y="610" text-anchor="middle">A9 hazırlar</text>
+        <text class="t-s c-muted" x="146" y="646" text-anchor="middle">F-125 · ilk koşu bekliyor</text>
+
+        <line class="ln-m" x1="232" y1="582" x2="260" y2="582" marker-end="url(#p5-ahm)"/>
+
+        <polygon class="dia" points="262,582 332,530 402,582 332,634"/>
+        <text class="t-b on-gate" x="332" y="580" text-anchor="middle">Nazım</text>
+        <text class="t-s on-gate" x="332" y="597" text-anchor="middle">kabul · red</text>
+
+        <line class="ln-m" x1="402" y1="582" x2="458" y2="582"/>
+        <text class="t-b" x="430" y="572" text-anchor="middle">kabul</text>
+        <line class="ln-m" x1="458" y1="482" x2="458" y2="682"/>
+
+        <line class="ln-m" x1="332" y1="634" x2="332" y2="662" marker-end="url(#p5-ahm)"/>
+        <text class="t-s" x="344" y="654">red</text>
+        <rect class="ghost" x="252" y="664" width="160" height="48" rx="4"/>
+        <text class="t-b" x="332" y="684" text-anchor="middle">satır silinmez</text>
+        <text class="t-s" x="332" y="701" text-anchor="middle">gerekçe yazılır</text>
+
+        <!-- beş tür -->
+        <line class="ln-m" x1="458" y1="482" x2="490" y2="482" marker-end="url(#p5-ahm)"/>
+        <rect class="ghost" x="492" y="462" width="120" height="40" rx="3"/>
+        <text class="mono" x="506" y="486">ders</text>
+        <text class="t-b" x="598" y="487" text-anchor="end">8</text>
+        <line class="ln-m" x1="612" y1="482" x2="650" y2="482" marker-end="url(#p5-ahm)"/>
+        <rect class="ghost" x="652" y="462" width="312" height="40" rx="3"/>
+        <text x="668" y="487">MEMORY.md + şablon kontrol listesi</text>
+        <line class="ln-m" x1="964" y1="482" x2="994" y2="482"/>
+
+        <line class="ln-m" x1="458" y1="532" x2="490" y2="532" marker-end="url(#p5-ahm)"/>
+        <rect class="ghost" x="492" y="512" width="120" height="40" rx="3"/>
+        <text class="mono" x="506" y="536">sasi</text>
+        <text class="t-b" x="598" y="537" text-anchor="end">5</text>
+        <line class="ln-m" x1="612" y1="532" x2="650" y2="532" marker-end="url(#p5-ahm)"/>
+        <rect class="ghost" x="652" y="512" width="312" height="40" rx="3"/>
+        <text x="668" y="537">şasi işi<tspan class="t-s" dx="8">F-117 ailesi</tspan></text>
+        <line class="ln-m" x1="964" y1="532" x2="994" y2="532"/>
+
+        <line class="ln-m" x1="458" y1="582" x2="490" y2="582" marker-end="url(#p5-ahm)"/>
+        <rect class="ghost" x="492" y="562" width="120" height="40" rx="3"/>
+        <text class="mono" x="506" y="586">sablon</text>
+        <text class="t-b" x="598" y="587" text-anchor="end">5</text>
+        <line class="ln-m" x1="612" y1="582" x2="650" y2="582" marker-end="url(#p5-ahm)"/>
+        <rect class="ghost" x="652" y="562" width="312" height="40" rx="3"/>
+        <text x="668" y="587">templates/ · schemas/ · agents/</text>
+        <text class="t-s" x="948" y="587" text-anchor="end">ADR ile</text>
+        <line class="ln-m" x1="964" y1="582" x2="994" y2="582"/>
+
+        <line class="ln-m" x1="458" y1="632" x2="490" y2="632" marker-end="url(#p5-ahm)"/>
+        <rect class="ghost" x="492" y="612" width="120" height="40" rx="3"/>
+        <text class="mono" x="506" y="636">arac</text>
+        <text class="t-b" x="598" y="637" text-anchor="end">12</text>
+        <line class="ln-m" x1="612" y1="632" x2="650" y2="632" marker-end="url(#p5-ahm)"/>
+        <rect class="ghost" x="652" y="612" width="312" height="40" rx="3"/>
+        <text x="668" y="637">A5 promptları · şablon iskeleti</text>
+        <line class="ln-m" x1="964" y1="632" x2="994" y2="632"/>
+
+        <line class="ln-m" x1="458" y1="682" x2="490" y2="682" marker-end="url(#p5-ahm)"/>
+        <rect class="ghost" x="492" y="662" width="120" height="40" rx="3"/>
+        <text class="mono" x="506" y="686">surec</text>
+        <text class="t-b" x="598" y="687" text-anchor="end">5</text>
+        <line class="ln-m" x1="612" y1="682" x2="650" y2="682" marker-end="url(#p5-ahm)"/>
+        <rect class="ghost" x="652" y="662" width="312" height="40" rx="3"/>
+        <text x="668" y="687">WORKFLOW.md · CLAUDE.md</text>
+        <text class="t-s" x="948" y="687" text-anchor="end">ADR ile</text>
+        <line class="ln-m" x1="964" y1="682" x2="994" y2="682"/>
+
+        <!-- işlendi -->
+        <line class="ln-m" x1="994" y1="482" x2="994" y2="682"/>
+        <line class="ln-m" x1="994" y1="582" x2="1020" y2="582" marker-end="url(#p5-ahm)"/>
+        <rect class="ghost" x="1022" y="542" width="120" height="80" rx="4"/>
+        <text class="mono" x="1082" y="566" text-anchor="middle">islendi</text>
+        <text class="t-s" x="1082" y="584" text-anchor="middle">işlendiği yere</text>
+        <text class="t-s" x="1082" y="600" text-anchor="middle">link verilir</text>
+
+        <!-- Okuma anahtarı -->
+        <rect class="mach-o" x="40" y="747" width="18" height="12" rx="1"/>
+        <text class="t-s" x="64" y="757">ajanın adımı · koşuyor</text>
+        <rect class="ghost" x="250" y="747" width="18" height="12" rx="1"/>
+        <text class="t-s" x="274" y="757">hiç koşmadı</text>
+        <polygon class="dia" points="410,753 419,746 428,753 419,760"/>
+        <text class="t-s" x="436" y="757">devredilemez insan kapısı</text>
+        <polygon class="card" points="620,753 629,746 638,753 629,760"/>
+        <text class="t-s" x="646" y="757">süzgeç sorusu · kapı değil</text>
+        <line class="ln-sage" x1="840" y1="753" x2="870" y2="753"/>
+        <text class="t-s" x="878" y="757">geri besleme döngüsü</text>
+</svg>

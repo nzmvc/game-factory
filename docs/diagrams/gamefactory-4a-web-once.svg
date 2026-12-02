@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GameFactory çerçeve paftası · 2026-11-30 · üretildi: çerçeve sayfasından (tema: açık). Elle düzenleme; kaynak sayfayı güncelle. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="gf" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-label="Web önde, Unity izler. Altı adım soldan sağa: bir, karar (GDD Ek A satırı; yeni olay varsa önce olay şeması). İki, web çekirdeği, npm test ve npm run build. Üç, npm run fixtures. Dört, C# portu ve EditMode parite testi, bit düzeyinde. Beş, görsel, ses ve UI. Altı, kayıt güncellenir: parite matrisi. İkinci ile dördüncü adımın yeşil olması işin kapanması için gerekir. Unity aşaması açık değilse akış fikstürden sonra Unity borcuna ayrılır ve ACTIONS.md’ye iş yazılır. Pilot: Çekçek, ADR-0007 taslak.">
+<style>@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;600;700;800&amp;display=swap');
+svg.gf{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color:#172126}
+svg.gf text{fill:#172126;font-size:13px}
+svg.gf .t-s{font-size:11.5px;fill:#55646a}
+svg.gf .t-b{font-weight:700}
+svg.gf .t-h{font-size:15px;font-weight:800}
+svg.gf .mono{font-family:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;font-size:12px}
+svg.gf .lbl{font-family:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.1em;fill:#55646a}
+svg.gf .on-dark{fill:#f7f8f0}
+svg.gf .on-gate{fill:#172126}
+svg.gf .c-gate{fill:#9a5f08}
+svg.gf .c-sage{fill:#3f6b53}
+svg.gf .c-kill{fill:#b23a2a}
+svg.gf .c-grow{fill:#2c7a4b}
+svg.gf .c-muted{fill:#55646a}
+svg.gf .bg{fill:#ffffff}
+svg.gf .frame{fill:none;stroke:#c9d0c6;stroke-width:1.5}
+svg.gf .card{fill:#ffffff;stroke:#c9d0c6;stroke-width:1.2}
+svg.gf .soft{fill:#f7f8f0;stroke:#c9d0c6;stroke-width:1}
+svg.gf .mach{fill:#172126}
+svg.gf .mach-o{fill:#ffffff;stroke:#172126;stroke-width:2}
+svg.gf .gate{fill:#e9a83f}
+svg.gf .gate-soft{fill:#fbeccd;stroke:#9a5f08;stroke-width:1.2}
+svg.gf .dia{fill:#e9a83f;stroke:#9a5f08;stroke-width:1.2}
+svg.gf .dia-o{fill:#ffffff;stroke:#9a5f08;stroke-width:2}
+svg.gf .sage{fill:#e2ebe3;stroke:#3f6b53;stroke-width:1.2;stroke-dasharray:5 4}
+svg.gf .kill{fill:#f7e0db;stroke:#b23a2a;stroke-width:1.5}
+svg.gf .grow{fill:#ffffff;stroke:#2c7a4b;stroke-width:2}
+svg.gf .ghost{fill:none;stroke:#55646a;stroke-width:1.2;stroke-dasharray:4 4}
+svg.gf .ln{fill:none;stroke:#172126;stroke-width:1.6}
+svg.gf .ln-m{fill:none;stroke:#55646a;stroke-width:1.3;stroke-dasharray:4 4}
+svg.gf .ln-sage{fill:none;stroke:#3f6b53;stroke-width:1.6;stroke-dasharray:6 4}
+svg.gf .ln-kill{fill:none;stroke:#b23a2a;stroke-width:1.6}
+svg.gf .ln-grow{fill:none;stroke:#2c7a4b;stroke-width:1.8}
+svg.gf .ln-gate{fill:none;stroke:#9a5f08;stroke-width:1.6}
+svg.gf .ah{fill:#172126}
+svg.gf .ah-m{fill:#55646a}
+svg.gf .ah-sage{fill:#3f6b53}
+svg.gf .ah-kill{fill:#b23a2a}
+svg.gf .ah-grow{fill:#2c7a4b}
+svg.gf .ah-gate{fill:#9a5f08}
+svg.gf .st-bitti{fill:#3f6b53}
+svg.gf .st-suruyor{fill:#e2ebe3;stroke:#3f6b53;stroke-width:1.5}
+svg.gf .st-kapida{fill:#e9a83f;stroke:#9a5f08;stroke-width:1.5}
+svg.gf .st-baslamadi{fill:none;stroke:#c9d0c6;stroke-width:1.2;stroke-dasharray:3 3}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+          <marker id="p4a-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p4a-ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-sage" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p4a-ahk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-kill" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p4a-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-grow" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p4a-aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-gate" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p4a-ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-m" d="M0,0L10,5L0,10z"/></marker>
+        </defs>
+        <text class="lbl" x="40" y="24">GAMEFACTORY · PAFTA 4a · WEB ÖNDE, UNITY İZLER · 2026-11-30</text>
+
+        <text class="t-h" x="40" y="58">Bir değişikliğin akışı</text>
+        <rect class="ghost" x="850" y="38" width="310" height="28" rx="14"/>
+        <text class="mono c-muted" x="1005" y="56" text-anchor="middle">pilot: Çekçek · ADR-0007 taslak</text>
+
+        <!-- bitti tanımı: 2–4 yeşil -->
+        <path class="ln" d="M232,108 V98 H776 V108"/>
+        <text class="t-s" x="504" y="90" text-anchor="middle">iş ancak 2–4 yeşilse kapanır</text>
+
+        <!-- 1 -->
+        <rect class="card" x="40" y="112" width="160" height="150" rx="4"/>
+        <text class="t-h" x="54" y="140">1</text>
+        <rect class="soft" x="136" y="124" width="54" height="22" rx="11"/>
+        <text class="mono c-muted" x="163" y="139" text-anchor="middle" font-size="11">KARAR</text>
+        <text class="t-b" x="54" y="174">Karar</text>
+        <text class="t-s" x="54" y="198">GDD Ek A satırı.</text>
+        <text class="t-s" x="54" y="215">Yeni olay varsa önce</text>
+        <text class="t-s" x="54" y="232">olay şemasına girer.</text>
+        <line class="ln" x1="200" y1="187" x2="230" y2="187" marker-end="url(#p4a-ah)"/>
+        <!-- 2 -->
+        <rect class="mach-o" x="232" y="112" width="160" height="150" rx="4"/>
+        <text class="t-h" x="246" y="140">2</text>
+        <rect class="soft" x="336" y="124" width="46" height="22" rx="11"/>
+        <text class="mono c-muted" x="359" y="139" text-anchor="middle" font-size="11">WEB</text>
+        <text class="t-b" x="246" y="174">Web çekirdek</text>
+        <text class="t-s" x="246" y="198">core/ ve testler.</text>
+        <text class="t-s" x="246" y="215">npm test yeşil,</text>
+        <text class="t-s" x="246" y="232">npm run build yeşil.</text>
+        <line class="ln" x1="392" y1="187" x2="422" y2="187" marker-end="url(#p4a-ah)"/>
+        <!-- 3 -->
+        <rect class="mach-o" x="424" y="112" width="160" height="150" rx="4"/>
+        <text class="t-h" x="438" y="140">3</text>
+        <rect class="soft" x="482" y="124" width="92" height="22" rx="11"/>
+        <text class="mono c-muted" x="528" y="139" text-anchor="middle" font-size="11">WEB → UNITY</text>
+        <text class="t-b" x="438" y="174">Fikstür</text>
+        <text class="t-s" x="438" y="198">npm run fixtures</text>
+        <text class="t-s" x="438" y="215">Unity’de Tests/</text>
+        <text class="t-s" x="438" y="232">Fixtures/ güncellenir.</text>
+        <line class="ln" x1="584" y1="187" x2="614" y2="187" marker-end="url(#p4a-ah)"/>
+        <!-- 4 -->
+        <rect class="mach-o" x="616" y="112" width="160" height="150" rx="4"/>
+        <text class="t-h" x="630" y="140">4</text>
+        <rect class="soft" x="712" y="124" width="54" height="22" rx="11"/>
+        <text class="mono c-muted" x="739" y="139" text-anchor="middle" font-size="11">UNITY</text>
+        <text class="t-b" x="630" y="174">C# port</text>
+        <text class="t-s" x="630" y="198">C# portu ve EditMode</text>
+        <text class="t-s" x="630" y="215">testleri; parite,</text>
+        <text class="t-s" x="630" y="232">bit düzeyinde.</text>
+        <line class="ln" x1="776" y1="187" x2="806" y2="187" marker-end="url(#p4a-ah)"/>
+        <!-- 5 -->
+        <rect class="mach-o" x="808" y="112" width="160" height="150" rx="4"/>
+        <text class="t-h" x="822" y="140">5</text>
+        <rect class="soft" x="866" y="124" width="92" height="22" rx="11"/>
+        <text class="mono c-muted" x="912" y="139" text-anchor="middle" font-size="11">WEB + UNITY</text>
+        <text class="t-b" x="822" y="174">Görsel · ses · UI</text>
+        <text class="t-s" x="822" y="198">Önce web’de yapılır.</text>
+        <text class="t-s" x="822" y="215">Unity aşaması açıksa</text>
+        <text class="t-s" x="822" y="232">aynı işte Unity’de de.</text>
+        <line class="ln" x1="968" y1="187" x2="998" y2="187" marker-end="url(#p4a-ah)"/>
+        <!-- 6 -->
+        <rect class="card" x="1000" y="112" width="160" height="150" rx="4"/>
+        <text class="t-h" x="1014" y="140">6</text>
+        <rect class="soft" x="1096" y="124" width="54" height="22" rx="11"/>
+        <text class="mono c-muted" x="1123" y="139" text-anchor="middle" font-size="11">KAYIT</text>
+        <text class="t-b" x="1014" y="174">Kayıt</text>
+        <text class="t-s" x="1014" y="198">Parite matrisi (§5)</text>
+        <text class="t-s" x="1014" y="215">ve ACTIONS</text>
+        <text class="t-s" x="1014" y="232">güncellenir.</text>
+
+        <!-- dal: Unity aşaması açık değil -->
+        <path class="ln-m" d="M504,262 V357 H614" marker-end="url(#p4a-ahm)"/>
+        <text class="t-s" x="514" y="296">Unity aşaması açık değilse</text>
+        <rect class="ghost" x="616" y="318" width="360" height="78" rx="4"/>
+        <text class="t-b" x="632" y="344">Unity aşaması açık değil → Unity borcu</text>
+        <text class="t-s" x="632" y="366">ACTIONS.md’ye iş; parite matrisine (§5) borç satırı</text>
+        <text class="t-s" x="632" y="383">web’de tamamdır; aşama açılınca sırayla kapanır</text>
+        <path class="ln-m" d="M976,357 H1080 V264" marker-end="url(#p4a-ahm)"/>
+        <text class="t-s" x="1090" y="296">borç kaydı</text>
+
+        <!-- Okuma anahtarı -->
+        <rect class="mach-o" x="40" y="424" width="18" height="12" rx="1"/>
+        <text class="t-s" x="64" y="434">oyun reposunda kod işi</text>
+        <rect class="card" x="250" y="424" width="18" height="12" rx="1"/>
+        <text class="t-s" x="274" y="434">karar · kayıt</text>
+        <rect class="ghost" x="430" y="424" width="18" height="12" rx="1"/>
+        <text class="t-s" x="454" y="434">açılmamış aşama · borç</text>
+        <rect class="soft" x="650" y="424" width="34" height="12" rx="6"/>
+        <text class="t-s" x="692" y="434">işin hangi tarafta yazıldığı</text>
+</svg>

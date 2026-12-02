@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GameFactory çerçeve paftası · 2026-11-30 · üretildi: çerçeve sayfasından (tema: açık). Elle düzenleme; kaynak sayfayı güncelle. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="gf" width="1200" height="598" viewBox="0 0 1200 598" role="img" aria-label="Hat panosu. Üstte veri akışı: ops/hat-durumu.json tek kaynaktır, işi yapan ajan kendi oyununun kaydını yazar; node tools/pano.mjs bundan ops/hat-panosu.md ve website/pano.html üretir; /durum komutu panoyu okur. Altta ızgara: iki oyun, on bir istasyon. Arrow Puzzle M0 ile M2 bitti, M3 insan kapısında ve oyunun konumu, sonrası başlamadı; GDD onayı kapısında 139 gündür bekliyor. Çekçek M0 sürüyor, M1 ve M2 bitti, M3 sürüyor, M4 başlamadı, M5-Web bitti, M6-Web sürüyor ve oyunun konumu, M5-Unity sürüyor, kalanı başlamadı; kreatif test bütçe ve kanal onayı kapısında 1 gündür bekliyor. Panoda en uzun bekleyen insan kapısı, o günün ilk işidir.">
+<style>@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;600;700;800&amp;display=swap');
+svg.gf{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color:#172126}
+svg.gf text{fill:#172126;font-size:13px}
+svg.gf .t-s{font-size:11.5px;fill:#55646a}
+svg.gf .t-b{font-weight:700}
+svg.gf .t-h{font-size:15px;font-weight:800}
+svg.gf .mono{font-family:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;font-size:12px}
+svg.gf .lbl{font-family:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.1em;fill:#55646a}
+svg.gf .on-dark{fill:#f7f8f0}
+svg.gf .on-gate{fill:#172126}
+svg.gf .c-gate{fill:#9a5f08}
+svg.gf .c-sage{fill:#3f6b53}
+svg.gf .c-kill{fill:#b23a2a}
+svg.gf .c-grow{fill:#2c7a4b}
+svg.gf .c-muted{fill:#55646a}
+svg.gf .bg{fill:#ffffff}
+svg.gf .frame{fill:none;stroke:#c9d0c6;stroke-width:1.5}
+svg.gf .card{fill:#ffffff;stroke:#c9d0c6;stroke-width:1.2}
+svg.gf .soft{fill:#f7f8f0;stroke:#c9d0c6;stroke-width:1}
+svg.gf .mach{fill:#172126}
+svg.gf .mach-o{fill:#ffffff;stroke:#172126;stroke-width:2}
+svg.gf .gate{fill:#e9a83f}
+svg.gf .gate-soft{fill:#fbeccd;stroke:#9a5f08;stroke-width:1.2}
+svg.gf .dia{fill:#e9a83f;stroke:#9a5f08;stroke-width:1.2}
+svg.gf .dia-o{fill:#ffffff;stroke:#9a5f08;stroke-width:2}
+svg.gf .sage{fill:#e2ebe3;stroke:#3f6b53;stroke-width:1.2;stroke-dasharray:5 4}
+svg.gf .kill{fill:#f7e0db;stroke:#b23a2a;stroke-width:1.5}
+svg.gf .grow{fill:#ffffff;stroke:#2c7a4b;stroke-width:2}
+svg.gf .ghost{fill:none;stroke:#55646a;stroke-width:1.2;stroke-dasharray:4 4}
+svg.gf .ln{fill:none;stroke:#172126;stroke-width:1.6}
+svg.gf .ln-m{fill:none;stroke:#55646a;stroke-width:1.3;stroke-dasharray:4 4}
+svg.gf .ln-sage{fill:none;stroke:#3f6b53;stroke-width:1.6;stroke-dasharray:6 4}
+svg.gf .ln-kill{fill:none;stroke:#b23a2a;stroke-width:1.6}
+svg.gf .ln-grow{fill:none;stroke:#2c7a4b;stroke-width:1.8}
+svg.gf .ln-gate{fill:none;stroke:#9a5f08;stroke-width:1.6}
+svg.gf .ah{fill:#172126}
+svg.gf .ah-m{fill:#55646a}
+svg.gf .ah-sage{fill:#3f6b53}
+svg.gf .ah-kill{fill:#b23a2a}
+svg.gf .ah-grow{fill:#2c7a4b}
+svg.gf .ah-gate{fill:#9a5f08}
+svg.gf .st-bitti{fill:#3f6b53}
+svg.gf .st-suruyor{fill:#e2ebe3;stroke:#3f6b53;stroke-width:1.5}
+svg.gf .st-kapida{fill:#e9a83f;stroke:#9a5f08;stroke-width:1.5}
+svg.gf .st-baslamadi{fill:none;stroke:#c9d0c6;stroke-width:1.2;stroke-dasharray:3 3}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+          <marker id="p6-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p6-ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-sage" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p6-ahk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-kill" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p6-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-grow" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="p6-aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-gate" d="M0,0L10,5L0,10z"/></marker>
+        </defs>
+        <text class="lbl" x="40" y="24">GAMEFACTORY · PAFTA 6 · HAT PANOSU · 2026-11-30</text>
+
+        <!-- VERİ AKIŞI -->
+        <rect class="frame" x="40" y="40" width="1120" height="148" rx="4"/>
+        <text class="lbl" x="56" y="62">VERİ AKIŞI — PANO ÜRETİLİR, ELLE DÜZENLENMEZ</text>
+        <text class="t-s" x="1144" y="62" text-anchor="end">veri tarihi 2026-11-28 · pano tarihi 2026-11-30</text>
+
+        <rect class="mach-o" x="60" y="86" width="310" height="72" rx="4"/>
+        <text class="mono t-b" x="76" y="108">ops/hat-durumu.json</text>
+        <text class="t-b" x="76" y="127">tek kaynak</text>
+        <text class="t-s" x="76" y="146">işi yapan ajan kendi oyununun kaydını yazar</text>
+        <line class="ln" x1="370" y1="122" x2="412" y2="122" marker-end="url(#p6-ah)"/>
+
+        <rect class="mach" x="414" y="86" width="200" height="72" rx="4"/>
+        <text class="mono on-dark" x="430" y="108">node tools/pano.mjs</text>
+        <text class="t-s on-dark" x="430" y="127">veriyi tabloya çevirir</text>
+        <text class="t-s on-dark" x="430" y="145">+ geri-besleme.md sayıları</text>
+
+        <line class="ln" x1="614" y1="103" x2="656" y2="103" marker-end="url(#p6-ah)"/>
+        <line class="ln" x1="614" y1="141" x2="656" y2="141" marker-end="url(#p6-ah)"/>
+        <rect class="card" x="658" y="86" width="232" height="34" rx="4"/>
+        <text class="mono" x="674" y="108">ops/hat-panosu.md</text>
+        <text class="t-s" x="874" y="108" text-anchor="end">markdown</text>
+        <rect class="card" x="658" y="124" width="232" height="34" rx="4"/>
+        <text class="mono" x="674" y="146">website/pano.html</text>
+        <text class="t-s" x="874" y="146" text-anchor="end">görsel</text>
+
+        <path class="ln" d="M890,103 H920 V141 H890"/>
+        <line class="ln" x1="920" y1="122" x2="962" y2="122" marker-end="url(#p6-ah)"/>
+        <text class="t-s" x="941" y="112" text-anchor="middle">okur</text>
+        <rect class="card" x="964" y="86" width="176" height="72" rx="4"/>
+        <rect class="gate" x="964" y="86" width="6" height="72"/>
+        <text class="mono t-b" x="984" y="108">/durum</text>
+        <text class="t-s" x="984" y="127">panoyu tazeler, okur</text>
+        <text class="t-s" x="984" y="145">çelişkiyi raporlar</text>
+
+        <!-- IZGARA -->
+        <rect class="frame" x="40" y="208" width="1120" height="310" rx="4"/>
+        <text class="lbl" x="56" y="230">PANO — OYUN × İSTASYON, HAT SIRASIYLA</text>
+        <text class="t-s" x="1144" y="230" text-anchor="end">aktif oyun 2 · insan kapısında 2 · pazar testinden geçen 0</text>
+        <text class="lbl" x="60" y="262">OYUN</text>
+        <text class="lbl" x="940" y="262">SIRADAKİ KAPI · BEKLEME</text>
+        <text class="t-s" x="940" y="277">pano tarihi − bekleme başı</text>
+        <text class="mono" font-size="10.5" x="234" y="262" text-anchor="middle">M0</text>
+        <text class="t-s" x="234" y="277" text-anchor="middle">Şasi</text>
+        <text class="mono" font-size="10.5" x="300" y="262" text-anchor="middle">M1</text>
+        <text class="t-s" x="300" y="277" text-anchor="middle">Radar</text>
+        <text class="mono" font-size="10.5" x="366" y="262" text-anchor="middle">M2</text>
+        <text class="t-s" x="366" y="277" text-anchor="middle">Seçim</text>
+        <text class="mono" font-size="10.5" x="432" y="262" text-anchor="middle">M3</text>
+        <text class="t-s" x="432" y="277" text-anchor="middle">GDD</text>
+        <text class="mono" font-size="10.5" x="498" y="262" text-anchor="middle">M4</text>
+        <text class="t-s" x="498" y="277" text-anchor="middle">Görsel</text>
+        <text class="mono" font-size="10.5" x="564" y="262" text-anchor="middle">M5-Web</text>
+        <text class="t-s" x="564" y="277" text-anchor="middle">Web</text>
+        <text class="t-s" x="564" y="291" text-anchor="middle">prototip</text>
+        <text class="mono" font-size="10.5" x="630" y="262" text-anchor="middle">M6-Web</text>
+        <text class="t-s" x="630" y="277" text-anchor="middle">Kreatif</text>
+        <text class="t-s" x="630" y="291" text-anchor="middle">testi</text>
+        <text class="mono" font-size="10.5" x="696" y="262" text-anchor="middle">M5-Unity</text>
+        <text class="t-s" x="696" y="277" text-anchor="middle">Unity</text>
+        <text class="t-s" x="696" y="291" text-anchor="middle">port</text>
+        <text class="mono" font-size="10.5" x="762" y="262" text-anchor="middle">M6-Unity</text>
+        <text class="t-s" x="762" y="277" text-anchor="middle">Mobil</text>
+        <text class="t-s" x="762" y="291" text-anchor="middle">test</text>
+        <text class="mono" font-size="10.5" x="828" y="262" text-anchor="middle">M7</text>
+        <text class="t-s" x="828" y="277" text-anchor="middle">Karar</text>
+        <text class="mono" font-size="10.5" x="894" y="262" text-anchor="middle">M8</text>
+        <text class="t-s" x="894" y="277" text-anchor="middle">Yayın</text>
+
+        <!-- ARROW PUZZLE · konum M3 -->
+        <text class="t-b" x="60" y="339">Arrow Puzzle</text>
+        <text class="t-s" x="60" y="356">yeşil ışık 2026-07-14</text>
+        <rect class="st-bitti" x="204" y="312" width="60" height="60" rx="3"/>
+        <path class="bg" d="M224,342 L227,339 L231,343 L240,333 L243,336 L231,350 Z"/>
+        <rect class="st-bitti" x="270" y="312" width="60" height="60" rx="3"/>
+        <path class="bg" d="M290,342 L293,339 L297,343 L306,333 L309,336 L297,350 Z"/>
+        <rect class="st-bitti" x="336" y="312" width="60" height="60" rx="3"/>
+        <path class="bg" d="M356,342 L359,339 L363,343 L372,333 L375,336 L363,350 Z"/>
+        <rect class="mach-o" x="398" y="308" width="68" height="68" rx="5"/>
+        <path class="ah" d="M426,297 H438 L432,305 Z"/>
+        <text class="t-b" x="444" y="304">konum</text>
+        <rect class="st-kapida" x="402" y="312" width="60" height="60" rx="3"/>
+        <rect class="on-gate" x="424" y="334" width="5" height="16" rx="1"/>
+        <rect class="on-gate" x="435" y="334" width="5" height="16" rx="1"/>
+        <rect class="st-baslamadi" x="468" y="312" width="60" height="60" rx="3"/>
+        <rect class="st-baslamadi" x="534" y="312" width="60" height="60" rx="3"/>
+        <rect class="st-baslamadi" x="600" y="312" width="60" height="60" rx="3"/>
+        <rect class="st-baslamadi" x="666" y="312" width="60" height="60" rx="3"/>
+        <rect class="st-baslamadi" x="732" y="312" width="60" height="60" rx="3"/>
+        <rect class="st-baslamadi" x="798" y="312" width="60" height="60" rx="3"/>
+        <rect class="st-baslamadi" x="864" y="312" width="60" height="60" rx="3"/>
+
+        <!-- ÇEKÇEK · konum M6-Web -->
+        <text class="t-b" x="60" y="427">Çekçek</text>
+        <text class="t-s" x="60" y="444">yeşil ışık 2026-11-24</text>
+        <rect class="st-suruyor" x="204" y="400" width="60" height="60" rx="3"/>
+        <path class="c-sage" d="M229,422 L241,430 L229,438 Z"/>
+        <rect class="st-bitti" x="270" y="400" width="60" height="60" rx="3"/>
+        <path class="bg" d="M290,430 L293,427 L297,431 L306,421 L309,424 L297,438 Z"/>
+        <rect class="st-bitti" x="336" y="400" width="60" height="60" rx="3"/>
+        <path class="bg" d="M356,430 L359,427 L363,431 L372,421 L375,424 L363,438 Z"/>
+        <rect class="st-suruyor" x="402" y="400" width="60" height="60" rx="3"/>
+        <path class="c-sage" d="M427,422 L439,430 L427,438 Z"/>
+        <rect class="st-baslamadi" x="468" y="400" width="60" height="60" rx="3"/>
+        <rect class="st-bitti" x="534" y="400" width="60" height="60" rx="3"/>
+        <path class="bg" d="M554,430 L557,427 L561,431 L570,421 L573,424 L561,438 Z"/>
+        <rect class="mach-o" x="596" y="396" width="68" height="68" rx="5"/>
+        <path class="ah" d="M624,385 H636 L630,393 Z"/>
+        <text class="t-b" x="642" y="392">konum</text>
+        <rect class="st-suruyor" x="600" y="400" width="60" height="60" rx="3"/>
+        <path class="c-sage" d="M625,422 L637,430 L625,438 Z"/>
+        <rect class="st-suruyor" x="666" y="400" width="60" height="60" rx="3"/>
+        <path class="c-sage" d="M691,422 L703,430 L691,438 Z"/>
+        <rect class="st-baslamadi" x="732" y="400" width="60" height="60" rx="3"/>
+        <rect class="st-baslamadi" x="798" y="400" width="60" height="60" rx="3"/>
+        <rect class="st-baslamadi" x="864" y="400" width="60" height="60" rx="3"/>
+
+        <!-- kapı hücreleri -->
+        <rect class="card" x="940" y="312" width="204" height="60" rx="4"/>
+        <rect class="gate" x="940" y="312" width="6" height="60"/>
+        <text x="958" y="338">GDD onayı (M3)</text>
+        <text x="958" y="356"><tspan class="t-b c-gate">139 gün</tspan><tspan class="t-s" dx="8">2026-07-14’ten beri</tspan></text>
+
+        <rect class="card" x="940" y="400" width="204" height="60" rx="4"/>
+        <rect class="gate" x="940" y="400" width="6" height="60"/>
+        <text x="958" y="418">Kreatif test bütçe</text>
+        <text x="958" y="434">+ kanal onayı (M6-Web)</text>
+        <text x="958" y="451"><tspan class="t-b c-gate">1 gün</tspan><tspan class="t-s" dx="8">2026-11-29’dan beri</tspan></text>
+
+        <!-- durum anahtarı -->
+        <rect class="st-bitti" x="60" y="484" width="26" height="16" rx="2"/>
+        <path class="bg" d="M68,492 L70,490 L72.5,492.5 L78,486.5 L80,488.5 L72.5,497 Z"/>
+        <text class="t-s" x="94" y="496">bitti</text>
+        <rect class="st-suruyor" x="150" y="484" width="26" height="16" rx="2"/>
+        <path class="c-sage" d="M160,488 L168,492 L160,496 Z"/>
+        <text class="t-s" x="184" y="496">sürüyor</text>
+        <rect class="st-kapida" x="256" y="484" width="26" height="16" rx="2"/>
+        <rect class="on-gate" x="262" y="488" width="4" height="8" rx="1"/>
+        <rect class="on-gate" x="272" y="488" width="4" height="8" rx="1"/>
+        <text class="t-s" x="290" y="496">insan kapısında</text>
+        <rect class="st-baslamadi" x="402" y="484" width="26" height="16" rx="2"/>
+        <text class="t-s" x="436" y="496">başlamadı</text>
+        <rect class="mach-o" x="528" y="482" width="30" height="20" rx="3"/>
+        <path class="ah" d="M537,489 H549 L543,497 Z"/>
+        <text class="t-s" x="566" y="496">konum: oyunun şu anki aşaması</text>
+        <rect class="card" x="790" y="482" width="30" height="20" rx="3"/>
+        <rect class="gate" x="790" y="482" width="5" height="20"/>
+        <text class="t-s" x="828" y="496">açık insan kapısı · gün sayısı</text>
+
+        <!-- ÇAĞRI -->
+        <rect class="gate-soft" x="40" y="534" width="1120" height="44" rx="4"/>
+        <text x="600" y="561" text-anchor="middle"><tspan class="t-b">Panoda en uzun bekleyen insan kapısı, o günün ilk işidir.</tspan><tspan class="t-s" dx="10">/durum raporu da onunla başlar</tspan></text>
+</svg>

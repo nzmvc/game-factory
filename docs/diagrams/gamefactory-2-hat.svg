@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GameFactory çerçeve paftası · 2026-11-30 · üretildi: çerçeve sayfasından (tema: açık). Elle düzenleme; kaynak sayfayı güncelle. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="gf" width="1200" height="1016" viewBox="0 0 1200 1016" role="img" aria-label="Hat ve kapılar. Yukarıdan aşağıya on bir istasyon: M0 Şasi, M1 Radar, M2 Seçim, M3 GDD, M4 Görsel, M5-Web Web prototip, M6-Web Kreatif testi, M5-Unity Unity port, M6-Unity Mobil test, M7 Karar, M8 Yayın. Her satırda makine, sorumlu ajan, yazdığı dosya, insan kapısı ve eşik görünür. M1 kapısızdır; M2, M5-Web, M6-Web, M5-Unity, M6-Unity, M7 ve M8 devredilemez insan kapılarıdır; M0, M3 ve M4 olağan onaydır. M6-Web’in sonucu Unity Port Kapısı’dır. Solda üç döngü: M7’den M1’e ÖLDÜR, M7’den M6-Unity’ye tek haklık DÜZELT, M0’dan M5-Unity’ye şasi kopyası.">
+<style>@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;600;700;800&amp;display=swap');
+svg.gf{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color:#172126}
+svg.gf text{fill:#172126;font-size:13px}
+svg.gf .t-s{font-size:11.5px;fill:#55646a}
+svg.gf .t-b{font-weight:700}
+svg.gf .t-h{font-size:15px;font-weight:800}
+svg.gf .mono{font-family:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;font-size:12px}
+svg.gf .lbl{font-family:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.1em;fill:#55646a}
+svg.gf .on-dark{fill:#f7f8f0}
+svg.gf .on-gate{fill:#172126}
+svg.gf .c-gate{fill:#9a5f08}
+svg.gf .c-sage{fill:#3f6b53}
+svg.gf .c-kill{fill:#b23a2a}
+svg.gf .c-grow{fill:#2c7a4b}
+svg.gf .c-muted{fill:#55646a}
+svg.gf .bg{fill:#ffffff}
+svg.gf .frame{fill:none;stroke:#c9d0c6;stroke-width:1.5}
+svg.gf .card{fill:#ffffff;stroke:#c9d0c6;stroke-width:1.2}
+svg.gf .soft{fill:#f7f8f0;stroke:#c9d0c6;stroke-width:1}
+svg.gf .mach{fill:#172126}
+svg.gf .mach-o{fill:#ffffff;stroke:#172126;stroke-width:2}
+svg.gf .gate{fill:#e9a83f}
+svg.gf .gate-soft{fill:#fbeccd;stroke:#9a5f08;stroke-width:1.2}
+svg.gf .dia{fill:#e9a83f;stroke:#9a5f08;stroke-width:1.2}
+svg.gf .dia-o{fill:#ffffff;stroke:#9a5f08;stroke-width:2}
+svg.gf .sage{fill:#e2ebe3;stroke:#3f6b53;stroke-width:1.2;stroke-dasharray:5 4}
+svg.gf .kill{fill:#f7e0db;stroke:#b23a2a;stroke-width:1.5}
+svg.gf .grow{fill:#ffffff;stroke:#2c7a4b;stroke-width:2}
+svg.gf .ghost{fill:none;stroke:#55646a;stroke-width:1.2;stroke-dasharray:4 4}
+svg.gf .ln{fill:none;stroke:#172126;stroke-width:1.6}
+svg.gf .ln-m{fill:none;stroke:#55646a;stroke-width:1.3;stroke-dasharray:4 4}
+svg.gf .ln-sage{fill:none;stroke:#3f6b53;stroke-width:1.6;stroke-dasharray:6 4}
+svg.gf .ln-kill{fill:none;stroke:#b23a2a;stroke-width:1.6}
+svg.gf .ln-grow{fill:none;stroke:#2c7a4b;stroke-width:1.8}
+svg.gf .ln-gate{fill:none;stroke:#9a5f08;stroke-width:1.6}
+svg.gf .ah{fill:#172126}
+svg.gf .ah-m{fill:#55646a}
+svg.gf .ah-sage{fill:#3f6b53}
+svg.gf .ah-kill{fill:#b23a2a}
+svg.gf .ah-grow{fill:#2c7a4b}
+svg.gf .ah-gate{fill:#9a5f08}
+svg.gf .st-bitti{fill:#3f6b53}
+svg.gf .st-suruyor{fill:#e2ebe3;stroke:#3f6b53;stroke-width:1.5}
+svg.gf .st-kapida{fill:#e9a83f;stroke:#9a5f08;stroke-width:1.5}
+svg.gf .st-baslamadi{fill:none;stroke:#c9d0c6;stroke-width:1.2;stroke-dasharray:3 3}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+        <marker id="p2-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+        <marker id="p2-ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-sage" d="M0,0L10,5L0,10z"/></marker>
+        <marker id="p2-ahk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-kill" d="M0,0L10,5L0,10z"/></marker>
+        <marker id="p2-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-grow" d="M0,0L10,5L0,10z"/></marker>
+        <marker id="p2-aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-gate" d="M0,0L10,5L0,10z"/></marker>
+        <marker id="p2-ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-m" d="M0,0L10,5L0,10z"/></marker>
+      </defs>
+      <text class="lbl" x="40" y="24">GAMEFACTORY · PAFTA 2 · HAT VE KAPILAR · 2026-11-30</text>
+
+      <!-- SÜTUN BAŞLIKLARI -->
+      <text class="lbl" x="40" y="70">DÖNGÜLER</text>
+      <text class="lbl" x="170" y="70">MAKİNE · AJAN · YAZDIĞI DOSYA</text>
+      <text class="lbl" x="600" y="70">İNSAN KAPISI</text>
+      <text class="lbl" x="880" y="70">EŞİK · ops/esikler.md</text>
+      <line class="frame" x1="40" y1="78" x2="1170" y2="78"/>
+
+      <!-- TURLAR -->
+      <rect class="soft" x="592" y="484" width="578" height="148" rx="4"/>
+      <text class="lbl" x="1162" y="500" text-anchor="end">WEB TURU</text>
+      <rect class="soft" x="592" y="644" width="578" height="148" rx="4"/>
+      <text class="lbl" x="1162" y="660" text-anchor="end">UNITY TURU</text>
+
+      <!-- M0 -->
+      <rect class="mach-o" x="170" y="90" width="390" height="56" rx="2"/>
+      <text class="mono" x="182" y="112">M0</text>
+      <text class="t-b" x="252" y="112">Şasi</text>
+      <rect class="soft" x="518" y="98" width="32" height="20" rx="10"/>
+      <text class="mono" x="534" y="112" text-anchor="middle">A5</text>
+      <text class="mono c-muted" x="182" y="133">Assets/_Chassis/ · Unity şasi şablonu</text>
+      <path class="dia-o" d="M622,107L633,118L622,129L611,118Z"/>
+      <text class="t-b c-gate" x="644" y="115">Mimari onay</text>
+      <text class="t-s" x="644" y="133">kod ajanı sunar, Nazım onaylar</text>
+      <text class="t-s" x="884" y="122">—</text>
+      <line class="ln-m" x1="190" y1="146" x2="190" y2="168" marker-end="url(#p2-ahm)"/>
+      <text class="t-s" x="202" y="161">tek seferlik + bakım</text>
+
+      <!-- M1 -->
+      <rect class="mach" x="170" y="170" width="390" height="56" rx="2"/>
+      <text class="mono on-dark" x="182" y="192">M1</text>
+      <text class="t-b on-dark" x="252" y="192">Radar</text>
+      <rect class="soft" x="518" y="178" width="32" height="20" rx="10"/>
+      <text class="mono" x="534" y="192" text-anchor="middle">A2</text>
+      <text class="mono on-dark" x="182" y="213" opacity=".8">radar/taramalar/YYYY-Www.md · 10 kart</text>
+      <line class="ln-m" x1="611" y1="198" x2="633" y2="198"/>
+      <text class="t-s" x="644" y="202">kapı yok</text>
+      <text class="t-s" x="884" y="202">—</text>
+      <line class="ln" x1="190" y1="226" x2="190" y2="248" marker-end="url(#p2-ah)"/>
+      <text class="t-s" x="202" y="241">aday kartları</text>
+
+      <!-- M2 -->
+      <rect class="mach" x="170" y="250" width="390" height="56" rx="2"/>
+      <text class="mono on-dark" x="182" y="272">M2</text>
+      <text class="t-b on-dark" x="252" y="272">Seçim</text>
+      <rect class="soft" x="518" y="258" width="32" height="20" rx="10"/>
+      <text class="mono" x="534" y="272" text-anchor="middle">A1</text>
+      <text class="mono on-dark" x="182" y="293" opacity=".8">games/&lt;oyun&gt;/brief.md · skor tablosu</text>
+      <path class="dia" d="M622,267L633,278L622,289L611,278Z"/>
+      <text class="t-b" x="644" y="275">Yeşil ışık</text>
+      <text class="t-s" x="644" y="293">hangi fikre kaynak akacağı</text>
+      <text class="t-s" x="884" y="282">≥ 50/70 · hiçbir kriter 1–2 değil (veto)</text>
+      <line class="ln" x1="190" y1="306" x2="190" y2="328" marker-end="url(#p2-ah)"/>
+      <text class="t-s" x="202" y="321">GameBrief</text>
+
+      <!-- M3 -->
+      <rect class="mach" x="170" y="330" width="390" height="56" rx="2"/>
+      <text class="mono on-dark" x="182" y="352">M3</text>
+      <text class="t-b on-dark" x="252" y="352">GDD</text>
+      <rect class="soft" x="518" y="338" width="32" height="20" rx="10"/>
+      <text class="mono" x="534" y="352" text-anchor="middle">A3</text>
+      <text class="mono on-dark" x="182" y="373" opacity=".8">games/&lt;oyun&gt;/gdd.md</text>
+      <path class="dia-o" d="M622,347L633,358L622,369L611,358Z"/>
+      <text class="t-b c-gate" x="644" y="355">GDD onayı</text>
+      <text class="t-s" x="644" y="373">onaysız GDD teslim edilmez</text>
+      <text class="t-s" x="884" y="362">giriş: GameBrief completion ≥ 90</text>
+      <line class="ln" x1="190" y1="386" x2="190" y2="408" marker-end="url(#p2-ah)"/>
+      <text class="t-s" x="202" y="401">gdd.md</text>
+
+      <!-- M4 -->
+      <rect class="mach" x="170" y="410" width="390" height="56" rx="2"/>
+      <text class="mono on-dark" x="182" y="432">M4</text>
+      <text class="t-b on-dark" x="252" y="432">Görsel</text>
+      <rect class="soft" x="518" y="418" width="32" height="20" rx="10"/>
+      <text class="mono" x="534" y="432" text-anchor="middle">A4</text>
+      <text class="mono on-dark" x="182" y="453" opacity=".8">games/&lt;oyun&gt;/gorsel/ · stil rehberi</text>
+      <path class="dia-o" d="M622,427L633,438L622,449L611,438Z"/>
+      <text class="t-b c-gate" x="644" y="435">Stil onayı</text>
+      <text class="t-s" x="644" y="453">stil rehberi + Stitch örnekleri</text>
+      <text class="t-s" x="884" y="442">—</text>
+      <line class="ln" x1="190" y1="466" x2="190" y2="488" marker-end="url(#p2-ah)"/>
+      <text class="t-s" x="202" y="481">stil rehberi · Stitch örnekleri</text>
+
+      <!-- M5-Web -->
+      <rect class="mach-o" x="170" y="490" width="390" height="56" rx="2"/>
+      <text class="mono" x="182" y="512">M5-Web</text>
+      <text class="t-b" x="252" y="512">Web prototip</text>
+      <rect class="sage" x="362" y="498" width="110" height="20" rx="3"/>
+      <text class="t-s c-sage" x="417" y="512" text-anchor="middle">A10–A12 review</text>
+      <rect class="soft" x="518" y="498" width="32" height="20" rx="10"/>
+      <text class="mono" x="534" y="512" text-anchor="middle">A5</text>
+      <text class="mono c-muted" x="182" y="533">web-prototype/ · React + TS (çizim mekaniğe göre)</text>
+      <path class="dia" d="M622,507L633,518L622,529L611,518Z"/>
+      <text class="t-b" x="644" y="515">Web his testi</text>
+      <text class="t-s" x="644" y="533">Nazım oynar · tek polish hakkı</text>
+      <text class="t-s" x="884" y="522">≤ 48 saat efor</text>
+      <line class="ln" x1="190" y1="546" x2="190" y2="568" marker-end="url(#p2-ah)"/>
+      <text class="t-s" x="202" y="561">web prototip · K1–K3 capture</text>
+
+      <!-- M6-Web -->
+      <rect class="mach" x="170" y="570" width="390" height="56" rx="2"/>
+      <text class="mono on-dark" x="182" y="592">M6-Web</text>
+      <text class="t-b on-dark" x="252" y="592">Kreatif testi</text>
+      <rect class="sage" x="362" y="578" width="110" height="20" rx="3"/>
+      <text class="t-s c-sage" x="417" y="592" text-anchor="middle">A14–A16 review</text>
+      <rect class="soft" x="518" y="578" width="32" height="20" rx="10"/>
+      <text class="mono" x="534" y="592" text-anchor="middle">A6</text>
+      <text class="mono on-dark" x="182" y="613" opacity=".8">games/&lt;oyun&gt;/test/ · brief · pano</text>
+      <rect class="gate-soft" x="598" y="570" width="268" height="56" rx="3"/>
+      <path class="dia" d="M622,587L633,598L622,609L611,598Z"/>
+      <text class="t-b" x="644" y="595">Bütçe + kanal</text>
+      <text class="t-b c-gate" x="644" y="613">= Unity Port Kapısı</text>
+      <text class="t-s" x="884" y="595">Web CPI &lt; $0.40 ya da açık insan onayı</text>
+      <text class="t-s" x="884" y="611">fallback: CTR-proxy &gt; %1.5</text>
+      <line class="ln-gate" x1="190" y1="626" x2="190" y2="648" marker-end="url(#p2-aht)"/>
+      <text class="t-s c-gate" x="202" y="641">Unity Port Kapısı geçilirse</text>
+
+      <!-- M5-Unity -->
+      <rect class="mach-o" x="170" y="650" width="390" height="56" rx="2"/>
+      <text class="mono" x="182" y="672">M5-Unity</text>
+      <text class="t-b" x="252" y="672">Unity port</text>
+      <rect class="soft" x="518" y="658" width="32" height="20" rx="10"/>
+      <text class="mono" x="534" y="672" text-anchor="middle">A5</text>
+      <text class="mono c-muted" x="182" y="693">Assets/_Game/ · APK / TestFlight build</text>
+      <path class="dia" d="M622,667L633,678L622,689L611,678Z"/>
+      <text class="t-b" x="644" y="675">Cihazda his</text>
+      <text class="t-s" x="644" y="693">telefonda oynanır · son söz Nazım</text>
+      <text class="t-s" x="884" y="682">≤ 2 hafta efor</text>
+      <line class="ln" x1="190" y1="706" x2="190" y2="728" marker-end="url(#p2-ah)"/>
+      <text class="t-s" x="202" y="721">Unity build · gameplay kaydı</text>
+
+      <!-- M6-Unity -->
+      <rect class="mach" x="170" y="730" width="390" height="56" rx="2"/>
+      <text class="mono on-dark" x="182" y="752">M6-Unity</text>
+      <text class="t-b on-dark" x="252" y="752">Mobil test</text>
+      <rect class="soft" x="518" y="738" width="32" height="20" rx="10"/>
+      <text class="mono" x="534" y="752" text-anchor="middle">A6</text>
+      <text class="mono on-dark" x="182" y="773" opacity=".8">games/&lt;oyun&gt;/test/ · brief · pano</text>
+      <path class="dia" d="M622,747L633,758L622,769L611,758Z"/>
+      <text class="t-b" x="644" y="755">Bütçe</text>
+      <text class="t-s" x="644" y="773">para harcama kararı · tek imza</text>
+      <text class="t-s" x="884" y="755">CPI &lt; $0.40 · CTR &gt; %1.5–2</text>
+      <text class="t-s" x="884" y="771">D1 &gt; %45 · D7 &gt; %15–20</text>
+      <line class="ln" x1="190" y1="786" x2="190" y2="808" marker-end="url(#p2-ah)"/>
+      <text class="t-s" x="202" y="801">CPI · CTR · retention verisi</text>
+
+      <!-- M7 -->
+      <rect class="mach" x="170" y="810" width="390" height="56" rx="2"/>
+      <text class="mono on-dark" x="182" y="832">M7</text>
+      <text class="t-b on-dark" x="252" y="832">Karar</text>
+      <rect class="soft" x="518" y="818" width="32" height="20" rx="10"/>
+      <text class="mono" x="534" y="832" text-anchor="middle">A7</text>
+      <text class="mono on-dark" x="182" y="853" opacity=".8">games/&lt;oyun&gt;/test/ + ops/kill-log.md</text>
+      <path class="dia" d="M622,827L633,838L622,849L611,838Z"/>
+      <text class="t-b" x="644" y="835">İnfaz</text>
+      <text class="t-s" x="644" y="853">rapor ajandan, imza Nazım’dan</text>
+      <text class="t-s" x="884" y="827">hepsi yeşil → <tspan class="c-grow t-b">BÜYÜT</tspan> · tek zayıf → <tspan class="c-gate t-b">DÜZELT</tspan></text>
+      <text class="t-s" x="884" y="843">(1 hak) · çoklu kırmızı → <tspan class="c-kill t-b">ÖLDÜR</tspan></text>
+      <text class="t-s" x="884" y="859">LTV &gt; $0.50 · ARPU &gt; $0.45 · IAP ≥ %20–30</text>
+      <line class="ln-grow" x1="190" y1="866" x2="190" y2="888" marker-end="url(#p2-ahg)"/>
+      <text class="t-b c-grow" x="202" y="881">BÜYÜT</text>
+
+      <!-- M8 -->
+      <rect class="mach" x="170" y="890" width="390" height="56" rx="2"/>
+      <text class="mono on-dark" x="182" y="912">M8</text>
+      <text class="t-b on-dark" x="252" y="912">Yayın</text>
+      <rect class="soft" x="518" y="898" width="32" height="20" rx="10"/>
+      <text class="mono" x="534" y="912" text-anchor="middle">A8</text>
+      <text class="mono on-dark" x="182" y="933" opacity=".8">games/&lt;oyun&gt;/aso/ · store paketi</text>
+      <path class="dia" d="M622,907L633,918L622,929L611,918Z"/>
+      <text class="t-b" x="644" y="915">Yayın</text>
+      <text class="t-s" x="644" y="933">onaysız store işlemi yapılmaz</text>
+      <text class="t-s" x="884" y="922">—</text>
+
+      <!-- DÖNGÜLER -->
+      <path class="ln-m" d="M170,118 H152 V678 H168" marker-end="url(#p2-ahm)"/>
+      <text class="t-s c-muted" x="144" y="400" text-anchor="end">şasi kopyası</text>
+      <text class="t-s c-muted" x="144" y="416" text-anchor="end">M0 → M5-Unity</text>
+      <path class="ln-kill" d="M170,852 H48 V198 H168" marker-end="url(#p2-ahk)"/>
+      <text class="t-b c-kill" x="60" y="226">ÖLDÜR</text>
+      <text class="t-s c-kill" x="60" y="242">→ kill-log ·</text>
+      <text class="t-s c-kill" x="60" y="258">sıradaki aday</text>
+      <path class="ln-gate" d="M170,824 H72 V758 H168" marker-end="url(#p2-aht)"/>
+      <text class="t-b c-gate" x="84" y="784">DÜZELT</text>
+      <text class="t-s c-gate" x="84" y="800">1 hak</text>
+
+      <!-- Okuma anahtarı -->
+      <rect class="mach" x="40" y="990" width="18" height="12" rx="1"/>
+      <text class="t-s" x="64" y="1000">fabrikada koşan makine</text>
+      <rect class="mach-o" x="232" y="990" width="18" height="12" rx="1"/>
+      <text class="t-s" x="256" y="1000">oyun reposunda koşan makine</text>
+      <path class="dia" d="M464,988L471,996L464,1004L457,996Z"/>
+      <text class="t-s" x="480" y="1000">devredilemez insan kapısı</text>
+      <path class="dia-o" d="M684,988L691,996L684,1004L677,996Z"/>
+      <text class="t-s" x="700" y="1000">olağan onay</text>
+      <rect class="sage" x="800" y="990" width="18" height="12" rx="2"/>
+      <text class="t-s" x="824" y="1000">uzman review (A10–A16) · veto yok</text>
+      <line class="ln-m" x1="1030" y1="996" x2="1060" y2="996"/>
+      <text class="t-s" x="1068" y="1000">şasi kopyası · dolaylı</text>
+</svg>

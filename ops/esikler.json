@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "guncelleme": "2026-12-02",
+  "aciklama": "Fabrika eşiklerinin makinece okunur TEK kaynağı. ops/esikler.md içindeki üç tablo (metrikler, kapılar, cetvel) buradan üretilir: node tools/karar.mjs --uret. Eşitlik: node tools/karar.mjs --kontrol. Değişiklik yalnız Nazım onayıyla yapılır. Okuma kuralı (aralıklı eşikte gevşek uç, kırmızı sayımı): ops/esikler.md 'Okuma kuralı'.",
+  "birimler": {
+    "usd": { "onek": "$", "sonek": "", "ondalik": 2 },
+    "yuzde": { "onek": "%", "sonek": "", "ondalik": null },
+    "dakika": { "onek": "", "sonek": " dk", "ondalik": null }
+  },
+  "metrikler": [
+    {
+      "id": "cpi", "ad": "CPI (mobil test)", "yon": "dusuk_iyi", "islec": "<", "cizgi": 0.4,
+      "guclu": 0.3, "guclu_etiket": "mükemmel", "birim": "usd", "alternatif": null,
+      "tablo": { "esik": "< ${cizgi:2} hedef · < ${guclu:2} mükemmel" }
+    },
+    {
+      "id": "web_cpi", "ad": "Web Prototip CPI", "yon": "dusuk_iyi", "islec": "<", "cizgi": 0.4,
+      "guclu": null, "guclu_etiket": null, "birim": "usd", "alternatif": null,
+      "tablo": { "esik": "< ${cizgi:2} (Unity port tetikleyicisi)" }
+    },
+    {
+      "id": "ctr", "ad": "Reklam CTR", "yon": "yuksek_iyi", "islec": ">", "cizgi": 1.5,
+      "guclu": 2, "guclu_etiket": "güçlü", "birim": "yuzde", "alternatif": null,
+      "tablo": { "esik": "> %{cizgi}–{guclu}" }
+    },
+    {
+      "id": "d1", "ad": "D1 retention", "yon": "yuksek_iyi", "islec": ">", "cizgi": 45,
+      "guclu": null, "guclu_etiket": null, "birim": "yuzde", "alternatif": null,
+      "tablo": { "esik": "> %{cizgi}" }
+    },
+    {
+      "id": "d7", "ad": "D7 retention", "yon": "yuksek_iyi", "islec": ">", "cizgi": 15,
+      "guclu": 20, "guclu_etiket": "güçlü", "birim": "yuzde", "alternatif": null,
+      "tablo": { "esik": "> %{cizgi}–{guclu}" }
+    },
+    {
+      "id": "playtime", "ad": "İlk gün playtime", "yon": "yuksek_iyi", "islec": ">", "cizgi": 15,
+      "guclu": 20, "guclu_etiket": "güçlü", "birim": "dakika", "alternatif": null,
+      "tablo": { "esik": "> {cizgi}–{guclu} dk" }
+    },
+    {
+      "id": "ltv", "ad": "LTV (Lifetime Value)", "yon": "yuksek_iyi", "islec": ">", "cizgi": 0.5,
+      "guclu": null, "guclu_etiket": null, "birim": "usd",
+      "alternatif": { "tur": "metrik_asimi", "metrik": "cpi", "islec": ">" },
+      "tablo": { "esik": "> ${cizgi:2} (veya > CPI)" }
+    },
+    {
+      "id": "arpu", "ad": "ARPU (Avg. Revenue Per User)", "yon": "yuksek_iyi", "islec": ">", "cizgi": 0.45,
+      "guclu": null, "guclu_etiket": null, "birim": "usd", "alternatif": null,
+      "tablo": { "esik": "> ${cizgi:2}" }
+    },
+    {
+      "id": "iap_orani", "ad": "IAP Gelir Oranı", "yon": "yuksek_iyi", "islec": ">=", "cizgi": 20,
+      "guclu": 30, "guclu_etiket": "güçlü", "birim": "yuzde", "alternatif": null,
+      "tablo": { "esik": "Toplam gelirin ≥ %{cizgi}–{guclu}'u" }
+    }
+  ],
+  "kapilar": [
+    {
+      "id": "yesil_isik", "ad": "Yeşil ışık (M2)",
+      "kural": "Cetvel toplamı **≥ {cetvel_alt}/{cetvel_tavan}** VE hiçbir kriter {veto_alt}–{veto_ust} puan değil (kritik zayıflık vetosu)",
+      "degerler": { "cetvel_alt": 50, "cetvel_tavan": 70, "veto_alt": 1, "veto_ust": 2 }
+    },
+    {
+      "id": "gamebrief", "ad": "GameBrief kapısı (M2→M3)",
+      "kural": "Completion score **≥ {completion_alt}** — altında M3 çalıştırılmaz",
+      "degerler": { "completion_alt": 90 }
+    },
+    {
+      "id": "m5_web", "ad": "Web Prototip tavanı (M5-Web)",
+      "kural": "**≤ {saat} saat efor**",
+      "degerler": { "saat": 48 }
+    },
+    {
+      "id": "m5_unity", "ad": "Unity Geliştirme tavanı (M5-Unity)",
+      "kural": "**≤ {hafta} hafta efor** / prototip",
+      "degerler": { "hafta": 2 }
+    },
+    {
+      "id": "unity_port", "ad": "Unity Port Kapısı (M6-Web)",
+      "kural": "Web Prototip CPI < ${web_cpi:2} {onay_notu}",
+      "degerler": { "onay_notu": "veya açık insan onayı" }
+    },
+    {
+      "id": "karar_m7", "ad": "Karar mantığı (M7)",
+      "kural": "Hepsi yeşil → **{buyut}** · tek zayıf → **{duzelt}** (oyun başına {duzelt_hak} hak) · çoklu kırmızı → **{oldur}**",
+      "degerler": {}
+    }
+  ],
+  "cetvel": {
+    "puan_min": 1,
+    "puan_max": 5,
+    "kriterler": [
+      { "id": "okunabilirlik", "ad": "3 saniye okunabilirlik", "agirlik": 3, "donusum": "{puan_min}–{puan_max} puan" },
+      { "id": "maliyet", "ad": "Geliştirme maliyeti", "agirlik": 3, "donusum": "{puan_min}–{puan_max} (ucuz = yüksek puan)" },
+      { "id": "juice", "ad": "Juice potansiyeli", "agirlik": 2, "donusum": "{puan_min}–{puan_max}" },
+      { "id": "reklam", "ad": "Reklam izlenebilirlik", "agirlik": 2, "donusum": "{puan_min}–{puan_max}" },
+      {
+        "id": "rekabet", "ad": "Rekabet yoğunluğu", "agirlik": 2,
+        "esleme": [ { "etiket": "düşük", "puan": 5 }, { "etiket": "orta", "puan": 3 }, { "etiket": "yüksek", "puan": 1 } ]
+      },
+      {
+        "id": "trend", "ad": "Trend ivmesi", "agirlik": 2,
+        "esleme": [ { "etiket": "yükseliyor", "puan": 5 }, { "etiket": "plato", "puan": 3 }, { "etiket": "düşüşte", "puan": 1 } ]
+      }
+    ]
+  },
+  "okuma_kurali": {
+    "gecme_cizgisi": "gevsek_uc",
+    "duzelt_kirmizi": 1,
+    "duzelt_hak": 1,
+    "oldur_kirmizi_min": 2,
+    "etiket": "ÖNERİ — nihai karar Nazım'ın",
+    "oneriler": {
+      "buyut": "BÜYÜT",
+      "duzelt": "DÜZELT",
+      "oldur": "ÖLDÜR",
+      "oldur_tartismasi": "ÖLDÜR tartışması",
+      "dogrulanamadi": "doğrulanamadı, insan kararı"
+    },
+    "kapi_sinyali": {
+      "sinyal_var": "Unity port kapısı: sinyal var",
+      "sinyal_yok": "Unity port kapısı: sinyal yok",
+      "dogrulanamadi": "Unity port kapısı: doğrulanamadı"
+    }
+  }
+}

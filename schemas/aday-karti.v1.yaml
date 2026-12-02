@@ -1,3 +1,4 @@
+# NOT: Bu dosya DOLDURMA FORMUDUR; makinece doğrulanan sözleşme aday-karti.v1.schema.json'dur (node tools/dogrula.mjs <dosya> --sema=aday-karti).
 # Aday Kartı v1 — Radar (M1) → Seçim Kapısı (M2) teslim formatı
 # Kaynak: agents/A2-radar/tarama-promptlari.md · Skorlama: ops/esikler.md
 # Kural: "kanit" alanı boş veya kaynaksız olan kart geçersizdir.

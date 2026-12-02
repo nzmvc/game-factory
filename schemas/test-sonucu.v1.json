@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "test-sonucu.v1.json",
+  "title": "Test Sonucu v1",
+  "description": "Bir pazar testinin (M6-Web, M6-Unity, M7) planı ve ölçümü. Yol: games/<oyun>/test/<YYYY-AA-GG>-<nokta>.test.json. Plan testten ÖNCE yazılır (plan.yazildi); olcum test bitene kadar boş olabilir, plan aşamasındaki dosya geçerlidir. node tools/karar.mjs bu dosyayı ops/esikler.json eşikleriyle karşılaştırıp ÖNERİ üretir; nihai karar Nazım'ındır. Kaynak: ADR-0010.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "oyun", "nokta", "plan", "duzelt_hakki_kullanildi"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "ornek_uyarisi": { "const": "ÖRNEK — gerçek veri değil", "description": "Yalnız schemas/ornekler/ altındaki kurgusal dosyalarda bulunur; varsa çıktıya ÖRNEK etiketi basılır ve dosya gerçek veri sayılmaz." },
+    "oyun": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "games/<oyun>/ klasör adı." },
+    "nokta": { "enum": ["M6-Web", "M6-Unity", "M7"], "description": "M6-Web'de öneri adı karar değil Unity port kapısı sinyalidir." },
+    "plan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["yazildi", "olculecek", "tahmin", "karar_degeri", "ornek_min", "butce_tavani", "kanal", "ulke", "kontrol_kreatifi"],
+      "properties": {
+        "yazildi": { "type": "string", "format": "date", "description": "Planın yazıldığı gün; ölçüm başlangıcından önce olmalı." },
+        "olculecek": {
+          "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/metrik_id" },
+          "description": "Karara girecek metrikler. Test planı bunu testten ÖNCE yazar; kırmızı/yeşil/veri yok sayımı yalnız bu listeye bakar."
+        },
+        "tahmin": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/tahmin" }, "description": "Test öncesi tahmin aralıkları (kalibrasyon için)." },
+        "karar_degeri": { "type": "string", "minLength": 1, "description": "Karşılaştırılan tek değerin nasıl türetildiği (ör. 'en iyi kreatif', 'harman'). Planı yazan seçer; betik seçmez." },
+        "ornek_min": {
+          "type": "object", "additionalProperties": false, "required": ["gosterim", "tiklama"],
+          "description": "Plan için asgari örneklem; dolmadıysa öneri değişmez, uyarı basılır.",
+          "properties": {
+            "gosterim": { "type": "integer", "minimum": 1 },
+            "tiklama": { "type": "integer", "minimum": 1 },
+            "kurulum": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "butce_tavani": {
+          "type": "object", "additionalProperties": false, "required": ["tutar", "para_birimi"],
+          "properties": {
+            "tutar": { "type": "number", "exclusiveMinimum": 0 },
+            "para_birimi": { "type": "string", "pattern": "^[A-Z]{3}$" }
+          }
+        },
+        "kanal": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "ulke": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "kontrol_kreatifi": { "type": ["string", "null"], "description": "Karşılaştırma için kontrol kreatifi; yoksa null." }
+      }
+    },
+    "onay": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "butce": {
+          "type": "object", "additionalProperties": false, "required": ["onaylayan", "tarih"],
+          "description": "Bütçe onayı (insan kapısı). Onaysız harcama başlamaz.",
+          "properties": { "onaylayan": { "type": "string", "minLength": 1 }, "tarih": { "type": "string", "format": "date" } }
+        }
+      }
+    },
+    "olcum": {
+      "type": "object", "additionalProperties": false,
+      "description": "Test bitene kadar boş ({} ya da hiç yok) olabilir.",
+      "properties": {
+        "tarih_araligi": {
+          "type": "object", "additionalProperties": false, "required": ["bas", "bit"],
+          "properties": { "bas": { "type": "string", "format": "date" }, "bit": { "type": "string", "format": "date" } }
+        },
+        "harcama": { "type": "number", "minimum": 0 },
+        "gosterim": { "type": "integer", "minimum": 0 },
+        "tiklama": { "type": "integer", "minimum": 0, "description": "Toplam tıklama (ornek_min.tiklama denetimi için); yoksa kreatifler toplamı kullanılır." },
+        "kurulum": { "type": "integer", "minimum": 0, "description": "Toplam kurulum (ornek_min.kurulum denetimi için)." },
+        "degerler": {
+          "type": "object", "description": "metrik id → sayı ya da null (ölçülemedi). Birimler ops/esikler.json'daki gibidir: yuzde metriklerde 1.8 = %1.8, usd metriklerde dolar, dakika metriklerde dk.",
+          "additionalProperties": { "type": ["number", "null"] }
+        },
+        "kreatifler": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["ad", "gosterim", "tiklama", "ctr", "harcama"],
+            "properties": {
+              "ad": { "type": "string", "minLength": 1 },
+              "gosterim": { "type": "integer", "minimum": 0 },
+              "tiklama": { "type": "integer", "minimum": 0 },
+              "ctr": { "type": "number", "minimum": 0, "description": "Yüzde puanı (1.8 = %1.8)." },
+              "harcama": { "type": "number", "minimum": 0 }
+            }
+          }
+        },
+        "kaynak": { "type": "string", "minLength": 1, "description": "Sayıların kaynağı (panel, dışa aktarım yolu, tarih). Kaynaksız sayı karara girmemeli." }
+      }
+    },
+    "duzelt_hakki_kullanildi": { "type": "boolean", "description": "Bu oyun DÜZELT hakkını daha önce kullandıysa true; tek kırmızı o zaman ÖLDÜR tartışması açar (WORKFLOW §2)." },
+    "notlar": { "type": "string" }
+  },
+  "$defs": {
+    "metrik_id": { "enum": ["cpi", "web_cpi", "ctr", "d1", "d7", "playtime", "ltv", "arpu", "iap_orani"] },
+    "tahmin": {
+      "type": "object", "additionalProperties": false, "required": ["metrik", "alt", "ust", "gerekce"],
+      "properties": {
+        "metrik": { "$ref": "#/$defs/metrik_id" },
+        "alt": { "type": "number" },
+        "ust": { "type": "number" },
+        "gerekce": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

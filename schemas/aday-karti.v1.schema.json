@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "aday-karti.v1.schema.json",
+  "title": "Aday Kartı v1",
+  "description": "Radar (M1) → Seçim Kapısı (M2) teslim formatının JSON Schema'sı. Doldurma formu aday-karti.v1.yaml'dır; bu dosya o formdaki alanların makinece doğrulanabilir hâlidir. Kural: 'kanit' boş ya da kaynaksız olan kart geçersizdir (kaynak varlığı şema ile denetlenemez, insan/A2 denetler). Emin olunmayan alana 'doğrulanamadı' yazılır, asla uydurulmaz. Kaynak: ADR-0010.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "tarih", "origin", "mekanik_adi", "referans_oyunlar", "kanit", "kontrol_semasi", "icerik_uretimi",
+    "uc_sn_okunabilirlik", "gelistirme_maliyeti", "juice_potansiyeli", "reklam_izlenebilirlik", "rekabet_yogunlugu", "trend_ivmesi", "twist_fikri"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^R-\\d{4}-\\d{2}-\\d{2}-\\d{2}$", "description": "Tarama tarihi + sıra no (örn. R-2026-07-14-01)." },
+    "tarih": { "type": "string", "format": "date" },
+    "origin": { "enum": ["radar", "insan"], "description": "İnsan fikri de aynı formata girer; yan kapı yok." },
+    "mekanik_adi": { "type": "string", "minLength": 1 },
+    "referans_oyunlar": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "type": "string", "minLength": 1 } },
+    "kanit": { "type": "string", "minLength": 1, "description": "Chart pozisyonu / reklam yoğunluğu / indirme tahmini + KAYNAK." },
+    "kontrol_semasi": { "type": "string", "pattern": "^(tap|drag|swipe|hold|doğrulanamadı)( .*)?$", "description": "tap / drag / swipe / hold; sonuna açıklama eklenebilir." },
+    "icerik_uretimi": { "type": "string", "pattern": "^(algoritmik|yari-elle|yarı-elle|elle|doğrulanamadı)( .*)?$", "description": "algoritmik / yari-elle / elle (elle = eleme nedeni); sonuna açıklama eklenebilir." },
+    "uc_sn_okunabilirlik": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "gelistirme_maliyeti": { "type": "integer", "minimum": 1, "maximum": 5, "description": "5 = çok ucuz, ≤ 1 hafta." },
+    "juice_potansiyeli": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "reklam_izlenebilirlik": { "type": "integer", "minimum": 1, "maximum": 5, "description": "Reklamı izlemek keyifli mi?" },
+    "rekabet_yogunlugu": { "type": "string", "pattern": "^(düşük|orta|yüksek|doğrulanamadı)( .*)?$", "description": "düşük / orta / yüksek (cetvel: ops/esikler.json cetvel.kriterler.rekabet)." },
+    "trend_ivmesi": { "type": "string", "pattern": "^(yükseliyor|plato|düşüşte|doğrulanamadı)( .*)?$", "description": "yükseliyor / plato / düşüşte (cetvel: ops/esikler.json cetvel.kriterler.trend)." },
+    "twist_fikri": { "type": "string", "minLength": 1, "description": "Kanıtlanmış mekaniğe eklenecek 1 fark." },
+    "notlar": { "type": "string" }
+  }
+}

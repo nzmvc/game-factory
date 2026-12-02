@@ -95,6 +95,49 @@
         "secim": { "type": ["string", "null"], "description": "Yeşil ışık onay tarihi (YYYY-AA-GG) veya null" },
         "butce": { "type": ["string", "null"], "description": "Bütçe onay tarihi veya null — onaysız kampanya başlamaz" }
       }
+    },
+    "kanca": {
+      "type": "object",
+      "description": "İsteğe bağlı (ADR-0010; şema kilitlenirken zorunlu olur (F-103)). Kahraman an: reklamın ilk 3 saniyesinde görünen an. M5-Web çıkışı (his onaylı kahraman an + 15 sn oynanış kaydı) ve M6-Web kreatif testi bu alana bakar.",
+      "required": ["an", "ilk_3_sn"],
+      "properties": {
+        "an": { "type": "string", "minLength": 1, "description": "Kahraman an: oyuncunun ilk 3 saniyede gördüğü tatmin / merak anı (tek cümle)." },
+        "ilk_3_sn": { "type": "string", "minLength": 1, "description": "Reklamın ilk 3 saniyesinin tarifi (kamera, hareket, ses, ekranda ne var)." }
+      },
+      "x-zorunlu-olacak": "F-103"
+    },
+    "tahmin": {
+      "type": "array",
+      "description": "İsteğe bağlı (ADR-0010; şema kilitlenirken zorunlu olur (F-103)). Test öncesi metrik tahminleri; metrik id'leri ops/esikler.json'daki id'lerdir. Sonuçla karşılaştırılıp kalibrasyon ölçülür.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["metrik", "alt", "ust", "gerekce"],
+        "properties": {
+          "metrik": { "enum": ["cpi", "web_cpi", "ctr", "d1", "d7", "playtime", "ltv", "arpu", "iap_orani"] },
+          "alt": { "type": "number" },
+          "ust": { "type": "number" },
+          "gerekce": { "type": "string", "minLength": 1 }
+        }
+      },
+      "x-zorunlu-olacak": "F-103"
+    },
+    "oldurme_kosulu": {
+      "type": "string",
+      "minLength": 1,
+      "description": "İsteğe bağlı (ADR-0010; şema kilitlenirken zorunlu olur (F-103)). Oyunu öldüren koşul, test başlamadan yazılır (ör. 'CTR < %1.5 ise ÖLDÜR').",
+      "x-zorunlu-olacak": "F-103"
+    },
+    "hedef_pazar": {
+      "type": "object",
+      "description": "İsteğe bağlı (ADR-0010; şema kilitlenirken zorunlu olur (F-103)). Testin ve lansmanın hedef ülkeleri ve kanalları.",
+      "required": ["ulkeler", "kanallar"],
+      "properties": {
+        "ulkeler": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "kanallar": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 }
+      },
+      "x-zorunlu-olacak": "F-103"
     }
-  }
+  },
+  "x-completion-bolumleri": ["mekanik", "skorlar", "tasarim_cekirdegi", "uretim"]
 }

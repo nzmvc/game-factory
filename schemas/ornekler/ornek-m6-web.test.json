@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "ornek_uyarisi": "ÖRNEK — gerçek veri değil",
+  "oyun": "ornek-oyun",
+  "nokta": "M6-Web",
+  "plan": {
+    "yazildi": "2026-12-01",
+    "olculecek": ["ctr", "web_cpi"],
+    "tahmin": [
+      { "metrik": "ctr", "alt": 1.2, "ust": 2.4, "gerekce": "KURGUSAL: örnek dosyada gerekçe yoktur; gerçek planda referans oyunların reklam CTR'si yazılır." },
+      { "metrik": "web_cpi", "alt": 0.3, "ust": 0.6, "gerekce": "KURGUSAL: örnek dosyada gerekçe yoktur." }
+    ],
+    "karar_degeri": "en iyi kreatif",
+    "ornek_min": { "gosterim": 10000, "tiklama": 150, "kurulum": 250 },
+    "butce_tavani": { "tutar": 150, "para_birimi": "USD" },
+    "kanal": ["ornek-kanal"],
+    "ulke": ["ornek-ulke"],
+    "kontrol_kreatifi": null
+  },
+  "onay": { "butce": { "onaylayan": "ÖRNEK ONAYLAYAN", "tarih": "2026-12-01" } },
+  "olcum": {
+    "tarih_araligi": { "bas": "2026-12-02", "bit": "2026-12-04" },
+    "harcama": 112.4,
+    "gosterim": 9200,
+    "tiklama": 158,
+    "kurulum": 244,
+    "degerler": { "ctr": 1.88, "web_cpi": 0.46 },
+    "kreatifler": [
+      { "ad": "ornek-kreatif-A", "gosterim": 4200, "tiklama": 79, "ctr": 1.88, "harcama": 50.2 },
+      { "ad": "ornek-kreatif-B", "gosterim": 3000, "tiklama": 51, "ctr": 1.7, "harcama": 36.1 },
+      { "ad": "ornek-kreatif-C", "gosterim": 2000, "tiklama": 28, "ctr": 1.4, "harcama": 26.1 }
+    ],
+    "kaynak": "ÖRNEK — kurgusal sayılar; hiçbir panelden alınmadı"
+  },
+  "duzelt_hakki_kullanildi": false,
+  "notlar": "ÖRNEK — gerçek veri değil. Biçimi göstermek için uydurulmuştur: ctr yeşil (güçlü uç %2'ye ulaşmadı), web_cpi kırmızı, örneklem planın altında."
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "esikler.v1.json",
+  "title": "Eşikler v1",
+  "description": "ops/esikler.json biçimi: fabrika eşiklerinin makinece okunur tek kaynağı. ops/esikler.md tabloları bundan üretilir (node tools/karar.mjs --uret). Değişiklik yalnız Nazım onayıyla yapılır. Kaynak: ADR-0010.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "guncelleme", "aciklama", "birimler", "metrikler", "kapilar", "cetvel", "okuma_kurali"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "guncelleme": { "type": "string", "format": "date", "description": "Eşik dosyasının son onaylı güncellemesi (YYYY-AA-GG)." },
+    "aciklama": { "type": "string", "minLength": 1 },
+    "birimler": {
+      "type": "object",
+      "description": "Metrik birimlerinin gösterim kuralı: onek + değer + sonek; ondalik null ise sayı olduğu gibi yazılır.",
+      "additionalProperties": { "$ref": "#/$defs/birim" }
+    },
+    "metrikler": {
+      "type": "array", "minItems": 1,
+      "description": "Sıra = ops/esikler.md 'Metrik eşikleri' tablosunun sırası.",
+      "items": { "$ref": "#/$defs/metrik" }
+    },
+    "kapilar": {
+      "type": "array", "minItems": 1,
+      "description": "Sıra = 'Kapı kuralları' tablosunun sırası.",
+      "items": { "$ref": "#/$defs/kapi" }
+    },
+    "cetvel": {
+      "type": "object", "additionalProperties": false, "required": ["puan_min", "puan_max", "kriterler"],
+      "properties": {
+        "puan_min": { "type": "integer", "minimum": 0 },
+        "puan_max": { "type": "integer", "minimum": 1 },
+        "kriterler": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/kriter" } }
+      }
+    },
+    "okuma_kurali": {
+      "type": "object", "additionalProperties": false,
+      "required": ["gecme_cizgisi", "duzelt_kirmizi", "duzelt_hak", "oldur_kirmizi_min", "etiket", "oneriler", "kapi_sinyali"],
+      "description": "ops/esikler.md 'Okuma kuralı' parametreleri (Nazım, 2026-12-02; ADR-0010).",
+      "properties": {
+        "gecme_cizgisi": { "const": "gevsek_uc", "description": "Aralıklı eşikte geçme çizgisi gevşek uçtur; öbür uç yalnız 'güçlü' etiketidir." },
+        "duzelt_kirmizi": { "type": "integer", "minimum": 1, "description": "DÜZELT için kırmızı sayısı (tam bu kadar)." },
+        "duzelt_hak": { "type": "integer", "minimum": 1, "description": "Oyun başına DÜZELT hakkı." },
+        "oldur_kirmizi_min": { "type": "integer", "minimum": 2, "description": "ÖLDÜR için en az kırmızı sayısı." },
+        "etiket": { "type": "string", "minLength": 1, "description": "Her çıktının başına yazılan etiket." },
+        "oneriler": {
+          "type": "object", "additionalProperties": false,
+          "required": ["buyut", "duzelt", "oldur", "oldur_tartismasi", "dogrulanamadi"],
+          "properties": {
+            "buyut": { "type": "string" }, "duzelt": { "type": "string" }, "oldur": { "type": "string" },
+            "oldur_tartismasi": { "type": "string" }, "dogrulanamadi": { "type": "string" }
+          }
+        },
+        "kapi_sinyali": {
+          "type": "object", "additionalProperties": false,
+          "required": ["sinyal_var", "sinyal_yok", "dogrulanamadi"],
+          "properties": { "sinyal_var": { "type": "string" }, "sinyal_yok": { "type": "string" }, "dogrulanamadi": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "birim": {
+      "type": "object", "additionalProperties": false, "required": ["onek", "sonek", "ondalik"],
+      "properties": {
+        "onek": { "type": "string" }, "sonek": { "type": "string" },
+        "ondalik": { "type": ["integer", "null"], "minimum": 0, "maximum": 6 }
+      }
+    },
+    "alternatif": {
+      "type": "object", "additionalProperties": false, "required": ["tur", "metrik", "islec"],
+      "description": "Çizgiyi geçemezse ikinci yol: ölçülen değer başka bir metriğin ölçülen değerini aşıyor mu (ör. LTV > CPI).",
+      "properties": {
+        "tur": { "const": "metrik_asimi" },
+        "metrik": { "type": "string", "minLength": 1 },
+        "islec": { "enum": [">", ">=", "<", "<="] }
+      }
+    },
+    "metrik": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "ad", "yon", "islec", "cizgi", "guclu", "guclu_etiket", "birim", "alternatif", "tablo"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "ad": { "type": "string", "minLength": 1 },
+        "yon": { "enum": ["yuksek_iyi", "dusuk_iyi"] },
+        "islec": { "enum": [">", ">=", "<", "<="], "description": "Tabloda yazıldığı gibi uygulanır; > ve < katıdır (eşitlik geçmez)." },
+        "cizgi": { "type": "number", "description": "Geçme çizgisi = aralıklı eşikte gevşek uç." },
+        "guclu": { "type": ["number", "null"], "description": "Öbür uç; aşılırsa yalnız 'güçlü' işareti konur, durum değişmez." },
+        "guclu_etiket": { "type": ["string", "null"] },
+        "birim": { "enum": ["usd", "yuzde", "dakika"] },
+        "alternatif": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/alternatif" }] },
+        "tablo": {
+          "type": "object", "additionalProperties": false, "required": ["esik"],
+          "properties": { "esik": { "type": "string", "minLength": 1, "description": "Tablo hücresi şablonu; {cizgi} {guclu} {cizgi:2} (2 ondalık) yer tutucuları." } }
+        }
+      }
+    },
+    "kapi": {
+      "type": "object", "additionalProperties": false, "required": ["id", "ad", "kural", "degerler"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "ad": { "type": "string", "minLength": 1 },
+        "kural": { "type": "string", "minLength": 1, "description": "Tablo hücresi şablonu; {yer_tutucu} sırayla degerler, okuma_kurali.oneriler, okuma_kurali, cetvel, metrik çizgileri içinde aranır." },
+        "degerler": { "type": "object", "additionalProperties": { "type": ["number", "string"] } }
+      }
+    },
+    "kriter": {
+      "type": "object", "additionalProperties": false, "required": ["id", "ad", "agirlik"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "ad": { "type": "string", "minLength": 1 },
+        "agirlik": { "type": "integer", "minimum": 1 },
+        "donusum": { "type": "string", "description": "Puanlı (1–5) kriterlerde tablo hücresi şablonu." },
+        "esleme": {
+          "type": "array", "minItems": 2, "description": "Kategorik kriterlerde etiket → puan (rekabet, trend).",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["etiket", "puan"],
+            "properties": { "etiket": { "type": "string", "minLength": 1 }, "puan": { "type": "integer", "minimum": 0 } }
+          }
+        }
+      }
+    }
+  }
+}

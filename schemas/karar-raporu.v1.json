@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "karar-raporu.v1.json",
+  "title": "Karar Raporu v1",
+  "description": "node tools/karar.mjs <test-sonucu.json> --json çıktısının biçimi. Bir ÖNERİdir; nihai karar Nazım'ındır. Kullanılan eşiklerin anlık kopyasını ve ops/esikler.json güncelleme tarihini taşır, böylece rapor sonradan da yeniden üretilebilir. Kaynak: ADR-0010.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "etiket", "ornek", "oyun", "nokta", "dosya", "esikler", "metrikler", "ozet", "oneri", "uyarilar"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "etiket": { "type": "string", "minLength": 1, "description": "Her zaman 'ÖNERİ — nihai karar Nazım'ın' (ops/esikler.json okuma_kurali.etiket)." },
+    "ornek": { "type": "boolean", "description": "Girdi ÖRNEK dosyasıysa true; gerçek veri değildir." },
+    "oyun": { "type": "string" },
+    "nokta": { "enum": ["M6-Web", "M6-Unity", "M7"] },
+    "dosya": { "type": "string", "description": "Girdi dosyası (repo köküne göre, değilse verildiği gibi)." },
+    "olcum": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "tarih_araligi": { "type": ["object", "null"] },
+        "kaynak": { "type": ["string", "null"] }
+      }
+    },
+    "esikler": {
+      "type": "object", "additionalProperties": false, "required": ["dosya", "guncelleme", "okuma_kurali", "kullanilan"],
+      "properties": {
+        "dosya": { "const": "ops/esikler.json" },
+        "guncelleme": { "type": "string", "format": "date" },
+        "okuma_kurali": {
+          "type": "object", "additionalProperties": false, "required": ["gecme_cizgisi", "duzelt_kirmizi", "oldur_kirmizi_min"],
+          "properties": {
+            "gecme_cizgisi": { "type": "string" }, "duzelt_kirmizi": { "type": "integer" }, "oldur_kirmizi_min": { "type": "integer" }
+          }
+        },
+        "kullanilan": {
+          "type": "array", "description": "Karşılaştırmada kullanılan metrik eşiklerinin anlık kopyası.",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "ad", "yon", "islec", "cizgi", "guclu", "guclu_etiket", "birim", "alternatif", "esik"],
+            "properties": {
+              "id": { "type": "string" }, "ad": { "type": "string" }, "yon": { "enum": ["yuksek_iyi", "dusuk_iyi"] },
+              "islec": { "enum": [">", ">=", "<", "<="] }, "cizgi": { "type": "number" },
+              "guclu": { "type": ["number", "null"] }, "guclu_etiket": { "type": ["string", "null"] },
+              "birim": { "type": "string" }, "alternatif": { "type": ["object", "null"] },
+              "esik": { "type": "string", "description": "ops/esikler.md hücre metni." }
+            }
+          }
+        }
+      }
+    },
+    "metrikler": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "ad", "deger", "durum", "guclu", "esik", "tahmin", "not"],
+        "properties": {
+          "id": { "type": "string" }, "ad": { "type": "string" },
+          "deger": { "type": ["number", "null"] },
+          "durum": { "enum": ["yeşil", "kırmızı", "veri yok"] },
+          "guclu": { "type": "boolean", "description": "Öbür uç da geçildi (yalnız yeşilde anlamlı); durumu değiştirmez." },
+          "esik": { "type": "string" },
+          "tahmin": {
+            "anyOf": [
+              { "type": "null" },
+              {
+                "type": "object", "additionalProperties": false, "required": ["alt", "ust", "durum"],
+                "properties": { "alt": { "type": "number" }, "ust": { "type": "number" }, "durum": { "enum": ["içinde", "altında", "üstünde", "ölçüm yok"] } }
+              }
+            ]
+          },
+          "not": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "ozet": {
+      "type": "object", "additionalProperties": false, "required": ["yesil", "kirmizi", "veri_yok"],
+      "properties": { "yesil": { "type": "integer", "minimum": 0 }, "kirmizi": { "type": "integer", "minimum": 0 }, "veri_yok": { "type": "integer", "minimum": 0 } }
+    },
+    "oneri": {
+      "type": "object", "additionalProperties": false, "required": ["kod", "ad", "tur", "gerekce", "duzelt_hakki_kullanildi"],
+      "properties": {
+        "kod": { "enum": ["buyut", "duzelt", "oldur", "oldur_tartismasi", "dogrulanamadi", "sinyal_var", "sinyal_yok"] },
+        "ad": { "type": "string", "description": "Görünen ad (ops/esikler.json okuma_kurali.oneriler / kapi_sinyali)." },
+        "tur": { "enum": ["karar", "kapi_sinyali"], "description": "M6-Web'de kapi_sinyali: öneri adı karar değildir." },
+        "gerekce": { "type": "string", "minLength": 1 },
+        "duzelt_hakki_kullanildi": { "type": "boolean" },
+        "kapi_notu": { "type": "string", "description": "Yalnız kapi_sinyali: kapı kuralının metni ('veya açık insan onayı' dahil)." }
+      }
+    },
+    "uyarilar": { "type": "array", "items": { "type": "string" } }
+  }
+}

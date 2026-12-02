@@ -2,31 +2,31 @@
 
 > **ÜRETİLMİŞ DOSYA — elle düzenleme.** Kaynak: [hat-durumu.json](hat-durumu.json) · [geri-besleme.md](geri-besleme.md) · üretim: `node tools/pano.mjs` ([ADR-0008](../docs/decisions/ADR-0008-geri-besleme-ve-hat-panosu.md))
 
-**Veri tarihi:** 2026-12-01 · **Pano tarihi:** 2026-12-01 · Görsel sürüm: [website/pano.html](../website/pano.html)
+**Veri tarihi:** 2026-12-01 · **Pano tarihi:** 2026-12-02 · Görsel sürüm: [website/pano.html](../website/pano.html)
 
 **Veri notu:** Claude Code — cleaner kaydı: Unity P4c (2026-12-01); önceki: Unity P4b (2026-12-01); önceki: K1–K3 sesli finaller + Unity P4a (2026-12-01); önceki: kreatif test paralel kararı (2026-11-30). Kuruluş notu: cleaner kaydı oyun reposundan, arrow-puzzle kaydı fabrika kayıtlarından aktarıldı (oyun klasörü ayrıca denetlenmedi). Kaydı olmayan oyunu kendi oturumu ekler
 
 ## Özet
 - Aktif oyun: 2 · insan kapısında bekleyen: 2 · pazar testinden geçen: 0
-- Geri besleme: yeni 63 · kabul 0 · işlendi 0 · red 0
+- Geri besleme: yeni 64 · kabul 0 · işlendi 0 · red 0
 
 ## Hat
 | Oyun | M0 | M1 | M2 | M3 | M4 | M5-Web | M6-Web | M5-Unity | M6-Unity | M7 | M8 | Sıradaki kapı | Sahip | Kapıda |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---|---|--:|
-| Arrow Puzzle | ✅ | ✅ | ✅ | [⛔] | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | GDD onayı (M3) | Nazım | 140 gün |
-| Çekçek | 🟡 | ✅ | ✅ | 🟡 | ⬜ | ✅ | [🟡] | 🟡 | ⬜ | ⬜ | ⬜ | Kreatif test bütçe + kanal onayı (M6-Web) | Nazım | 2 gün |
+| Arrow Puzzle | ✅ | ✅ | ✅ | [⛔] | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | GDD onayı (M3) | Nazım | 141 gün |
+| Çekçek | 🟡 | ✅ | ✅ | 🟡 | ⬜ | ✅ | [🟡] | 🟡 | ⬜ | ⬜ | ⬜ | Kreatif test bütçe + kanal onayı (M6-Web) | Nazım | 3 gün |
 
 ✅ bitti · 🟡 sürüyor · ⛔ insan kapısında · ⬜ başlamadı · ➖ atlandı · [ ] = oyunun şu anki konumu
 
 ## Bekleyen insan kapıları
-1. **Arrow Puzzle** — GDD onayı (M3) · Nazım · 140 gün (2026-07-14 tarihinden beri) · ön koşul: Referans oyunları bizzat oynama (F-109)
-2. **Çekçek** — Kreatif test bütçe + kanal onayı (M6-Web) · Nazım · 2 gün (2026-11-29 tarihinden beri) · ön koşul: K1–K3 videoları (game-cleaner GC-010; sesli finaller ✅ 2026-12-01, dinleme + K3 kesit bekliyor) + Cloudflare Pages yayını (GC-026)
+1. **Arrow Puzzle** — GDD onayı (M3) · Nazım · 141 gün (2026-07-14 tarihinden beri) · ön koşul: Referans oyunları bizzat oynama (F-109)
+2. **Çekçek** — Kreatif test bütçe + kanal onayı (M6-Web) · Nazım · 3 gün (2026-11-29 tarihinden beri) · ön koşul: K1–K3 videoları (game-cleaner GC-010; sesli finaller ✅ 2026-12-01, dinleme + K3 kesit bekliyor) + Cloudflare Pages yayını (GC-026)
 
 ## Oyunlar
 
 ### Arrow Puzzle — yön/ok bulmacası + kombo/shockwave
 - Repo `game-arrow-puzzle` · [durum kartı](../games/arrow-puzzle/README.md) · yeşil ışık 2026-07-14 · skor 63/70 · durum aktif
-- Konum: M3 (GDD) — aşamada 140 gün
+- Konum: M3 (GDD) — aşamada 141 gün
 - Sıradaki adım: F-109 → GDD v1.1 onayı (F-009) → M4 / M5-Web
 - Öldürme koşulu: Kayıtlı değil
 
@@ -46,7 +46,7 @@
 
 ### Çekçek — squeegee_wash — köpük + çekçekle halı yıkama
 - Repo `game-cleaner` · [durum kartı](../games/cleaner/README.md) · yeşil ışık 2026-11-24 · skor 59/70 — rekabet vetosu override · durum aktif
-- Konum: M6-Web (Kreatif testi) — aşamada 2 gün
+- Konum: M6-Web (Kreatif testi) — aşamada 3 gün
 - Sıradaki adım: GC-010: Nazım dinler (K3 gerçek kesit Nazım) ∥ Cloudflare Pages (GC-026) → Meta test günü (GC-011; bütçe + kanal onayı Nazım) → sonuç → P5. Paralel, testi beklemeden: Unity P4 tamam + P5a hazır, Nazım'ın USB Build And Run'ı ve cihaz turu (titreşim, CJK/Kiril harfleri, 60 FPS)
 - Öldürme koşulu: Kreatif testi eşiği geçilmezse iterasyon hakkı yok → ÖLDÜR (aday kartı koşulu)
 - Uyarılar:
@@ -71,10 +71,10 @@
 | Oyun | yeni | kabul | işlendi | red | toplam |
 |---|--:|--:|--:|--:|--:|
 | Arrow Puzzle | 0 | 0 | 0 | 0 | 0 |
-| Çekçek | 63 | 0 | 0 | 0 | 63 |
-| **Toplam** | **63** | **0** | **0** | **0** | **63** |
+| Çekçek | 64 | 0 | 0 | 0 | 64 |
+| **Toplam** | **64** | **0** | **0** | **0** | **64** |
 
-Tür: ders 18 · şasi 10 · şablon 8 · araç 19 · süreç 8
+Tür: ders 19 · şasi 10 · şablon 8 · araç 19 · süreç 8
 
 ## Alan sözlüğü
 - `guncelleme · guncelleyen` — Verinin en son elle güncellendiği gün ve güncellemeyi yapan; veri neye dayanıyor (not).

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/archive/**)"
+    ],
+    "ask": [
+      "Edit(/ops/esikler.md)",
+      "Edit(/ops/esikler.json)",
+      "Edit(/ops/hat-panosu.md)",
+      "Edit(/website/pano.html)",
+      "Edit(/schemas/**)",
+      "Edit(/templates/**)",
+      "Edit(/orchestrator/**)",
+      "Edit(/.claude/settings.json)"
+    ]
+  }
+}

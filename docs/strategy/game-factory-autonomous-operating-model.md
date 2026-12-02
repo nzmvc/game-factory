@@ -1,5 +1,7 @@
 # GameFactory — Otonom Oyun Üretim İşletim Modeli
 
+> **2026-12-02 notu:** Bu belge tarihî kaynaktır ([ADR-0003](../decisions/ADR-0003-dogruluk-hiyerarsisi.md)). Yürürlükteki otonom çalışma kuralları, kapı kartı, ajan raporu ve durum adı eşlemesi [WORKFLOW.md](../../WORKFLOW.md) §7–§8'e terfi etti; "Analist" rolü kalktı ([ADR-0012](../decisions/ADR-0012-tek-insan-ajan-operator.md), taslak). Çelişkide kök belgeler esastır.
+
 **Durum:** Öneri / operasyon taslağı  
 **Tarih:** 2026-11-26  
 **Amaç:** GameFactory’nin basit, hızlı ve küçük gelir fırsatlarını test eden tekrarlanabilir bir oyun üretim metodolojisi olarak işletilmesi.

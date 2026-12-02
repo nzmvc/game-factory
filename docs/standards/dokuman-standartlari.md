@@ -1,6 +1,6 @@
 # Doküman Standartları
 
-**Son güncelleme:** 2026-07-12 · Commit kuralları: [CONTRIBUTING.md](../../CONTRIBUTING.md)
+**Son güncelleme:** 2026-12-02 · Commit kuralları: [CONTRIBUTING.md](../../CONTRIBUTING.md)
 
 Bu repo ve tüm oyun repolarının doküman yazım standardı. Denetleyen: A9.
 
@@ -10,7 +10,7 @@ Bu repo ve tüm oyun repolarının doküman yazım standardı. Denetleyen: A9.
 
 ## Dosya ve isimlendirme
 - Dosya adları kebab-case, Türkçe karaktersiz (`adr-0001-...` değil `ADR-0001-...` yalnız ADR'lerde büyük).
-- Oyun doküman seti numaralıdır (00–15) ve makine eşlemesini korur ([ADR-0005](../decisions/ADR-0005-sablon-tabanli-oyun-dokumantasyonu.md)).
+- Oyun doküman seti numaralıdır ve makine eşlemesini korur; liste ve sayı [templates/game-docs/](../../templates/game-docs/) dizinindedir ([ADR-0005](../decisions/ADR-0005-sablon-tabanli-oyun-dokumantasyonu.md)).
 - Tarih formatı: `YYYY-AA-GG`. Göreli tarih ("gelecek hafta") yasak — mutlak tarih yazılır.
 
 ## Yapı

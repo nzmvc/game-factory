@@ -1,5 +1,7 @@
 # games/ — Oyun Kayıt Defteri
 
+**Son güncelleme:** 2026-12-02
+
 Fabrikadan geçen her oyunun karar/doküman kaydı. **Kod burada yaşamaz** — her oyunun
 kendi Unity reposu vardır ([ADR-0001](../docs/decisions/ADR-0001-iki-repo-modeli.md)).
 
@@ -25,7 +27,9 @@ games/<oyun-adi>/
 ├── README.md        # durum kartı: linkler, kapı geçmişi, oyuna özgü notlar (hat konumu panoda)
 ├── brief.md         # GameBrief (schemas/gamebrief.v1.json şemasına uygun)
 ├── gdd.md           # M3 çıktısı (şablon: templates/game-docs/04-GDD.md)
-├── test/            # M6 kreatif brief'leri + kampanya sonuçları + M7 karar raporu
+├── reviews/         # uzman review paketi (A10–A16): <uzman>-review.md
+├── gorsel/          # M4 görsel referanslar (HTML/JPG/PNG)
+├── test/            # M6 kreatif brief'leri + test planı + test sonuçları + M7 karar raporu
 └── aso/             # M8 store paketi (yalnız BÜYÜT sonrası)
 ```
 

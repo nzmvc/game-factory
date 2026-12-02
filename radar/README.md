@@ -1,6 +1,6 @@
 # radar/ — Pazar Radarı Çıktıları (M1)
 
-**Yazma alanı:** Analist (A2 promptlarıyla) · Ritim: haftalık 60–90 dk (Pzt)
+**Son güncelleme:** 2026-12-02 · **Yazma alanı:** A2 Radar ajanı (`/radar`; promptlar: A2 spec'i) · **Ritim:** haftalık (Pzt), elle başlatılır; aday kartlarını Nazım inceler
 
 ## Yapı
 

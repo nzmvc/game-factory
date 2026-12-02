@@ -1,6 +1,6 @@
 # CONTRIBUTING — Katkı Kuralları (İnsan + Ajan)
 
-**Son güncelleme:** 2026-07-12
+**Son güncelleme:** 2026-12-02
 
 Bu repoya katkı veren herkes — insan veya AI ajanı — aynı kurallara tabidir.
 
@@ -26,7 +26,7 @@ Bu repoya katkı veren herkes — insan veya AI ajanı — aynı kurallara tabid
 
 ## 3. Commit standartları
 
-- Format: `<alan>: <özet>` — alan: `docs` `agents` `schemas` `templates` `ops` `radar` `games` `archive` `claude`
+- Format: `<alan>: <özet>` — alan: `docs` `agents` `schemas` `templates` `ops` `radar` `games` `archive` `tools` `claude`
 - Başlık ≤ 72 karakter, Türkçe, emir kipi ("ekle", "güncelle", "taşı").
 - Bir commit = bir mantıksal iş. Karışık commit'e izin yok.
 - Ajanlar: onay almadan commit atma; mesaj öner (bkz. CLAUDE.md).
@@ -37,12 +37,14 @@ Bu repoya katkı veren herkes — insan veya AI ajanı — aynı kurallara tabid
 - Üretilen her çıktı, ilgili şemaya/şablona uygunluk beyanı içerir; uymuyorsa "eksik" işaretlenir.
 - Veri uydurmak yasak; kaynaksız iddia "doğrulanamadı" etiketi taşır.
 - Dış AI oturağı çıktısı (ChatGPT/Gemini) önce fabrika terminolojisine çevrilir.
+- Görev sonu raporu [WORKFLOW.md](WORKFLOW.md) §8'deki altı başlıkla yazılır; para harcayan ya da yayına giden adım ajan tarafından başlatılmaz.
 
 ## 5. İnsan katkıları için ek kurallar
 
-- Kapı onayları sözlü kalamaz — DECISIONS.md'ye satır düşülür.
-- `radar/`, `games/*/test/`, `ops/kill-log.md` analistin yazma alanıdır;
-  `ops/esikler.md` ve strateji yalnız Nazım onayıyla değişir.
+- Kapı onayları sözlü kalamaz — DECISIONS.md'ye satır düşülür (yazım: "Çalıştıran: ajan · Onaylayan: Nazım",
+  [ADR-0012](docs/decisions/ADR-0012-tek-insan-ajan-operator.md), taslak).
+- `radar/`, `games/*/test/`, `ops/kill-log.md` ajanların (A2, A6, A7) yazma alanıdır, Nazım onaylar;
+  `ops/esikler.md` ve strateji yalnız Nazım onayıyla değişir. Alan sahipliği: [ops/roller.md](ops/roller.md).
 
 ## 6. Gözden geçirme
 

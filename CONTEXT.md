@@ -4,15 +4,16 @@
 > **bu dosyayı güncelleyerek biter** (bkz. CLAUDE.md kapanış ritüeli).
 > Burada yalnız güncel durum yaşar; tarihçe DECISIONS.md ve MEMORY.md'dedir.
 
-**Son güncelleme:** 2026-11-28 · **Güncelleyen:** Claude Code (geri besleme döngüsü + hat panosu, ADR-0008 taslak). Önceki: Manus, 2026-11-27 (Toy Pile web prototipi: level popup ve near-miss akışı düzeltmesi; insan QA açık)
+**Son güncelleme:** 2026-12-02 · **Güncelleyen:** Claude Code (fabrika incelemesinin uygulaması: ADR-0009…0012 taslak, eşik ve sözleşme betikleri, çalışır ajanlar, F-142…F-148). Önceki: Claude Code, 2026-11-30 (fabrika incelemesi: F-129…F-141; çerçeve paftaları); Claude Code, 2026-11-28 (geri besleme döngüsü + hat panosu, ADR-0008 taslak); Manus, 2026-11-27 (Toy Pile web prototipi: level popup ve near-miss akışı düzeltmesi; insan QA açık)
 
 > **Büyük resim → [ops/hat-panosu.md](ops/hat-panosu.md).** Hat verisine alınan her oyunun M0 → M8 üzerindeki
 > yeri, açık insan kapısı ve kaç gündür beklediği yalnız orada tutulur (kaynak `ops/hat-durumu.json`). O oyunların
 > aşama zinciri bu dosyada tekrarlanmaz; aşağıda yalnız oyuna özgü notlar durur.
 >
-> **2026-11-28 panosu:** hat verisinde 2 oyun, ikisi de insan kapısında. Arrow Puzzle GDD onayı 137 gün,
-> Çekçek web his onayı 0 gün. Pazar testinden geçen oyun: 0. Pano yalnız hat verisinde kaydı olan oyunu
-> gösterir; kaydı oyunun kendi oturumu açar, o zamana kadar durum kartı geçerlidir.
+> **2026-12-02 panosu:** hat verisinde 2 oyun, ikisi de insan kapısında. En uzun bekleyen: Arrow Puzzle GDD onayı,
+> 141 gün; Çekçek kreatif test bütçe + kanal onayı, 3 gün. Override toplam 4 (hepsi Çekçek). Pazar sonucu olan
+> oyun: 0 / 2. Her kapıda ne yapılacağı panonun "Kapı kartları" bölümündedir. Pano yalnız hat verisinde kaydı olan
+> oyunu gösterir; kaydı oyunun kendi oturumu açar, o zamana kadar durum kartı geçerlidir.
 
 ---
 
@@ -79,6 +80,9 @@ M6 (pazarlanabilirlik), T-507 kapanıp Nazım yeni build'i cihazda onaylayana ka
 ⛔ **G10 (22 Tem): pazarlanabilirlik testi bütçe onayı ($100–200, tek imza: Nazım)**
 Ön koşul: G9'a (21 Tem) kadar asgari yazılı imza mutabakatı (kim ödüyor + gelir modeli taahhüdü) — yoksa **tarih kayar, para kaymaz**.
 
+> 2026-12-02: bekleyen kapıların güncel listesi [panonun](ops/hat-panosu.md) "Kapı kartları" bölümündedir. Fabrika
+> seviyesinde bekleyen kararlar: [ACTIONS](ACTIONS.md) F-129 (Kademe 1) ve F-142…F-148.
+
 ## Bu haftanın işleri
 
 Aktif kuyruk: [ACTIONS.md](ACTIONS.md) · Toy Pile görev detayı: `game-toy-pile/docs/14-BACKLOG.md`
@@ -102,22 +106,35 @@ Aktif kuyruk: [ACTIONS.md](ACTIONS.md) · Toy Pile görev detayı: `game-toy-pil
 
 ## Repo durumu
 
-- 2026-11-28: **Oyun → fabrika geri besleme döngüsü ve hat panosu** kuruldu (Nazım'ın oturum talimatı;
-  [ADR-0008](docs/decisions/ADR-0008-geri-besleme-ve-hat-panosu.md) taslak, onay F-123).
-  Yeni: [ops/geri-besleme.md](ops/geri-besleme.md) (Çekçek'ten 14 satır, hepsi `yeni`),
+- 2026-12-02: **Fabrika incelemesi uygulandı** (Nazım'ın talimatı; dört yön kararı aynı günün seçenekli yanıtı,
+  [DECISIONS](DECISIONS.md)). Yazılanların hepsi taslaktır; onay F-142.
+  - **Eşik ve sözleşme** ([ADR-0010](docs/decisions/ADR-0010-makinece-okunur-esik-ve-sozlesme.md)): sayılar `ops/esikler.json`'da
+    (değerler değişmedi); [ops/esikler.md](ops/esikler.md) tabloları ondan üretilir, "Okuma kuralı" eklendi. Betikler:
+    `tools/karar.mjs`, `tools/dogrula.mjs`. Sözleşmeler: [schemas/](schemas/README.md). Ajan yorumları onay bekler (F-143).
+  - **Hat sırası** ([ADR-0011](docs/decisions/ADR-0011-m5-web-once-kahraman-an.md)): M5-Web çıkışı his onaylı kahraman an + 15 sn
+    kayıt; döngünün kalanı yalnız M6-Web sinyali geçerse. Şablon seti 00–17 ([templates/](templates/README.md)).
+  - **Roller** ([ADR-0012](docs/decisions/ADR-0012-tek-insan-ajan-operator.md)): tek insan; ajan hazırlar, Nazım onaylar.
+  - **Otonomi** ([ADR-0009](docs/decisions/ADR-0009-otonomi-kademeleri.md)): [WORKFLOW](WORKFLOW.md) §7 istasyon çıkış koşulları,
+    §8 otonom çalışma kuralları. Çalışır ajanlar `.claude/agents/`, komutlar `.claude/commands/` altında; hat bekçisi
+    `/bekci` elle çalışır, zamanlama kapalı (F-144). Kademe 1 onaylı değil (F-129).
+  - **Pano:** kapı kartları, override sayacı, cetvel kalibrasyonu. **İzin katmanı:** `.claude/settings.json`
+    (yalnız "reddet" ve "sor" kuralları).
+  - **Denetim** (kapanış ritüeli madde 6): `pano.mjs --kontrol`, `dogrula.mjs --hepsi`, `karar.mjs --kontrol`.
+  - Yazılmayan: efor kaydı (F-127), kapı yaşı sınırı (F-134). Bulunan çelişkiler: F-146.
+- 2026-11-30: **Fabrika incelemesi** (Nazım'ın isteği). Hüküm: darboğaz insan kuyruğu; inşa ucuzladı, test ve karar
+  hazırlığı elle kaldı. Aksiyonlar [ACTIONS](ACTIONS.md) F-129…F-141; çerçeve paftaları [docs/diagrams/](docs/diagrams/README.md).
+  Bu dosyanın "Faz ve aktif oyun" ile "Sıradaki insan kapısı" bölümleri hâlâ Temmuz'u anlatıyor (F-140).
+- 2026-11-28: **Oyun → fabrika geri besleme döngüsü ve hat panosu** kuruldu
+  ([ADR-0008](docs/decisions/ADR-0008-geri-besleme-ve-hat-panosu.md) taslak, onay F-123): [ops/geri-besleme.md](ops/geri-besleme.md),
   [ops/hat-durumu.json](ops/hat-durumu.json) → [ops/hat-panosu.md](ops/hat-panosu.md) + `website/pano.html`
-  (`node tools/pano.mjs`), `/retro` komutu. Kural işlendi: CLAUDE.md, WORKFLOW §5–§6, AGENTS §2–§3, A5 / A9
-  spec'leri, oyun reposu şablonları, `game-cleaner` kuralları. Açık: `game-arrow-puzzle` klasörüne kural
-  kopyası (F-124), ilk ayıklama (F-125), durum kartlarındaki aşama tablolarının panoya indirilmesi (F-126).
-  Hat verisinde iki kayıt var: `cleaner` (oyun reposundan) ve `arrow-puzzle` (fabrika kayıtlarından; oyun
-  klasörü ayrıca denetlenmedi).
+  (`node tools/pano.mjs`), `/retro` komutu. Açık: F-124, F-125, F-126.
 - 2026-07-12: GameFactory framework yapısı kuruldu (bu düzenleme). Eski dosyalar
   taşındı; gerekçeler [archive/README.md](archive/README.md) ve [DECISIONS.md](DECISIONS.md)'de.
 - 2026-07-12: `game-toy-pile` reposu framework standardına hizalandı — doküman
   numaralandırması, `file:///` link temizliği, `CLAUDE.md`/`AGENTS.md`'ye "Fabrika
   Bağlantısı" bölümü, `_analiz/`+`_prompt/` kopyalarının temizliği,
   `AOS_ORCHESTRATOR_SPEC.md`'nin arşive kurtarılması. Detay: [DECISIONS.md](DECISIONS.md).
-- `orchestrator/` kilitli (Faz 3 tetiği bekliyor).
+- `orchestrator/` kapalı (Faz 3b tetiği bekliyor; [ROADMAP](ROADMAP.md)).
 - 2026-07-14: Dış araç talimatları açıldı — [agents/_dis-araclar/](agents/_dis-araclar/)
   (Manus · ChatGPT · Claude Desktop); eski `A1-producer/instruction.md` oraya taşındı.
   Araçlara kurulum insan işi: ACTIONS F-106.

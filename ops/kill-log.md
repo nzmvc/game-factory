@@ -1,10 +1,10 @@
 # Kill-Log — Öldürülen Oyunlar ve Öğrenilenler
 
-> Sahibi: **Analist**. Fikri kod yazmadan öldürmek fabrikanın en kârlı işlemidir;
+> Çalıştıran: **A7 İnfaz** · Onaylayan: **Nazım**. Fikri kod yazmadan öldürmek fabrikanın en kârlı işlemidir;
 > bu dosya o kârın defteridir. %80–90 kill oranı normaldir.
 > Her kayıt MEMORY.md'deki özet tabloya bir satır düşürür.
 
-**Son güncelleme:** 2026-07-12 · *(henüz kayıt yok)*
+**Son güncelleme:** 2026-12-02 · *(henüz kayıt yok)*
 
 ---
 
